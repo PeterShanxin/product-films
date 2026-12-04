@@ -9,8 +9,8 @@ narration does to the same story.
 | Cut | Composition | Length | Sound |
 | --- | --- | --- | --- |
 | A | `StoryA` | 62.5 s | Score only; large on-screen lines carry the story |
-| B | `StoryB` | 75.5 s | Designed AI narrator + the deadpan "cat" second voice |
-| C | `StoryC` | see `src/generated/timeline.C.json` | The owner's cloned voice + the same second voice |
+| B | `StoryB` | 74.75 s | Designed AI narrator + the deadpan "cat" second voice |
+| C | `StoryC` | 82 s | The owner's cloned voice + the same second voice |
 
 Story, script and storyboard: [STORY.md](STORY.md). Every number and date:
 [DATA_AND_EVIDENCE.md](DATA_AND_EVIDENCE.md). Reference research:
@@ -33,7 +33,7 @@ private (`~/.voiceover`) and are not in this repository.
 ```bash
 # 1. Narration → public/vo/<cut>/ (manifest.json, one WAV per line)
 node ~/.codex/skills/voiceover/scripts/vo.mjs render feedback-story/vo/script.json --out feedback-story/public/vo/B --takes 2
-node ~/.codex/skills/voiceover/scripts/vo.mjs render feedback-story/vo/script.json --out feedback-story/public/vo/C --roles A=owner-free --tempo A=1.08 --takes 3
+node ~/.codex/skills/voiceover/scripts/vo.mjs render feedback-story/vo/script.json --out feedback-story/public/vo/C --roles A=owner-free --tempo A=1.15 --takes 3
 # 2. Timeline (shared clock for picture, captions and score) → src/generated/, out/captions.<cut>.srt
 node feedback-story/scripts/timeline.mjs A     # and B, C
 # 3. Score → out/score.<cut>.wav (acoustic-score), then the mix → public/audio/mix.<cut>.wav

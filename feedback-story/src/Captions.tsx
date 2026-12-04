@@ -56,8 +56,8 @@ export const Captions: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
         }}
       >
         {cat && (
-          <div style={{ width: 66, height: 66, flex: "none", filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>
-            <Mark size={66} />
+          <div style={{ width: 92, height: 92, flex: "none", margin: "-12px -8px -12px -14px", filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>
+            <Mark size={92} />
           </div>
         )}
         <div

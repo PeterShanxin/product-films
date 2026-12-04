@@ -166,7 +166,7 @@ void uiBold;
 const islandSchedule = (tl: Timeline) => {
   const c = tl.cues;
   const w = words(tl, "i2");
-  const tour = tl.version === "A" ? [0, 1.0, 2.0, 3.4, 4.2].map((d) => c.islandTour + d) : [0, 1, 2, 3, 4].map((i) => w[i]?.start ?? c.islandTour + i);
+  const tour = tl.version === "A" ? [0, 1.0, 2.0, 3.4, 4.2].map((d) => c.islandTour + d) : [0, 1, 2, 3, 4].map((i) => (w[i]?.start ?? c.islandTour + i) - 0.12);
   return {
     name: c.islandName + 0.45,
     preparing: tour[0],
@@ -213,7 +213,7 @@ const Desktop: React.FC<{
   // Footage times are seconds into the clip; Sintel times add CLIP_START.
   const sintel = CLIP_START + footage;
   const line = LINES.find((l) => sintel >= l.from && sintel < l.to);
-  const shown = [...LINES].reverse().find((l) => sintel >= l.from + LATENCY && l.from >= CLIP_START + since);
+  const shown = [...LINES].reverse().find((l) => sintel >= l.from + LATENCY && l.from + LATENCY >= CLIP_START + since);
   const text = shown ? (shown.from + LATENCY >= CLIP_START + hantFrom ? shown.hant : shown.hans) : "";
   const placeholder = !shown;
   const fresh = shown ? reveal(sintel, shown.from + LATENCY, shown.from + LATENCY + 0.2) : 0;
@@ -344,7 +344,7 @@ const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   return (
     <div style={{ position: "absolute", inset: 0, opacity: gone }}>
       <div style={{ position: "absolute", inset: 0, opacity: bg }}>
-        <Desktop t={t} cam={cam} footage={footage} since={ISLAND_CLIP} plate={PLATE_HOME} hantFrom={ISLAND_CLIP + (s.close - c.islandName)} showOverlay={1} blur={blur} dim={0.35} exiting={exiting} />
+        <Desktop t={t} cam={cam} footage={footage} since={ISLAND_CLIP + (s.close - c.islandName)} plate={PLATE_HOME} hantFrom={ISLAND_CLIP + (s.close - c.islandName)} showOverlay={1} blur={blur} dim={0.35} exiting={exiting} />
       </div>
       {collapse < 1 && (
         <div

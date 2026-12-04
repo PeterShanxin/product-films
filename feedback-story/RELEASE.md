@@ -62,5 +62,37 @@ Sintel © Blender Foundation | durian.blender.org (CC BY 3.0). Narration made lo
 
 ## The three cuts
 
-See the comparison below; viewing numbers do not exist yet, so everything
-here is the maker's judgement, not audience data.
+No viewing data exists yet. The measured rows are measurements; everything
+else is the maker's judgement, made from frames and meters. **The narration
+has not been auditioned by a person** — the agent that made it cannot hear —
+so the voice rows below need the owner's ear before a cut is chosen.
+
+| | A · no narration | B · AI narrator + cat | C · owner's voice + cat |
+| --- | --- | --- | --- |
+| Length | 62.5 s | 74.75 s | 82 s |
+| Narration (measured) | — | narrator 4.9 chars/s, every line transcribed back word for word | narrator 4.3 chars/s; likeness to the owner's real voice median 0.665 (0.60–0.80 on 16 of 18 lines; 0.35 and 0.41 on 「零点一三，发布！」 and 「开始！」); owner's own clips score 0.89–0.91 |
+| First 3 seconds | Counter and bars with a large line; works muted (feed autoplay) | Same picture plus a voice: the claim lands in 2 s without reading | As B, in the developer's own voice |
+| Understanding | 24 lines to read in 62 s; the GitHub and issue text is English | Easiest: hear the story, glance at the picture | Same as B |
+| Humour | The "4" stop works as a silent beat; the deadpan line has to be read | Strongest: the cat says the joke flatly into silence | Strongest if the clone sounds like the owner; a real person beside a deadpan AI cat is the funnier pairing |
+| Feeling | Neutral | Warm narrator, but recognisably a designed voice | Most personal; the thanks is in the developer's voice |
+| Product clarity | Drag and island shown; the words carry the "why" | Narration explains while the hands show | Same as B |
+| Pace | Fastest | Good | ~8 % slower narrator than B, after the same speed-up |
+| Cost to change a line | Edit text, rebuild timeline | One command (~1 min per line) | One command; three takes ranked by likeness; check by ear |
+
+### Recommendation
+
+1. **Post C first — if the owner listens and it sounds like them.** It is
+   the only cut that is unmistakably *this* developer's diary, which is the
+   point of the story, and the cat's deadpan lines land against a real voice.
+   Listen especially to 「好！挑战全网最忙的独立开发者，开始！」 and 「零点一三，发布！」:
+   the excited lines drift furthest from the real voice. If those two sound
+   wrong, re-record a short excited clip (e.g. 02 at higher energy) and
+   re-render only those lines, or speak them yourself and drop the files in.
+2. **Otherwise post B.** It keeps the two-voice comedy and the pace.
+3. **Keep A** as the silent-friendly cut (or for a second post): it carries
+   the story without sound but asks more reading of the viewer.
+
+Measure afterwards: 3-second hold rate, completion rate, likes per 1 000
+views and comments mentioning a feature request. Post C and B (or A and C)
+under the same title and cover a few days apart, not on the same day, to
+compare them.
