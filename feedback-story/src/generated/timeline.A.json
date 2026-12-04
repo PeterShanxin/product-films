@@ -1,0 +1,335 @@
+{
+  "version": "A",
+  "voice": "A",
+  "placeholder": false,
+  "bpm": 120,
+  "seconds": 62.5,
+  "sections": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 5.5
+    },
+    {
+      "id": "stars",
+      "start": 5.5,
+      "end": 11.5
+    },
+    {
+      "id": "feedback",
+      "start": 11.5,
+      "end": 18.25
+    },
+    {
+      "id": "challenge",
+      "start": 18.25,
+      "end": 21
+    },
+    {
+      "id": "sprint13",
+      "start": 21,
+      "end": 25
+    },
+    {
+      "id": "demo",
+      "start": 25,
+      "end": 31.5
+    },
+    {
+      "id": "twist",
+      "start": 31.5,
+      "end": 37
+    },
+    {
+      "id": "island",
+      "start": 37,
+      "end": 45.75
+    },
+    {
+      "id": "tally",
+      "start": 45.75,
+      "end": 51.5
+    },
+    {
+      "id": "thanks",
+      "start": 51.5,
+      "end": 59
+    },
+    {
+      "id": "end",
+      "start": 59,
+      "end": 62.5
+    }
+  ],
+  "lines": [
+    {
+      "id": "h1",
+      "role": "screen",
+      "text": "我的软件，真的有人在用。",
+      "start": 0.25,
+      "end": 3,
+      "captions": []
+    },
+    {
+      "id": "h2",
+      "role": "screen",
+      "text": "然后，我打开了 GitHub……",
+      "start": 3,
+      "end": 4.75,
+      "captions": []
+    },
+    {
+      "id": "h3",
+      "role": "screen",
+      "text": "Star 数量：4。",
+      "start": 6.5,
+      "end": 8,
+      "captions": []
+    },
+    {
+      "id": "h4",
+      "role": "screen",
+      "text": "其中一颗，是我自己点的。",
+      "start": 8,
+      "end": 10.25,
+      "captions": []
+    },
+    {
+      "id": "h5",
+      "role": "screen",
+      "text": "……行吧。",
+      "start": 10.25,
+      "end": 11.5,
+      "captions": []
+    },
+    {
+      "id": "f1",
+      "role": "screen",
+      "text": "直到前几天——",
+      "start": 11.75,
+      "end": 13,
+      "captions": []
+    },
+    {
+      "id": "f2",
+      "role": "screen",
+      "text": "有人在 App 里给我提了建议！",
+      "start": 13.25,
+      "end": 15.75,
+      "captions": []
+    },
+    {
+      "id": "c1",
+      "role": "screen",
+      "text": "想拖动翻译字幕，又不动识别区。",
+      "start": 15.75,
+      "end": 18.25,
+      "captions": []
+    },
+    {
+      "id": "c2",
+      "role": "screen",
+      "text": "挑战全网最忙的独立开发者",
+      "start": 18.5,
+      "end": 20.75,
+      "captions": []
+    },
+    {
+      "id": "m1",
+      "role": "screen",
+      "text": "凌晨一点收到，当晚就合并。",
+      "start": 21,
+      "end": 23.5,
+      "captions": []
+    },
+    {
+      "id": "m2",
+      "role": "screen",
+      "text": "v0.13，发布！",
+      "start": 23.5,
+      "end": 24.75,
+      "captions": []
+    },
+    {
+      "id": "d1",
+      "role": "screen",
+      "text": "翻译字幕随便拖，识别框纹丝不动。",
+      "start": 26.25,
+      "end": 29.5,
+      "captions": []
+    },
+    {
+      "id": "d2",
+      "role": "screen",
+      "text": "双击，一键复位。",
+      "start": 29.5,
+      "end": 31.25,
+      "captions": []
+    },
+    {
+      "id": "t1",
+      "role": "screen",
+      "text": "本来想收工了……",
+      "start": 31.75,
+      "end": 33.25,
+      "captions": []
+    },
+    {
+      "id": "t2",
+      "role": "screen",
+      "text": "并没有。",
+      "start": 33.25,
+      "end": 34.25,
+      "captions": []
+    },
+    {
+      "id": "t3",
+      "role": "screen",
+      "text": "越改越上头，第三天，v0.14 也来了！",
+      "start": 34.25,
+      "end": 36.75,
+      "captions": []
+    },
+    {
+      "id": "i1",
+      "role": "screen",
+      "text": "我最喜欢的新功能：翻译岛。",
+      "start": 37.25,
+      "end": 39.25,
+      "captions": []
+    },
+    {
+      "id": "i2",
+      "role": "screen",
+      "text": "加载、等待、换语言、退出，全在这颗小药丸里。",
+      "start": 39.25,
+      "end": 44.25,
+      "captions": []
+    },
+    {
+      "id": "r1",
+      "role": "screen",
+      "text": "3 天，2 个版本，31 个 PR。",
+      "start": 46,
+      "end": 48.5,
+      "captions": []
+    },
+    {
+      "id": "r2",
+      "role": "screen",
+      "text": "挑战结束。Star：还是 4。",
+      "start": 48.5,
+      "end": 50.5,
+      "captions": []
+    },
+    {
+      "id": "r3",
+      "role": "screen",
+      "text": "没关系。",
+      "start": 50.5,
+      "end": 51.5,
+      "captions": []
+    },
+    {
+      "id": "e1",
+      "role": "screen",
+      "text": "如果你就是那位提建议的用户：谢谢你。",
+      "start": 52,
+      "end": 54.5,
+      "captions": []
+    },
+    {
+      "id": "e2",
+      "role": "screen",
+      "text": "你的一句话，真的让妙影变好了。",
+      "start": 54.5,
+      "end": 57,
+      "captions": []
+    },
+    {
+      "id": "e3",
+      "role": "screen",
+      "text": "下一个功能，你来提。",
+      "start": 57,
+      "end": 58.75,
+      "captions": []
+    }
+  ],
+  "cues": {
+    "hook": 0.25,
+    "github": 3,
+    "starFour": 5.75,
+    "saidFour": 7.5,
+    "selfStar": 8,
+    "shrug": 10.25,
+    "notify": 11.75,
+    "issueOpen": 13,
+    "issueRead": 13.25,
+    "happy": 15.75,
+    "challenge": 18.5,
+    "go": 20,
+    "sprint": 21,
+    "release13": 24.25,
+    "demoIn": 25.25,
+    "grab": 26.25,
+    "dblclick": 29.5,
+    "rest": 31.75,
+    "nope": 33.25,
+    "sprint2": 34.25,
+    "release14": 35.75,
+    "islandName": 37.25,
+    "islandTour": 39.25,
+    "farewell": 44.25,
+    "tally": 46,
+    "stillFour": 49.75,
+    "fine": 50.5,
+    "thanks": 52,
+    "better": 54.5,
+    "next": 57,
+    "brand": 59,
+    "channels": 60,
+    "end": 62.5
+  },
+  "prTicks": [
+    20,
+    20.125,
+    20.25,
+    20.375,
+    20.5,
+    20.625,
+    20.75,
+    20.875,
+    21,
+    21.125,
+    21.25,
+    21.375,
+    21.5,
+    21.625,
+    21.75,
+    21.875,
+    22,
+    34.25,
+    34.339,
+    34.429,
+    34.518,
+    34.607,
+    34.696,
+    34.786,
+    34.875,
+    34.964,
+    35.054,
+    35.143,
+    35.232,
+    35.321,
+    35.411
+  ],
+  "prSplit": 17,
+  "sprint13": [
+    21,
+    25
+  ],
+  "twist": [
+    31.5,
+    37
+  ]
+}

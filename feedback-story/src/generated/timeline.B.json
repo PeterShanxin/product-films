@@ -1,0 +1,683 @@
+{
+  "version": "B",
+  "voice": "B",
+  "placeholder": false,
+  "bpm": 120,
+  "seconds": 75.5,
+  "sections": [
+    {
+      "id": "hook",
+      "start": 0,
+      "end": 4.25
+    },
+    {
+      "id": "stars",
+      "start": 4.25,
+      "end": 12.75
+    },
+    {
+      "id": "feedback",
+      "start": 12.75,
+      "end": 22.25
+    },
+    {
+      "id": "challenge",
+      "start": 22.25,
+      "end": 26.75
+    },
+    {
+      "id": "sprint13",
+      "start": 26.75,
+      "end": 32.5
+    },
+    {
+      "id": "demo",
+      "start": 32.5,
+      "end": 39.25
+    },
+    {
+      "id": "twist",
+      "start": 39.25,
+      "end": 46.5
+    },
+    {
+      "id": "island",
+      "start": 46.5,
+      "end": 55.75
+    },
+    {
+      "id": "tally",
+      "start": 55.75,
+      "end": 64.25
+    },
+    {
+      "id": "thanks",
+      "start": 64.25,
+      "end": 72
+    },
+    {
+      "id": "end",
+      "start": 72,
+      "end": 75.5
+    }
+  ],
+  "lines": [
+    {
+      "id": "h1",
+      "role": "A",
+      "text": "我做的软件，真的有人在用。",
+      "file": "vo/B/h1.wav",
+      "start": 0.25,
+      "end": 2.14,
+      "captions": [
+        {
+          "text": "我做的软件",
+          "start": 0.25,
+          "end": 1.009
+        },
+        {
+          "text": "真的有人在用",
+          "start": 1.219,
+          "end": 2.14
+        }
+      ]
+    },
+    {
+      "id": "h2",
+      "role": "A",
+      "text": "然后，我打开了 GitHub……",
+      "file": "vo/B/h2.wav",
+      "start": 2.25,
+      "end": 4.06,
+      "captions": [
+        {
+          "text": "然后",
+          "start": 2.25,
+          "end": 2.696
+        },
+        {
+          "text": "我打开了 GitHub…",
+          "start": 3.008,
+          "end": 3.921
+        },
+        {
+          "text": "…",
+          "start": 3.921,
+          "end": 4.06
+        }
+      ]
+    },
+    {
+      "id": "h3",
+      "role": "B",
+      "text": "截至目前，Star 数量：四。",
+      "file": "vo/B/h3.wav",
+      "start": 5.435,
+      "end": 8.065,
+      "captions": [
+        {
+          "text": "截至目前",
+          "start": 5.435,
+          "end": 6.304
+        },
+        {
+          "text": "Star 数量",
+          "start": 6.614,
+          "end": 7.399
+        },
+        {
+          "text": "四",
+          "start": 7.75,
+          "end": 8.065
+        }
+      ]
+    },
+    {
+      "id": "h4",
+      "role": "B",
+      "text": "其中一颗，还是开发者自己点的。",
+      "file": "vo/B/h4.wav",
+      "start": 8.25,
+      "end": 11.03,
+      "captions": [
+        {
+          "text": "其中一颗",
+          "start": 8.25,
+          "end": 9.061
+        },
+        {
+          "text": "还是开发者自己点的",
+          "start": 9.32,
+          "end": 11.03
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "role": "A",
+      "text": "……行吧。",
+      "file": "vo/B/h5.wav",
+      "start": 11.25,
+      "end": 12.61,
+      "captions": [
+        {
+          "text": "…",
+          "start": 11.25,
+          "end": 11.644
+        },
+        {
+          "text": "…",
+          "start": 11.793,
+          "end": 11.96
+        },
+        {
+          "text": "行吧",
+          "start": 12.158,
+          "end": 12.61
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "role": "A",
+      "text": "但就在前几天，真的有人在 App 里给我提了建议！",
+      "file": "vo/B/f1.wav",
+      "start": 13,
+      "end": 16.39,
+      "captions": [
+        {
+          "text": "但就在前几天",
+          "start": 13,
+          "end": 13.928
+        },
+        {
+          "text": "真的有人在 App 里给我提了建议！",
+          "start": 14.235,
+          "end": 16.39
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "role": "A",
+      "text": "想把翻译字幕挪个地方，又不动识别区域。",
+      "file": "vo/B/f2.wav",
+      "start": 16.75,
+      "end": 19.65,
+      "captions": [
+        {
+          "text": "想把翻译字幕挪个地方",
+          "start": 16.75,
+          "end": 18.182
+        },
+        {
+          "text": "又不动识别区域",
+          "start": 18.458,
+          "end": 19.65
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "role": "A",
+      "text": "这么小的需求，我可太开心了。",
+      "file": "vo/B/c1.wav",
+      "start": 19.75,
+      "end": 22.03,
+      "captions": [
+        {
+          "text": "这么小的需求",
+          "start": 19.75,
+          "end": 20.663
+        },
+        {
+          "text": "我可太开心了",
+          "start": 20.966,
+          "end": 22.03
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "role": "A",
+      "text": "好！挑战全网最忙的独立开发者，开始！",
+      "file": "vo/B/c2.wav",
+      "start": 22.655,
+      "end": 26.535,
+      "captions": [
+        {
+          "text": "好！",
+          "start": 22.655,
+          "end": 22.996
+        },
+        {
+          "text": "挑战全网最忙的独立开发者",
+          "start": 23.463,
+          "end": 25.675
+        },
+        {
+          "text": "开始！",
+          "start": 26,
+          "end": 26.535
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "role": "B",
+      "text": "反馈凌晨一点送达。当晚，功能合并。",
+      "file": "vo/B/m1.wav",
+      "start": 26.75,
+      "end": 30.34,
+      "captions": [
+        {
+          "text": "反馈凌晨一点送达",
+          "start": 26.75,
+          "end": 28.291
+        },
+        {
+          "text": "当晚",
+          "start": 28.852,
+          "end": 29.314
+        },
+        {
+          "text": "功能合并",
+          "start": 29.518,
+          "end": 30.34
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "role": "A",
+      "text": "v0.13，发布！",
+      "file": "vo/B/m2.wav",
+      "start": 30.482,
+      "end": 31.922,
+      "captions": [
+        {
+          "text": "v0",
+          "start": 30.482,
+          "end": 31.201
+        },
+        {
+          "text": "13",
+          "start": 31.5,
+          "end": 31.201
+        },
+        {
+          "text": "发布！",
+          "start": 31.5,
+          "end": 31.922
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "role": "A",
+      "text": "翻译字幕随便拖，识别框纹丝不动。",
+      "file": "vo/B/d1.wav",
+      "start": 33.75,
+      "end": 36.51,
+      "captions": [
+        {
+          "text": "翻译字幕随便拖",
+          "start": 33.75,
+          "end": 34.968
+        },
+        {
+          "text": "识别框纹丝不动",
+          "start": 35.257,
+          "end": 36.51
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "role": "B",
+      "text": "双击字幕，一键复位。",
+      "file": "vo/B/d2.wav",
+      "start": 36.75,
+      "end": 38.83,
+      "captions": [
+        {
+          "text": "双击字幕",
+          "start": 36.75,
+          "end": 37.606
+        },
+        {
+          "text": "一键复位",
+          "start": 37.895,
+          "end": 38.83
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "role": "A",
+      "text": "本来想收工了……",
+      "file": "vo/B/t1.wav",
+      "start": 39.5,
+      "end": 40.55,
+      "captions": [
+        {
+          "text": "本来想收工了…",
+          "start": 39.5,
+          "end": 40.4
+        },
+        {
+          "text": "…",
+          "start": 40.4,
+          "end": 40.55
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "role": "B",
+      "text": "事实证明，并没有。",
+      "file": "vo/B/t2.wav",
+      "start": 40.75,
+      "end": 42.55,
+      "captions": [
+        {
+          "text": "事实证明",
+          "start": 40.75,
+          "end": 41.659
+        },
+        {
+          "text": "并没有",
+          "start": 41.949,
+          "end": 42.55
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "role": "A",
+      "text": "越改越上头。第三天，v0.14 也来了！",
+      "file": "vo/B/t3.wav",
+      "start": 42.844,
+      "end": 46.104,
+      "captions": [
+        {
+          "text": "越改越上头",
+          "start": 42.844,
+          "end": 43.81
+        },
+        {
+          "text": "第三天",
+          "start": 44.198,
+          "end": 44.714
+        },
+        {
+          "text": "v0",
+          "start": 45,
+          "end": 44.714
+        },
+        {
+          "text": "14 也来了！",
+          "start": 45,
+          "end": 46.104
+        }
+      ]
+    },
+    {
+      "id": "i1",
+      "role": "A",
+      "text": "这次我最喜欢的新功能：翻译岛。",
+      "file": "vo/B/i1.wav",
+      "start": 46.75,
+      "end": 49.46,
+      "captions": [
+        {
+          "text": "这次我最喜欢的新功能",
+          "start": 46.75,
+          "end": 48.541
+        },
+        {
+          "text": "翻译岛",
+          "start": 48.82,
+          "end": 49.46
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "role": "A",
+      "text": "加载、等待、换语言、退出，全在这颗小药丸里。",
+      "file": "vo/B/i2.wav",
+      "start": 49.75,
+      "end": 54.12,
+      "captions": [
+        {
+          "text": "加载",
+          "start": 49.75,
+          "end": 50.215
+        },
+        {
+          "text": "等待",
+          "start": 50.508,
+          "end": 50.876
+        },
+        {
+          "text": "换语言",
+          "start": 51.177,
+          "end": 51.75
+        },
+        {
+          "text": "退出",
+          "start": 51.943,
+          "end": 51.75
+        },
+        {
+          "text": "全在这颗小药丸里",
+          "start": 51.943,
+          "end": 54.12
+        }
+      ]
+    },
+    {
+      "id": "r1",
+      "role": "A",
+      "text": "3 天，2 个版本，31 个 PR。",
+      "file": "vo/B/r1.wav",
+      "start": 56,
+      "end": 58.67,
+      "captions": [
+        {
+          "text": "3 天",
+          "start": 56,
+          "end": 56.505
+        },
+        {
+          "text": "2 个版本",
+          "start": 56.763,
+          "end": 57.446
+        },
+        {
+          "text": "31 个 PR",
+          "start": 57.665,
+          "end": 58.67
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "role": "B",
+      "text": "挑战结束。Star 数量：仍然是四。",
+      "file": "vo/B/r2.wav",
+      "start": 58.817,
+      "end": 62.447,
+      "captions": [
+        {
+          "text": "挑战结束",
+          "start": 58.817,
+          "end": 59.724
+        },
+        {
+          "text": "Star 数量",
+          "start": 60.324,
+          "end": 61.128
+        },
+        {
+          "text": "仍然是四",
+          "start": 61.5,
+          "end": 62.447
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "role": "A",
+      "text": "没关系。",
+      "file": "vo/B/r3.wav",
+      "start": 62.75,
+      "end": 64.11,
+      "captions": [
+        {
+          "text": "没关系",
+          "start": 62.75,
+          "end": 64.11
+        }
+      ]
+    },
+    {
+      "id": "e1",
+      "role": "A",
+      "text": "如果你就是那位提建议的用户，谢谢你。",
+      "file": "vo/B/e1.wav",
+      "start": 64.75,
+      "end": 67.59,
+      "captions": [
+        {
+          "text": "如果你就是那位提建议的用户",
+          "start": 64.75,
+          "end": 66.634
+        },
+        {
+          "text": "谢谢你",
+          "start": 67.035,
+          "end": 67.59
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "role": "A",
+      "text": "你的一句话，真的让妙影变好了。",
+      "file": "vo/B/e2.wav",
+      "start": 67.75,
+      "end": 70.05,
+      "captions": [
+        {
+          "text": "你的一句话",
+          "start": 67.75,
+          "end": 68.433
+        },
+        {
+          "text": "真的让妙影变好了",
+          "start": 68.773,
+          "end": 70.05
+        }
+      ]
+    },
+    {
+      "id": "e3",
+      "role": "A",
+      "text": "下一个功能，你来提。",
+      "file": "vo/B/e3.wav",
+      "start": 70.25,
+      "end": 71.67,
+      "captions": [
+        {
+          "text": "下一个功能",
+          "start": 70.25,
+          "end": 70.915
+        },
+        {
+          "text": "你来提",
+          "start": 71.137,
+          "end": 71.67
+        }
+      ]
+    }
+  ],
+  "cues": {
+    "hook": 0.25,
+    "github": 2.25,
+    "starFour": 4.5,
+    "saidFour": 7.75,
+    "selfStar": 8.25,
+    "shrug": 11.25,
+    "notify": 13,
+    "issueOpen": 16.5,
+    "issueRead": 16.75,
+    "happy": 19.75,
+    "go": 26,
+    "challenge": 22.655,
+    "sprint": 26.75,
+    "release13": 31.5,
+    "demoIn": 32.75,
+    "grab": 33.75,
+    "dblclick": 36.75,
+    "rest": 39.5,
+    "nope": 40.75,
+    "release14": 45,
+    "sprint2": 42.844,
+    "islandName": 46.75,
+    "islandTour": 49.75,
+    "farewell": 54.25,
+    "tally": 56,
+    "stillFour": 61.5,
+    "fine": 62.75,
+    "thanks": 64.75,
+    "better": 67.75,
+    "next": 70.25,
+    "brand": 72,
+    "channels": 73,
+    "end": 75.5
+  },
+  "prTicks": [
+    26,
+    26.25,
+    26.5,
+    26.75,
+    27,
+    27.25,
+    27.5,
+    27.75,
+    28,
+    28.25,
+    28.5,
+    28.75,
+    29,
+    29.25,
+    29.5,
+    29.75,
+    30,
+    42.844,
+    42.969,
+    43.094,
+    43.219,
+    43.344,
+    43.469,
+    43.594,
+    43.719,
+    43.844,
+    43.969,
+    44.094,
+    44.219,
+    44.344,
+    44.469
+  ],
+  "prSplit": 17,
+  "sprint13": [
+    26.75,
+    32.5
+  ],
+  "twist": [
+    39.25,
+    46.5
+  ]
+}

@@ -21,6 +21,7 @@
     "fable-vs-astra/src",
     "sub2-remix/src",
     "astra-first-look/src",
+    "feedback-story/src",
     "remotion.config.ts"
   ]
 }
