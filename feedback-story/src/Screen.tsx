@@ -1,10 +1,10 @@
 import React from "react";
-import { OffthreadVideo, staticFile } from "remotion";
+import { Freeze, OffthreadVideo, staticFile } from "remotion";
 import { words, type Timeline } from "./clock";
 import { Cursor } from "./Marks";
 import { TAG } from "./Sprint";
 import {
-  bump, C, clamp, fade, glide, islandSpring, lerp, measure, mixRect, reveal, settle, UI, box, type Rect,
+  bump, C, clamp, fade, FPS, glide, islandSpring, lerp, measure, mixRect, reveal, settle, UI, box, type Rect,
 } from "./theme";
 import { Easing, interpolate } from "remotion";
 
@@ -23,6 +23,7 @@ const PLATE_H = 8 + 10 + FONT * 1.4 + 2;
 const PLATE_HOME = { x: REGION.x, y: REGION.y + REGION.h + 10 };
 const PLATE_PIN = { x: REGION.x, y: (PICTURE.y - PLATE_H) / 2 };
 const CLIP_START = 133.0; // public/footage/sintel-tent.mp4 starts here in Sintel
+const SCREEN_CLIP = 24.5; // and lasts this long
 
 // Sintel's own English subtitles and its published Chinese file (CC BY 3.0); the Japanese
 // lines are written for the film (the app's local model may word them differently).
@@ -261,7 +262,10 @@ const Desktop: React.FC<{
       <div style={{ position: "absolute", left: m.x - frame.x, top: m.y - frame.y, width: SW, height: SH, transformOrigin: "0 0", transform: `scale(${cam.z})` }}>
         <div style={{ position: "absolute", inset: 0, filter: `blur(${blur}px) brightness(${1 - dim})` }}>
           <div style={{ position: "absolute", left: 0, top: PICTURE.y, width: SW, height: PICTURE.h, overflow: "hidden" }}>
-            <OffthreadVideo src={staticFile("footage/sintel-tent.mp4")} startFrom={0} muted style={{ width: SW, height: PICTURE.h }} />
+            {/* The picture plays the scene's own footage clock, the same one the subtitles and plate use. */}
+            <Freeze frame={Math.max(0, Math.min(Math.round(footage * FPS), Math.round(SCREEN_CLIP * FPS) - 1))}>
+              <OffthreadVideo src={staticFile("footage/sintel-tent.mp4")} muted style={{ width: SW, height: PICTURE.h }} />
+            </Freeze>
           </div>
           {o.line && <SintelLine en={o.line.en} />}
         </div>
@@ -313,7 +317,7 @@ export const OverlayLayer: React.FC<{ sintel: number; scale: number; left: numbe
     </div>
   );
 };
-export const SCREEN = { SW, SH, PICTURE, CLIP_START, CLIP_LENGTH: 24.5 };
+export const SCREEN = { SW, SH, PICTURE, CLIP_START, CLIP_LENGTH: SCREEN_CLIP };
 
 const Demo: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const c = tl.cues;

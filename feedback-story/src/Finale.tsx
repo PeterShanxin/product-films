@@ -16,8 +16,11 @@ const Tally: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   // 「做完回头一看：」 comes first; each number lands on its own spoken chunk.
   const r1 = words(tl, "r1").slice(-3);
   const at = (i: number) => (tl.version === "A" ? c.tally + i * 0.6 : r1[i]?.start ?? c.tally + i * 0.8);
-  // The numbers step back when the look-back question starts.
-  const gather = glide(t, [c.brag - 0.05, c.brag + 0.35], [0, 1]);
+  // The numbers step back when the look-back question starts (cuts without it: when the
+  // star callback starts).
+  const r2 = tl.lines.find((l) => l.id === "r2");
+  const step = c.brag ?? (r2?.start ?? c.stillFour - 1.5);
+  const gather = glide(t, [step - 0.05, step + 0.35], [0, 1]);
   if (gather >= 1) return null;
   return (
     <div style={{ position: "absolute", inset: 0, opacity: 1 - gather, transform: `scale(${1 - 0.4 * gather})`, transformOrigin: "540px 760px" }}>
@@ -44,6 +47,7 @@ const Tally: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
 const Brag: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const c = tl.cues;
   const line = tl.lines.find((l) => l.id === "r1b");
+  if (!line && c.brag === undefined) return null; // cuts A and C have no look-back line
   const r2 = tl.lines.find((l) => l.id === "r2");
   const first = (line?.captions[0]?.start ?? c.brag) + 0.05;
   const span = Math.max(0.9, ((line?.end ?? c.brag + 2.4) - first) * 0.75);

@@ -42,7 +42,9 @@ node ~/.codex/skills/acoustic-score/scripts/render-score.mjs feedback-story/audi
 node feedback-story/scripts/mix.mjs A
 # 4. Picture
 npx remotion render feedback-story/src/index.tsx StoryA feedback-story/out/feedback-story-A.mp4 --public-dir=feedback-story/public --crf=16
-npx remotion still feedback-story/src/index.tsx Cover1Contrast feedback-story/out/covers/Cover1Contrast.png --public-dir=feedback-story/public
+# 5. Covers (Cover4Island needs the still first)
+ffmpeg -ss 10 -i feedback-story/public/footage/sintel-tent.mp4 -frames:v 1 -q:v 2 feedback-story/public/cover/sintel-still.jpg
+npm run covers:feedback-story
 ```
 
 `public/footage/`, `public/vo/`, `public/audio/`, `public/fonts/` and `out/`
