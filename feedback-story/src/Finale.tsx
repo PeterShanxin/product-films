@@ -2,7 +2,7 @@ import React from "react";
 import { words, type Timeline } from "./clock";
 import { BigType, CARD, IssueCard } from "./Feedback";
 import { StarButton, starButtonWidth } from "./Hook";
-import { Channels, Mark } from "./Marks";
+import { AppIcon, Channels } from "./Marks";
 import { bump, C, CJK, fade, glide, mixRect, reveal, SANS, settle, box, type Rect } from "./theme";
 
 const CHIPS = [
@@ -148,13 +148,20 @@ const Brand: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   // The mark lands as the box reaches its front card, then the back card grows out ("duang").
   const m = t < c.brand + 0.25 ? 0 : settle(t, c.brand + 0.3, 0.86, 1, 0.55);
   if (m <= 0.001) return null;
+  // Then the app's rounded tile grows out from behind it, as on the real icon.
+  const tile = t < c.brand + 0.4 ? 0 : Math.max(0, settle(t, c.brand + 0.45, 0, 1, 0.5));
   const name = reveal(t, c.brand + 0.55, c.brand + 0.95);
   const shine = glide(t, [c.brand + 0.7, c.brand + 1.3], [-0.3, 1.3]);
   const where = reveal(t, c.channels, c.channels + 0.35);
   return (
     <>
-      <div style={{ position: "absolute", left: 540 - 150, top: 560, width: 300, height: 300, transform: `scale(${m})`, opacity: fade(t, c.brand + 0.25, c.brand + 0.4) }}>
-        <Mark size={300} />
+      <div
+        style={{
+          position: "absolute", left: 540 - 150, top: 560, width: 300, height: 300, transform: `scale(${m})`, opacity: fade(t, c.brand + 0.25, c.brand + 0.4),
+          filter: `drop-shadow(0 24px 48px rgba(0,0,0,${0.55 * tile})) drop-shadow(0 0 ${36 * tile}px rgba(182,167,223,${0.16 * tile}))`,
+        }}
+      >
+        <AppIcon size={300} tile={tile} />
       </div>
       <div
         style={{

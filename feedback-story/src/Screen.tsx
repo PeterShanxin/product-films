@@ -24,13 +24,14 @@ const PLATE_HOME = { x: REGION.x, y: REGION.y + REGION.h + 10 };
 const PLATE_PIN = { x: REGION.x, y: (PICTURE.y - PLATE_H) / 2 };
 const CLIP_START = 133.0; // public/footage/sintel-tent.mp4 starts here in Sintel
 
-// Sintel's own English subtitles and its published Chinese file (CC BY 3.0).
+// Sintel's own English subtitles and its published Chinese file (CC BY 3.0); the Japanese
+// lines are written for the film (the app's local model may word them differently).
 const LINES = [
-  { from: 135.0, to: 137.5, en: ["I'm searching for someone."], hans: "我在寻找一个人", hant: "我在尋找一個人" },
-  { from: 138.0, to: 142.2, en: ["Someone very dear?", "A kindred spirit?"], hans: "某人，一个很亲的人吗？很好的人？", hant: "某人，一個很親的人嗎？很好的人？" },
-  { from: 143.4, to: 145.0, en: ["A dragon."], hans: "一只龙", hant: "一隻龍" },
-  { from: 148.85, to: 151.75, en: ["A dangerous quest for a lone hunter."], hans: "一名孤独猎手的危险任务", hant: "一名孤獨獵手的危險任務" },
-  { from: 152.95, to: 155.87, en: ["I've been alone for as long as I can remember."], hans: "我从记事起就是独自一人了", hant: "我從記事起就是獨自一人了" },
+  { from: 135.0, to: 137.5, en: ["I'm searching for someone."], hans: "我在寻找一个人", ja: "人を探しているの。" },
+  { from: 138.0, to: 142.2, en: ["Someone very dear?", "A kindred spirit?"], hans: "某人，一个很亲的人吗？很好的人？", ja: "大切な人？ 心の通じ合う人？" },
+  { from: 143.4, to: 145.0, en: ["A dragon."], hans: "一只龙", ja: "ドラゴンよ。" },
+  { from: 148.85, to: 151.75, en: ["A dangerous quest for a lone hunter."], hans: "一名孤独猎手的危险任务", ja: "孤独な狩人には危険な旅だ。" },
+  { from: 152.95, to: 155.87, en: ["I've been alone for as long as I can remember."], hans: "我从记事起就是独自一人了", ja: "物心ついた時から、ずっと一人だった。" },
 ];
 const LATENCY = 0.7; // capture → translated line on the plate
 const CLEAR = 0.25; // the line leaves the screen → the plate clears
@@ -86,8 +87,8 @@ const Tools: React.FC<{ gap: number; hoverExit?: number }> = ({ gap, hoverExit =
   </>
 );
 
-const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; hoverExit?: number; pick?: number; hoverJa?: number; spin: number }> = ({
-  face, tgt, flash = 0, hoverExit = 0, pick = 0, hoverJa = 0, spin,
+const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; hoverExit?: number; pick?: number; hoverPass?: number; spin: number }> = ({
+  face, tgt, flash = 0, hoverExit = 0, pick = 0, hoverPass = 0, spin,
 }) => {
   const row: React.CSSProperties = { display: "flex", alignItems: "center", height: "100%", fontFamily: UI, fontSize: 13, lineHeight: "18px", color: C.text1, whiteSpace: "nowrap" };
   const pair = (
@@ -134,7 +135,7 @@ const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; h
   }
   // Language picker (island-language-picker.ts).
   const langs = ["简体中文", "繁體中文", "日语", "韩语", "英语（美国）", "西班牙语", "法语", "德语"];
-  const target = pick > 0.5 ? "繁體中文" : "简体中文";
+  const target = pick > 0.5 ? "日语" : "简体中文";
   const item = (name: string, on: boolean, off = false, hover = 0) => (
     <div key={name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 28, padding: "0 8px", borderRadius: 8, background: on ? "rgba(232,238,247,0.16)" : `rgba(232,238,247,${0.08 * hover})`, color: on ? C.text1 : C.text2, opacity: off ? 0.5 : 1 }}>
       <span>{name}</span>
@@ -157,7 +158,7 @@ const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; h
         <div style={{ marginTop: 22, width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", color: C.text2 }}>⇄</div>
         <div style={{ display: "grid", gap: 2 }}>
           <span style={{ margin: "0 0 4px 8px", color: C.text3, fontSize: 12 }}>目标语言</span>
-          {langs.map((l) => item(l, l === target, false, l === "日语" ? hoverJa : 0))}
+          {langs.map((l) => item(l, l === target, false, l === "韩语" ? hoverPass : 0))}
         </div>
       </div>
     </div>
@@ -167,9 +168,14 @@ void uiBold;
 
 // ── Scene schedule ───────────────────────────────────────────────────────────
 // A real session, at a pace the eye can follow: loading → waiting → the first
-// translated line → a click on the language pair opens the picker → 繁體中文 →
+// translated line → a click on the language pair opens the picker → 日语 →
 // the plate clears (as the app does on a language change) and the next line
-// arrives in Traditional → a click on exit → farewell → the island folds away.
+// arrives in Japanese → a click on exit → farewell → the island folds away.
+/** 「翻译岛」 spoken, snapped to the 16th-note grid; the score puts its glint here too. */
+export const islandShine = (tl: Timeline) => {
+  const w = words(tl, "i1");
+  return Math.round((w[w.length - 1]?.start ?? tl.cues.islandName + 2) * 8) / 8;
+};
 const islandSchedule = (tl: Timeline) => {
   const c = tl.cues;
   const w = words(tl, "i2");
@@ -179,12 +185,12 @@ const islandSchedule = (tl: Timeline) => {
   const controls = waiting + 0.6;
   const pairClick = Math.max(at(2, 1.6), controls + 0.6);
   const picker = pairClick + 0.08;
-  const hoverJa = picker + 0.45;
+  const hoverPass = picker + 0.45;
   const pickClick = picker + 0.95;
   const close = pickClick + 0.12;
   const farewell = c.farewell + 0.1;
   return {
-    name: c.islandName + 0.45, preparing, waiting, controls, pairClick, picker, hoverJa, pickClick, close,
+    name: c.islandName + 0.45, shine: islandShine(tl), preparing, waiting, controls, pairClick, picker, hoverPass, pickClick, close,
     exitHover: farewell - 0.55, exitClick: farewell - 0.12, farewell, collapse: farewell + 1.05,
   };
 };
@@ -225,14 +231,14 @@ const monitorRect = (cam: Camera): Rect => {
  *  The plate shows a line from LATENCY after it appears until CLEAR after it leaves; with nothing to
  *  show it hides (overlay-subtitle-surface.js), except for the first-run tip before any line. A
  *  language change clears the plate; only lines captured after it come back, in the new language. */
-export const overlayAt = (sintel: number, since = -Infinity, hantFrom = Infinity) => {
+export const overlayAt = (sintel: number, since = -Infinity, altFrom = Infinity) => {
   const line = LINES.find((l) => sintel >= l.from && sintel < l.to);
   const eligible = LINES.filter((l) => l.from + LATENCY >= since);
   const shown = [...eligible].reverse().find((l) => sintel >= l.from + LATENCY && sintel < l.to + CLEAR);
-  const crossed = shown && shown.from < hantFrom && sintel >= hantFrom; // cleared by the language change
+  const crossed = shown && shown.from < altFrom && sintel >= altFrom; // cleared by the language change
   const visible = shown && !crossed ? shown : undefined;
   const started = eligible.some((l) => sintel >= l.from + LATENCY);
-  const text = visible ? (visible.from >= hantFrom ? visible.hant : visible.hans) : "";
+  const text = visible ? (visible.from >= altFrom ? visible.ja : visible.hans) : "";
   // Fade in on arrival, out on clear.
   let plate = 0;
   if (!started) plate = 1;
@@ -243,11 +249,11 @@ export const overlayAt = (sintel: number, since = -Infinity, hantFrom = Infinity
 
 /** Footage, Sintel's subtitle, the capture frame and the plate, under a camera. */
 const Desktop: React.FC<{
-  t: number; cam: Camera; footage: number; since: number; plate: { x: number; y: number }; hantFrom?: number; frameLit?: number; showOverlay: number;
+  t: number; cam: Camera; footage: number; since: number; plate: { x: number; y: number }; altFrom?: number; frameLit?: number; showOverlay: number; frameOn?: number;
   blur?: number; dim?: number; clip?: Rect; children?: React.ReactNode; exiting?: number; plateOn?: number;
-}> = ({ cam, footage, since, plate, hantFrom = Infinity, frameLit = 0, showOverlay, blur = 0, dim = 0, clip, children, exiting = 0, plateOn = 1 }) => {
+}> = ({ cam, footage, since, plate, altFrom = Infinity, frameLit = 0, showOverlay, frameOn = 1, blur = 0, dim = 0, clip, children, exiting = 0, plateOn = 1 }) => {
   // Footage times are seconds into the clip; Sintel times add CLIP_START.
-  const o = overlayAt(CLIP_START + footage, CLIP_START + since, CLIP_START + hantFrom);
+  const o = overlayAt(CLIP_START + footage, CLIP_START + since, CLIP_START + altFrom);
   const m = monitorRect(cam);
   const frame = clip ?? m;
   return (
@@ -263,7 +269,7 @@ const Desktop: React.FC<{
         <div style={{ position: "absolute", inset: 0, opacity: showOverlay * (1 - exiting), filter: dim ? `brightness(${1 - dim})` : undefined }}>
           <div
             style={{
-              position: "absolute", left: REGION.x, top: REGION.y, width: REGION.w, height: REGION.h, boxSizing: "border-box", borderRadius: 8,
+              position: "absolute", left: REGION.x, top: REGION.y, width: REGION.w, height: REGION.h, boxSizing: "border-box", borderRadius: 8, opacity: frameOn,
               border: `2px solid rgba(232,238,247,${0.52 + 0.35 * frameLit})`, boxShadow: `inset 0 0 0 1px rgba(0,0,0,0.35), 0 0 ${24 * frameLit}px rgba(232,238,247,${0.5 * frameLit})`,
             }}
           />
@@ -347,7 +353,7 @@ const Demo: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
     <div style={{ position: "absolute", inset: 0, opacity: 1 - fade(t, c.sprint2 - 0.3, c.sprint2 - 0.05) }}>
       <Desktop
         t={t} cam={cam} footage={footage} since={START} plate={plate} frameLit={bump(t, still, 0.7) + 0.6 * bump(t, still + 0.4, 0.6)}
-        showOverlay={fade(t, c.demoIn + 0.35, c.demoIn + 0.6)} clip={clip} dim={0.6 * sleep}
+        showOverlay={fade(t, c.demoIn + 0.35, c.demoIn + 0.6)} clip={clip} dim={0.6 * sleep} frameOn={1 - fade(t, c.rest + 0.2, c.rest + 1.6)}
       >
         {cursorOn > 0 && (
           <div style={{ opacity: cursorOn }}>
@@ -364,7 +370,7 @@ const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const c = tl.cues;
   const s = islandSchedule(tl);
   const { face, since, prev, prevSince } = faceAt(s, t);
-  const tgtAt = (time: number) => (time >= s.close ? "繁體中文" : "简体中文");
+  const tgtAt = (time: number) => (time >= s.close ? "日语" : "简体中文");
   const tgt = tgtAt(t);
   const size = face === "picker" ? PICK : faceSize(face, tgt);
   const before = prev === "picker" ? PICK : faceSize(prev, tgtAt(prevSince));
@@ -373,17 +379,21 @@ const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const collapse = interpolate(t, [s.collapse, s.collapse + 0.26], [0, 1], { ...clamp });
   const rect = islandRect(now);
   const anchor = { x: REGION.x + REGION.w - 22, y: REGION.y - 10 };
-  // Camera: close on the island while it loads; when the first line arrives, out to frame the
-  // island and the whole plate; up into the picker while it is open; back to island + plate for
-  // the Traditional line, and it stays there through the exit.
+  // Camera: the whole screen first, then a push in onto the island while it is named (the
+  // desktop racks out of focus); out to frame the island and the whole plate when the first line
+  // arrives; up into the picker while it is open; back to island + plate for the Japanese line,
+  // and it stays there through the exit.
   const pickerOpen = glide(t, [s.picker - 0.05, s.picker + 0.4], [0, 1]) * (1 - glide(t, [s.close - 0.05, s.close + 0.45], [0, 1]));
   const both = glide(t, [s.controls - 0.1, s.controls + 0.55], [0, 1]);
   const ctrl = islandRect(faceSize("controls", "简体中文"));
   const close = { cx: ctrl.x + ctrl.w / 2, cy: anchor.y - 21, z: 2.0 };
-  const pick = { cx: anchor.x - PICK.w / 2, cy: anchor.y - PICK.h / 2 + 20, z: 1.75 };
+  // The picker fills the upper frame and the plate's bottom stays above the captions (film y 1240).
+  const pick = { cx: anchor.x - PICK.w / 2, cy: PLATE_HOME.y + PLATE_H - (1240 - 760) / 1.75, z: 1.75 };
   const pair = { cx: REGION.x + REGION.w / 2 + 60, cy: (anchor.y - 42 + PLATE_HOME.y + PLATE_H) / 2, z: 1.4 };
   const mixCam = (a: typeof close, b: typeof close, k: number) => ({ cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k), z: lerp(a.z, b.z, k) });
-  const view = mixCam(mixCam(close, pair, both), pick, pickerOpen);
+  const wide = { cx: SW / 2, cy: SH / 2 + 20, z: 1080 / SW };
+  const push = interpolate(t, [c.islandName + 0.3, s.shine + 0.1], [0, 1], { ...clamp, easing: Easing.bezier(0.45, 0, 0.2, 1) });
+  const view = mixCam(mixCam(mixCam(wide, close, push), pair, both), pick, pickerOpen);
   const cam: Camera = { ...view, ox: 540, oy: 760 };
   // The v0.14.0 tag becomes the island.
   const morph = glide(t, [c.islandName, c.islandName + 0.45], [0, 1]);
@@ -396,33 +406,35 @@ const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   // Footage holds its first frame until the first line is due when translation is running.
   const FOOT0 = s.controls - 2.7; // Sintel 135.0 "I'm searching for someone." + 0.7 s latency
   const footage = Math.max(0, t - FOOT0);
-  const blur = lerp(9, 2.5, both);
+  const blur = lerp(lerp(1, 9, push), 2.5, both);
   const bg = fade(t, c.islandName + 0.1, c.islandName + 0.6);
   const flash = bump(t, s.close + 0.1, 0.9);
   const hoverExit = fade(t, s.exitHover, s.exitHover + 0.15) * (1 - fade(t, s.farewell - 0.05, s.farewell));
   const exiting = fade(t, s.farewell + 0.1, s.farewell + 0.5);
   const gone = 1 - fade(t, s.collapse + 0.1, s.collapse + 0.45);
-  // Cursor, in overlay CSS px: onto the language pair, into the picker (past 日语 to 繁體中文), then to exit.
-  const ctrl2 = islandRect(faceSize("controls", "繁體中文"));
+  // Cursor, in overlay CSS px: onto the language pair, up into the picker (past 韩语 to 日语), then to exit.
+  const ctrl2 = islandRect(faceSize("controls", "日语"));
   const pk = islandRect(PICK);
   const pts = {
     enter: { x: anchor.x + 40, y: anchor.y + 70 },
     pair: { x: ctrl.x + 7 + pairW("简体中文") / 2, y: ctrl.y + ctrl.h / 2 },
+    ko: { x: pk.x + 244, y: pk.y + 172 },
     ja: { x: pk.x + 244, y: pk.y + 142 },
-    hant: { x: pk.x + 244, y: pk.y + 112 },
     exit: { x: ctrl2.x + ctrl2.w - 7 - BTN / 2, y: ctrl2.y + ctrl2.h / 2 },
   };
-  const keys = [s.controls + 0.1, s.pairClick - 0.05, s.hoverJa, s.pickClick - 0.05, s.close + 0.5, s.exitClick - 0.05];
-  const path = [pts.enter, pts.pair, pts.ja, pts.hant, pts.hant, pts.exit];
+  const keys = [s.controls + 0.1, s.pairClick - 0.05, s.hoverPass, s.pickClick - 0.05, s.close + 0.5, s.exitClick - 0.05];
+  const path = [pts.enter, pts.pair, pts.ko, pts.ja, pts.ja, pts.exit];
   const cur = { x: glide(t, keys, path.map((p) => p.x)), y: glide(t, keys, path.map((p) => p.y)) };
   const curOn = fade(t, s.controls, s.controls + 0.2) * (1 - fade(t, s.farewell + 0.2, s.farewell + 0.45));
   const press = Math.min(1, bump(t, s.pairClick, 0.16) + bump(t, s.pickClick, 0.16) + bump(t, s.exitClick, 0.16));
   const curCanvas = toCanvas(cam, cur.x, cur.y);
+  const sweep = interpolate(t, [s.shine - 0.02, s.shine + 0.55], [-0.3, 1.3], { ...clamp, easing: Easing.bezier(0.3, 0, 0.3, 1) });
+  const glow = bump(t, s.shine + 0.1, 1.1);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: gone }}>
       <div style={{ position: "absolute", inset: 0, opacity: bg }}>
         <Desktop
-          t={t} cam={cam} footage={footage} since={0} plate={PLATE_HOME} hantFrom={s.close - FOOT0} showOverlay={1}
+          t={t} cam={cam} footage={footage} since={0} plate={PLATE_HOME} altFrom={s.close - FOOT0} showOverlay={1}
           blur={blur} dim={0.35} exiting={exiting} plateOn={fade(t, s.controls - 0.1, s.controls)}
         />
       </div>
@@ -430,10 +442,13 @@ const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
         <div
           style={{
             ...box(shell), background: C.ink, overflow: "hidden",
-            boxShadow: `0 0 0 ${1 * cam.z}px rgba(255,255,255,0.11), 0 ${10 * cam.z}px ${28 * cam.z}px ${-8 * cam.z}px rgba(0,0,0,0.7)`,
-            transform: `scale(${1 - collapse})`, transformOrigin: "100% 100%",
+            boxShadow: `0 0 0 ${1 * cam.z}px rgba(255,255,255,0.11), 0 ${10 * cam.z}px ${28 * cam.z}px ${-8 * cam.z}px rgba(0,0,0,0.7), 0 0 ${48 * glow}px ${6 * glow}px rgba(182,167,223,${0.45 * glow})`,
+            transform: `scale(${(1 - collapse) * (1 + 0.05 * bump(t, s.shine, 0.45))})`, transformOrigin: "100% 100%",
           }}
         >
+          {sweep > -0.3 && sweep < 1.3 && (
+            <div style={{ position: "absolute", inset: 0, zIndex: 2, background: `linear-gradient(110deg, rgba(255,255,255,0) ${sweep * 100 - 16}%, rgba(246,245,250,0.42) ${sweep * 100}%, rgba(255,255,255,0) ${sweep * 100 + 16}%)` }} />
+          )}
           {/* Like the app, the old face stays while the shape morphs and fades as the new one arrives. */}
           {t - since < 0.25 && prev !== face && (
             <div style={{ position: "absolute", right: 0, bottom: 0, width: before.w, height: before.h, transformOrigin: "100% 100%", transform: `scale(${cam.z})`, opacity: content * (1 - fade(t, since, since + 0.2)) }}>
@@ -443,7 +458,7 @@ const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
           <div style={{ position: "absolute", right: 0, bottom: 0, width: size.w, height: size.h, transformOrigin: "100% 100%", transform: `scale(${cam.z})`, opacity: content * fade(t, since + 0.05, since + 0.22) }}>
             <FaceView
               face={face} tgt={tgt} t={t} flash={flash + 0.6 * bump(t, s.pairClick, 0.3)} hoverExit={hoverExit}
-              pick={fade(t, s.pickClick, s.pickClick + 0.08)} hoverJa={fade(t, s.hoverJa - 0.1, s.hoverJa) * (1 - fade(t, s.hoverJa + 0.3, s.hoverJa + 0.4))} spin={(t * 360) / 1.1}
+              pick={fade(t, s.pickClick, s.pickClick + 0.08)} hoverPass={fade(t, s.hoverPass - 0.1, s.hoverPass) * (1 - fade(t, s.hoverPass + 0.3, s.hoverPass + 0.4))} spin={(t * 360) / 1.1}
             />
           </div>
         </div>

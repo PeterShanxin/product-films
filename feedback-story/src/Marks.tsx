@@ -10,6 +10,36 @@ export const Mark: React.FC<{ size: number }> = ({ size }) => (
   </svg>
 );
 
+/** The app icon (docs/assets/logo.svg): the same mark on its rounded tile. `tile` grows the tile
+ *  out from behind the mark (0 → none, 1 → full size). */
+export const AppIcon: React.FC<{ size: number; tile: number }> = ({ size, tile }) => {
+  const k = 0.55 + 0.45 * tile;
+  return (
+    <svg width={size} height={size} viewBox="0 0 128 128" style={{ overflow: "visible" }}>
+      <defs>
+        <linearGradient id="app-tile" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#292a35" />
+          <stop offset="1" stopColor="#15161d" />
+        </linearGradient>
+        <linearGradient id="app-translation" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#d2c8f5" />
+          <stop offset="1" stopColor="#a393d0" />
+        </linearGradient>
+      </defs>
+      {tile > 0 && (
+        <rect
+          x={64 - 60 * k} y={64 - 60 * k} width={120 * k} height={120 * k} rx={28 * k} fill="url(#app-tile)"
+          stroke="rgba(255,255,255,0.08)" strokeWidth={1} opacity={Math.min(1, tile * 1.6)}
+        />
+      )}
+      <rect x="42" y="46" width="64" height="48" rx="11" fill="url(#app-translation)" />
+      <rect x="22" y="30" width="72" height="50" rx="11" fill="#20212a" stroke="#f6f5fa" strokeWidth="5" />
+      <rect x="36" y="45" width="43" height="5" rx="2.5" fill="#f6f5fa" />
+      <rect x="36" y="58" width="28" height="5" rx="2.5" fill="#f6f5fa" />
+    </svg>
+  );
+};
+
 /** A five-point star, outlined or filled, in a 24-unit box. */
 export const starPath = (() => {
   const points: string[] = [];

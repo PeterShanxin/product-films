@@ -29,7 +29,7 @@ as the body, a little C (self-roast), no D (searching for the user).
 | 6 | Sprint 1 | Real merged PRs scroll in, a counter and a clock (12月2日 01:09 → …); #381 lights up; **v0.13.0** stamps | Driving hand drums; hit on 发布 |
 | 7 | Demo | The release tag opens into a screen playing Sintel; the cursor drags the translated plate into the top black bar while the capture frame stays and glows; the next line is translated in the new spot; a double-click glides it home | Lighter groove |
 | 8 | Twist | The screen dims (「本来想收工了……」) — 「并没有」 — the feed slams back, day 3, **v0.14.0** | Fake ending, then the drive again |
-| 9 | Island | The v0.14.0 pill becomes the Translation Island: loading → waiting → language picker (简体 → 繁體) → controls → exit, then 「翻译已停止，妙影仍在后台运行」 and it folds away | Climax: violin line over the groove |
+| 9 | Island | The v0.14.0 pill becomes the Translation Island on the whole screen, the camera pushes in and the island glints on 「翻译岛」: loading → waiting → language picker (简体 → 日语) → controls → exit, then 「翻译已停止，妙影仍在后台运行」 and it folds away | Climax: violin line over the groove |
 | 10 | Tally + callback | 「3 天 · 2 个版本 · 31 个 PR」; the Star button returns, its counter spins… **4** | Dead stop again; 叮 |
 | 11 | Thanks | The closed issue; its sentence becomes a subtitle plate and drifts up; then an empty feedback box 「下一个功能……」 | Warm, no drums |
 | 12 | Brand | The box becomes the mark; Meowcal Sub · 妙影; 现已登陆 Windows · GitHub · Microsoft Store | Final chord, chime glissando |

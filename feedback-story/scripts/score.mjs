@@ -211,6 +211,10 @@ hit("clap", island, 0.7); // a sharp front to the climax
 harmony(island, farewell, ["F", "Dm", "Bb", "C"], 4, { vel: 0.42, style: "stab" });
 drumsFor(island, farewell, "drop", 1.05);
 hook(island, [HOOK[0], HOOK[1], HOOK[2], HOME], farewell, { vel: 0.6, double: 0.3 });
+// The glint on 「翻译岛」 (Screen.tsx islandShine: the word's start on the 16th grid), over the Dm bar.
+const i1 = tl.lines.find((l) => l.id === "i1");
+const shine = B(Math.round((i1?.captions.at(-1)?.start ?? c.islandName + 2) * 8) / 8);
+[81, 86, 89, 93].forEach((m, i) => chime(shine + i * 0.125, m, 0.22 + i * 0.03));
 // Farewell: one chord that lets go.
 piano.push([r3(farewell), CH.F.p, 3.5, 0.38]);
 sub.push([r3(farewell), 29, 2, 0.6]);

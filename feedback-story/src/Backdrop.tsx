@@ -14,7 +14,8 @@ const VIDEO_TOP = 1920 * 0.19;
 
 export const Backdrop: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const away = Math.max(...screenScenes(tl).map(([a, b]) => fade(t, a - 0.35, a) * (1 - fade(t, b, b + 0.4))));
-  const on = 1 - away;
+  // It also clears for the brand, so the end card stands alone.
+  const on = (1 - away) * (1 - fade(t, tl.cues.brand - 0.2, tl.cues.brand + 0.6));
   const loopT = t % SCREEN.CLIP_LENGTH;
   // The overlay (Sintel's line and the translated plate) below the captions, small enough to fit the width.
   const scale = 1.35;

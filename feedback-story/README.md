@@ -93,13 +93,18 @@ prep, source at `main` 2026-12-05):
 - **Backdrop:** a darkened loop of the same Sintel clip with the overlay on
   it runs behind the story (not behind the two screen scenes) so the frame
   always has motion.
+- **Capture frame fade:** the app fades the frame after 4 s without the pointer
+  (`overlay.js` `FRAME_FADE_DELAY_MS`, 0.6 s in `overlay.css`); the film starts
+  it with the screen dimming and eases it over 1.4 s.
+- **End card:** the app icon as `docs/assets/logo.svg` draws it, mark on its
+  rounded tile; the backdrop clears for it.
 - **Before v0.13** the plate sat under the capture region and only the frame
   could be dragged (v0.12.2 `overlay-geometry.js`); the film shows the v0.13
   behaviour: drag the plate alone, the frame stays, double-click resets with
   the 180 ms glide.
-- **Translations** on the plate are Sintel's published Chinese subtitle file
-  (Traditional by character conversion), shown 0.7 s after the line appears.
-  They are not Meowcal's own HY-MT output. The cursor is a Windows 11 arrow.
+- **Translations** on the plate are Sintel's published Chinese subtitle file,
+  shown 0.7 s after the line appears; the one Japanese line after the language
+  switch is written for the film. Neither is Meowcal's own HY-MT output. The cursor is a Windows 11 arrow.
 - **GitHub UI** (repo header, issue card, PR rows, release tag) is redrawn in
   GitHub's dark theme with real data; it is not a screenshot.
 - The 「我自己点的」 star is the first stargazer (2026-09-22, PeterShanxin).
