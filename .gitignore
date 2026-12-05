@@ -22,3 +22,10 @@ astra-first-look/public/film/
 astra-first-look/public/loops/*.mp4
 astra-first-look/public/cover/
 astra-first-look/public/*.wav
+
+# feedback-story: footage, fonts, narration (private for cut C) and mixes are rebuilt locally
+feedback-story/public/footage/
+feedback-story/public/fonts/
+feedback-story/public/vo/
+feedback-story/public/audio/
+feedback-story/public/cover/

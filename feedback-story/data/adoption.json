@@ -1,0 +1,21 @@
+{
+  "source": "Meowcal Sub adoption dashboard snapshot (GitHub Releases installers + Microsoft Partner Center), generated 2026-12-04T14:27:51Z; Store backup page checked 2026-12-05",
+  "githubInstallerDownloads": { "total": 881, "releases": 27, "asOf": "2026-12-04T14:27:51Z" },
+  "store": {
+    "installsTotal": 61, "installsSince": "2026-10-02",
+    "installs30d": 53, "window30d": ["2026-11-03", "2026-12-02"],
+    "dailyActiveDevices": [
+      ["2026-11-22", 5], ["2026-11-23", 1], ["2026-11-24", 2], ["2026-11-25", 5], ["2026-11-26", 3],
+      ["2026-11-27", 3], ["2026-11-28", 1], ["2026-11-29", 1], ["2026-11-30", 3], ["2026-12-01", 1], ["2026-12-02", 4]
+    ],
+    "executedAt": "2026-12-03T06:57:28Z"
+  },
+  "stars": { "count": 4, "ownStarFirst": true, "checkedAt": "2026-12-05T00:10:00+08:00" },
+  "feedback": {
+    "issue": 371, "createdAt": "2026-12-01T17:09:36Z", "appVersion": "0.12.1",
+    "title": "Allow dragging translated subtitles to any position",
+    "label": "source:app",
+    "fixedBy": 381, "fixMergedAt": "2026-12-02T11:09:44Z"
+  },
+  "releases": { "v0.13.0": "2026-12-03T11:33:45Z", "v0.14.0": "prepared 2026-12-04T14:55:23Z (PR #411); not yet published when checked 2026-12-05 00:08 +08:00" }
+}

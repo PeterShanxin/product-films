@@ -15,6 +15,7 @@ frame-based timeline per film.
 
 | Folder | Film | Cuts | Status |
 | --- | --- | --- | --- |
+| [`feedback-story/`](feedback-story/) | 一条反馈，三天两个版本: a developer diary — 881 downloads, 4 GitHub stars (one the developer's own), a real user's feedback from the app, then two releases in three days and the Translation Island. Three cuts compare no narration, an AI narrator and the owner's cloned voice. | 62–82 s portrait ×3, four 3:4 covers | In review |
 | [`remote-commander-tray-launch/`](remote-commander-tray-launch/) | Using Desktop Commander Remote? Close its window and your PC goes offline. One take in which that PowerShell window folds into the tray's real status icon, which then starts at sign-in, restarts after a crash, asks only when sign-in is needed, and opens its real menu. English and Chinese cuts. | 35 s landscape 1080p60 (EN + ZH) and covers | Released: [rct-launch-v1.1.0](https://github.com/PeterShanxin/product-films/releases/tag/rct-launch-v1.1.0) |
 
 ### Meowcal Sub

@@ -28,7 +28,18 @@
     "studio:astra-first-look": "remotion studio astra-first-look/src/index.tsx --public-dir=astra-first-look/public --no-open",
     "audio:astra-first-look": "node astra-first-look/audio/score/render-score.mjs astra-first-look/audio/score.json astra-first-look/public/score.wav --ffmpeg ffmpeg",
     "render:astra-first-look": "remotion render astra-first-look/src/index.tsx AstraFirstLook astra-first-look/out/picture.mp4 --public-dir=astra-first-look/public --muted --crf=16 && ffmpeg -v error -y -i astra-first-look/out/picture.mp4 -i astra-first-look/public/score.wav -map 0:v -map 1:a -c:v copy -af volume=-0.6dB -c:a aac -b:a 256k -ar 48000 -movflags +faststart -t 46 astra-first-look/out/astra-first-look.mp4",
-    "cover:astra-first-look": "remotion still astra-first-look/src/index.tsx AstraFirstLookCover astra-first-look/out/cover.png --public-dir=astra-first-look/public"
+    "cover:astra-first-look": "remotion still astra-first-look/src/index.tsx AstraFirstLookCover astra-first-look/out/cover.png --public-dir=astra-first-look/public",
+    "studio:feedback-story": "remotion studio feedback-story/src/index.tsx --public-dir=feedback-story/public --no-open",
+    "timeline:feedback-story:A": "node feedback-story/scripts/timeline.mjs A",
+    "audio:feedback-story:A": "node feedback-story/scripts/audio.mjs A",
+    "render:feedback-story:A": "remotion render feedback-story/src/index.tsx StoryASilent feedback-story/out/picture.A.mp4 --public-dir=feedback-story/public --muted --crf=16 && ffmpeg -v error -y -i feedback-story/out/picture.A.mp4 -i feedback-story/public/audio/mix.A.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest feedback-story/out/feedback-story-A.mp4",
+    "timeline:feedback-story:B": "node feedback-story/scripts/timeline.mjs B",
+    "audio:feedback-story:B": "node feedback-story/scripts/audio.mjs B",
+    "render:feedback-story:B": "remotion render feedback-story/src/index.tsx StoryBSilent feedback-story/out/picture.B.mp4 --public-dir=feedback-story/public --muted --crf=16 && ffmpeg -v error -y -i feedback-story/out/picture.B.mp4 -i feedback-story/public/audio/mix.B.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest feedback-story/out/feedback-story-B.mp4",
+    "timeline:feedback-story:C": "node feedback-story/scripts/timeline.mjs C",
+    "audio:feedback-story:C": "node feedback-story/scripts/audio.mjs C",
+    "render:feedback-story:C": "remotion render feedback-story/src/index.tsx StoryCSilent feedback-story/out/picture.C.mp4 --public-dir=feedback-story/public --muted --crf=16 && ffmpeg -v error -y -i feedback-story/out/picture.C.mp4 -i feedback-story/public/audio/mix.C.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest feedback-story/out/feedback-story-C.mp4",
+    "covers:feedback-story": "node feedback-story/scripts/covers.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.529",
