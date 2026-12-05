@@ -64,6 +64,7 @@ const SECTIONS = [
   { id: "island", lead: 0.125, tail: 0, items: [
     { vo: "i1", text: "我最喜欢的新功能：翻译岛。", textSec: 2.0, cue: "islandName" },
     { vo: "i2", text: "加载、等待、换语言、退出，全在这颗小药丸里。", textSec: 5.0, cue: "islandTour" },
+    { hold: 1.0 }, // time for the language switch and the exit click
     { hold: 1.5, cue: "farewell", at: "start" },
   ] },
   { id: "tally", lead: 0.125, tail: 0, items: [

@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Html5Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { timelines, type Timeline, type Version } from "./clock";
+import { Backdrop } from "./Backdrop";
 import { Captions } from "./Captions";
 import { Finale } from "./Finale";
 import { Hook } from "./Hook";
@@ -22,6 +23,7 @@ export const Film: React.FC<FilmProps> = ({ version, silent }) => {
     <TimelineContext.Provider value={tl}>
       <AbsoluteFill style={{ background: C.bg, overflow: "hidden" }}>
         <FontGate>
+          <Backdrop t={t} tl={tl} />
           <Glow t={t} tl={tl} />
           <Screen t={t} tl={tl} />
           <Hook t={t} tl={tl} />

@@ -57,10 +57,14 @@ const BTN_FONT = 30;
 type Btn = { label: string; count: string; icon: React.ReactNode };
 const buttonWidth = (b: Btn) => 22 + 32 + 12 + measure(b.label, BTN_FONT, 600) + 16 + Math.max(40, measure(b.count, 28, 600) + 28) + 16;
 
+/** `x` is the button's centre. */
 export const StarButton: React.FC<{ x: number; y: number; count: string; lit?: number }> = ({ x, y, count, lit = 0 }) => {
-  const b: Btn = { label: "Star", count, icon: <Star size={32} color={C.ghMuted} stroke={2} /> };
-  return <Button b={b} x={x} y={y} lit={lit} />;
+  // The developer starred their own repo, so GitHub shows the starred state.
+  const b: Btn = { label: "Starred", count, icon: <Star size={32} filled color={C.star} stroke={1.2} /> };
+  return <Button b={b} x={x - buttonWidth(b) / 2} y={y} lit={lit} />;
 };
+export const starButtonWidth = (count = "4") =>
+  buttonWidth({ label: "Starred", count, icon: null });
 
 const Button: React.FC<{ b: Btn; x: number; y: number; lit?: number }> = ({ b, x, y, lit = 0 }) => (
   <div
@@ -86,7 +90,7 @@ const Button: React.FC<{ b: Btn; x: number; y: number; lit?: number }> = ({ b, x
 const buttons = (): Btn[] => [
   { label: "Watch", count: "0", icon: <EyeIcon size={32} /> },
   { label: "Fork", count: "0", icon: <ForkIcon size={32} /> },
-  { label: "Star", count: "4", icon: <Star size={32} color={C.ghMuted} stroke={2} /> },
+  { label: "Starred", count: "4", icon: <Star size={32} filled color={C.star} stroke={1.2} /> },
 ];
 
 /** Where the Star counter sits on the card at rest, for the camera push. */

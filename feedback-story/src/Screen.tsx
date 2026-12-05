@@ -6,7 +6,7 @@ import { TAG } from "./Sprint";
 import {
   bump, C, clamp, fade, glide, islandSpring, lerp, measure, mixRect, reveal, settle, UI, box, type Rect,
 } from "./theme";
-import { interpolate } from "remotion";
+import { Easing, interpolate } from "remotion";
 
 // ── The screen, in the overlay's own CSS pixels ──────────────────────────────
 // A 1920 × 1080 laptop panel at 150 % scaling is 1280 × 720 CSS px; Sintel
@@ -15,7 +15,9 @@ import { interpolate } from "remotion";
 const SW = 1280;
 const SH = 720;
 const PICTURE = { y: (SH - SW / (1920 / 818)) / 2, h: SW / (1920 / 818) };
-const REGION = { x: 380, y: 530, w: 520, h: 56 };
+// Wide enough for Sintel's longest line ("I've been alone for as long as I can remember.") and
+// tall enough for its two-line cue ("Someone very dear? / A kindred spirit?"), 6 px clear each side.
+export const REGION = { x: 280, y: 516, w: 720, h: 84 };
 const FONT = 36; // plate text size; the app allows 20–48 (overlay-appearance.js)
 const PLATE_H = 8 + 10 + FONT * 1.4 + 2;
 const PLATE_HOME = { x: REGION.x, y: REGION.y + REGION.h + 10 };
@@ -31,6 +33,7 @@ const LINES = [
   { from: 152.95, to: 155.87, en: ["I've been alone for as long as I can remember."], hans: "我从记事起就是独自一人了", hant: "我從記事起就是獨自一人了" },
 ];
 const LATENCY = 0.7; // capture → translated line on the plate
+const CLEAR = 0.25; // the line leaves the screen → the plate clears
 
 type Camera = { cx: number; cy: number; z: number; ox: number; oy: number };
 const toCanvas = (cam: Camera, x: number, y: number) => ({ x: cam.ox + (x - cam.cx) * cam.z, y: cam.oy + (y - cam.cy) * cam.z });
@@ -83,8 +86,8 @@ const Tools: React.FC<{ gap: number; hoverExit?: number }> = ({ gap, hoverExit =
   </>
 );
 
-const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; hoverExit?: number; pick?: number; spin: number }> = ({
-  face, tgt, flash = 0, hoverExit = 0, pick = 0, spin,
+const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; hoverExit?: number; pick?: number; hoverJa?: number; spin: number }> = ({
+  face, tgt, flash = 0, hoverExit = 0, pick = 0, hoverJa = 0, spin,
 }) => {
   const row: React.CSSProperties = { display: "flex", alignItems: "center", height: "100%", fontFamily: UI, fontSize: 13, lineHeight: "18px", color: C.text1, whiteSpace: "nowrap" };
   const pair = (
@@ -132,8 +135,8 @@ const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; h
   // Language picker (island-language-picker.ts).
   const langs = ["简体中文", "繁體中文", "日语", "韩语", "英语（美国）", "西班牙语", "法语", "德语"];
   const target = pick > 0.5 ? "繁體中文" : "简体中文";
-  const item = (name: string, on: boolean, off = false) => (
-    <div key={name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 28, padding: "0 8px", borderRadius: 8, background: on ? "rgba(232,238,247,0.16)" : "transparent", color: on ? C.text1 : C.text2, opacity: off ? 0.5 : 1 }}>
+  const item = (name: string, on: boolean, off = false, hover = 0) => (
+    <div key={name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 28, padding: "0 8px", borderRadius: 8, background: on ? "rgba(232,238,247,0.16)" : `rgba(232,238,247,${0.08 * hover})`, color: on ? C.text1 : C.text2, opacity: off ? 0.5 : 1 }}>
       <span>{name}</span>
       <span style={{ visibility: on ? "visible" : "hidden" }}>✓</span>
     </div>
@@ -154,7 +157,7 @@ const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; h
         <div style={{ marginTop: 22, width: 26, height: 26, display: "flex", alignItems: "center", justifyContent: "center", color: C.text2 }}>⇄</div>
         <div style={{ display: "grid", gap: 2 }}>
           <span style={{ margin: "0 0 4px 8px", color: C.text3, fontSize: 12 }}>目标语言</span>
-          {langs.map((l) => item(l, l === target))}
+          {langs.map((l) => item(l, l === target, false, l === "日语" ? hoverJa : 0))}
         </div>
       </div>
     </div>
@@ -163,31 +166,39 @@ const FaceView: React.FC<{ face: Face; tgt: string; t: number; flash?: number; h
 void uiBold;
 
 // ── Scene schedule ───────────────────────────────────────────────────────────
+// A real session, at a pace the eye can follow: loading → waiting → the first
+// translated line → a click on the language pair opens the picker → 繁體中文 →
+// the plate clears (as the app does on a language change) and the next line
+// arrives in Traditional → a click on exit → farewell → the island folds away.
 const islandSchedule = (tl: Timeline) => {
   const c = tl.cues;
   const w = words(tl, "i2");
-  const tour = tl.version === "A" ? [0, 1.0, 2.0, 3.4, 4.2].map((d) => c.islandTour + d) : [0, 1, 2, 3, 4].map((i) => (w[i]?.start ?? c.islandTour + i) - 0.12);
+  const at = (i: number, d: number) => (tl.version === "A" ? c.islandTour + d : (w[i]?.start ?? c.islandTour + d) - 0.12);
+  const preparing = Math.max(c.islandName + 1.3, at(0, 0));
+  const waiting = Math.max(preparing + 0.7, at(1, 0.8));
+  const controls = waiting + 0.6;
+  const pairClick = Math.max(at(2, 1.6), controls + 0.6);
+  const picker = pairClick + 0.08;
+  const hoverJa = picker + 0.45;
+  const pickClick = picker + 0.95;
+  const close = pickClick + 0.12;
+  const farewell = c.farewell + 0.1;
   return {
-    name: c.islandName + 0.45,
-    preparing: tour[0],
-    waiting: tour[1],
-    picker: tour[2],
-    pick: tour[2] + 0.55,
-    close: Math.max(tour[2] + 1.0, tour[3] - 0.15),
-    hoverExit: tour[3],
-    pullBack: tour[4],
-    farewell: c.farewell + 0.1,
-    collapse: c.farewell + 1.15,
+    name: c.islandName + 0.45, preparing, waiting, controls, pairClick, picker, hoverJa, pickClick, close,
+    exitHover: farewell - 0.55, exitClick: farewell - 0.12, farewell, collapse: farewell + 1.05,
   };
 };
+type Schedule = ReturnType<typeof islandSchedule>;
 
-const faceAt = (s: ReturnType<typeof islandSchedule>, t: number): { face: Face; since: number; prev: Face } => {
+const faceAt = (s: Schedule, t: number): { face: Face; since: number; prev: Face; prevSince: number } => {
   const steps: [number, Face][] = [
-    [s.name, "started"], [s.preparing, "preparing"], [s.waiting, "waiting"], [s.picker, "picker"], [s.close, "controls"], [s.farewell, "farewell"],
+    [s.name, "started"], [s.preparing, "preparing"], [s.waiting, "waiting"], [s.controls, "controls"],
+    [s.picker, "picker"], [s.close, "controls"], [s.farewell, "farewell"],
   ];
   let i = 0;
   while (i + 1 < steps.length && t >= steps[i + 1][0]) i++;
-  return { face: steps[i][1], since: steps[i][0], prev: steps[Math.max(0, i - 1)][1] };
+  const p = Math.max(0, i - 1);
+  return { face: steps[i][1], since: steps[i][0], prev: steps[p][1], prevSince: steps[p][0] };
 };
 
 export const Screen: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
@@ -197,6 +208,11 @@ export const Screen: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   if (!demo && !island) return null;
   return demo ? <Demo t={t} tl={tl} /> : <Island t={t} tl={tl} />;
 };
+/** When the two screen scenes are on, for the moving backdrop to step aside. */
+export const screenScenes = (tl: Timeline): [number, number][] => [
+  [tl.cues.demoIn - 0.05, tl.cues.sprint2],
+  [tl.cues.islandName - 0.05, tl.cues.tally + 0.3],
+];
 
 // The monitor at rest fills the frame width, centred a little above the middle.
 const REST: Camera = { cx: SW / 2, cy: SH / 2, z: 1080 / SW, ox: 540, oy: 800 };
@@ -205,21 +221,35 @@ const monitorRect = (cam: Camera): Rect => {
   return { x: a.x, y: a.y, w: SW * cam.z, h: SH * cam.z, r: 28 };
 };
 
+/** The overlay's behaviour for a moment of footage: Sintel's line on screen, and what the plate shows.
+ *  The plate shows a line from LATENCY after it appears until CLEAR after it leaves; with nothing to
+ *  show it hides (overlay-subtitle-surface.js), except for the first-run tip before any line. A
+ *  language change clears the plate; only lines captured after it come back, in the new language. */
+export const overlayAt = (sintel: number, since = -Infinity, hantFrom = Infinity) => {
+  const line = LINES.find((l) => sintel >= l.from && sintel < l.to);
+  const eligible = LINES.filter((l) => l.from + LATENCY >= since);
+  const shown = [...eligible].reverse().find((l) => sintel >= l.from + LATENCY && sintel < l.to + CLEAR);
+  const crossed = shown && shown.from < hantFrom && sintel >= hantFrom; // cleared by the language change
+  const visible = shown && !crossed ? shown : undefined;
+  const started = eligible.some((l) => sintel >= l.from + LATENCY);
+  const text = visible ? (visible.from >= hantFrom ? visible.hant : visible.hans) : "";
+  // Fade in on arrival, out on clear.
+  let plate = 0;
+  if (!started) plate = 1;
+  else if (visible) plate = reveal(sintel, visible.from + LATENCY, visible.from + LATENCY + 0.15) * (1 - fade(sintel, visible.to + CLEAR - 0.12, visible.to + CLEAR));
+  const fresh = visible ? reveal(sintel, visible.from + LATENCY, visible.from + LATENCY + 0.2) : 0;
+  return { line, text, placeholder: !started, plate, fresh };
+};
+
 /** Footage, Sintel's subtitle, the capture frame and the plate, under a camera. */
 const Desktop: React.FC<{
   t: number; cam: Camera; footage: number; since: number; plate: { x: number; y: number }; hantFrom?: number; frameLit?: number; showOverlay: number;
-  blur?: number; dim?: number; clip?: Rect; children?: React.ReactNode; exiting?: number;
-}> = ({ t, cam, footage, since, plate, hantFrom = Infinity, frameLit = 0, showOverlay, blur = 0, dim = 0, clip, children, exiting = 0 }) => {
+  blur?: number; dim?: number; clip?: Rect; children?: React.ReactNode; exiting?: number; plateOn?: number;
+}> = ({ cam, footage, since, plate, hantFrom = Infinity, frameLit = 0, showOverlay, blur = 0, dim = 0, clip, children, exiting = 0, plateOn = 1 }) => {
   // Footage times are seconds into the clip; Sintel times add CLIP_START.
-  const sintel = CLIP_START + footage;
-  const line = LINES.find((l) => sintel >= l.from && sintel < l.to);
-  const shown = [...LINES].reverse().find((l) => sintel >= l.from + LATENCY && l.from + LATENCY >= CLIP_START + since);
-  const text = shown ? (shown.from + LATENCY >= CLIP_START + hantFrom ? shown.hant : shown.hans) : "";
-  const placeholder = !shown;
-  const fresh = shown ? reveal(sintel, shown.from + LATENCY, shown.from + LATENCY + 0.2) : 0;
+  const o = overlayAt(CLIP_START + footage, CLIP_START + since, CLIP_START + hantFrom);
   const m = monitorRect(cam);
   const frame = clip ?? m;
-  void t;
   return (
     <div style={{ ...box(frame), overflow: "hidden", background: "#000", boxShadow: "0 40px 120px rgba(0,0,0,0.7), 0 0 0 10px #1a1d26, 0 0 0 12px rgba(255,255,255,0.16)", boxSizing: "border-box" }}>
       <div style={{ position: "absolute", left: m.x - frame.x, top: m.y - frame.y, width: SW, height: SH, transformOrigin: "0 0", transform: `scale(${cam.z})` }}>
@@ -227,38 +257,57 @@ const Desktop: React.FC<{
           <div style={{ position: "absolute", left: 0, top: PICTURE.y, width: SW, height: PICTURE.h, overflow: "hidden" }}>
             <OffthreadVideo src={staticFile("footage/sintel-tent.mp4")} startFrom={0} muted style={{ width: SW, height: PICTURE.h }} />
           </div>
-          {line && (
-            <div style={{ position: "absolute", left: 0, width: SW, top: REGION.y + REGION.h / 2 - line.en.length * 18 - (line.en.length - 1) * 0, textAlign: "center", fontFamily: '"Segoe UI", Arial, sans-serif', fontWeight: 600, fontSize: 30, lineHeight: "36px", color: "#fff", textShadow: "0 0 3px #000, 0 2px 3px #000, 0 0 1px #000" }}>
-              {line.en.map((l) => <div key={l}>{l}</div>)}
-            </div>
-          )}
+          {o.line && <SintelLine en={o.line.en} />}
         </div>
-        <div style={{ position: "absolute", inset: 0, opacity: showOverlay * (1 - exiting) }}>
+        {/* The overlay dims with the screen. */}
+        <div style={{ position: "absolute", inset: 0, opacity: showOverlay * (1 - exiting), filter: dim ? `brightness(${1 - dim})` : undefined }}>
           <div
             style={{
               position: "absolute", left: REGION.x, top: REGION.y, width: REGION.w, height: REGION.h, boxSizing: "border-box", borderRadius: 8,
               border: `2px solid rgba(232,238,247,${0.52 + 0.35 * frameLit})`, boxShadow: `inset 0 0 0 1px rgba(0,0,0,0.35), 0 0 ${24 * frameLit}px rgba(232,238,247,${0.5 * frameLit})`,
             }}
           />
-          <div
-            style={{
-              position: "absolute", left: plate.x, top: plate.y + 6 * exiting, width: REGION.w, height: PLATE_H, boxSizing: "border-box",
-              padding: "8px 20px 10px", background: C.plate, borderRadius: 10, border: "1px solid rgba(255,255,255,0.09)",
-              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)", textAlign: "center", overflow: "hidden",
-            }}
-          >
-            {placeholder ? (
-              <div style={{ fontFamily: UI, fontSize: 16, lineHeight: "30px", color: C.text2, marginTop: 9 }}>小提示：拖动可移动字幕</div>
-            ) : (
-              <div style={{ fontFamily: UI, fontWeight: 500, fontSize: FONT, lineHeight: 1.4, color: "#fff", opacity: 0.4 + 0.6 * fresh, whiteSpace: "nowrap" }}>{text}</div>
-            )}
-          </div>
+          <Plate x={plate.x} y={plate.y + 6 * exiting} o={o} opacity={plateOn} />
           {children}
         </div>
       </div>
     </div>
   );
 };
+
+const SintelLine: React.FC<{ en: string[] }> = ({ en }) => (
+  <div style={{ position: "absolute", left: 0, width: SW, top: REGION.y + REGION.h / 2 - en.length * 18, textAlign: "center", fontFamily: '"Segoe UI", Arial, sans-serif', fontWeight: 600, fontSize: 30, lineHeight: "36px", color: "#fff", textShadow: "0 0 3px #000, 0 2px 3px #000, 0 0 1px #000" }}>
+    {en.map((l) => <div key={l}>{l}</div>)}
+  </div>
+);
+
+const Plate: React.FC<{ x: number; y: number; o: ReturnType<typeof overlayAt>; opacity?: number }> = ({ x, y, o, opacity = 1 }) => (
+  <div
+    style={{
+      position: "absolute", left: x, top: y, width: REGION.w, height: PLATE_H, boxSizing: "border-box",
+      padding: "8px 20px 10px", background: C.plate, borderRadius: 10, border: "1px solid rgba(255,255,255,0.09)",
+      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)", textAlign: "center", overflow: "hidden", opacity: o.plate * opacity,
+    }}
+  >
+    {o.placeholder ? (
+      <div style={{ fontFamily: UI, fontSize: 16, lineHeight: "30px", color: C.text2, marginTop: 9 }}>小提示：拖动可移动字幕</div>
+    ) : (
+      <div style={{ fontFamily: UI, fontWeight: 500, fontSize: FONT, lineHeight: 1.4, color: "#fff", opacity: 0.4 + 0.6 * o.fresh, whiteSpace: "nowrap" }}>{o.text}</div>
+    )}
+  </div>
+);
+
+/** The same overlay at any size, for the backdrop: Sintel's line and the plate under it. */
+export const OverlayLayer: React.FC<{ sintel: number; scale: number; left: number; top: number }> = ({ sintel, scale, left, top }) => {
+  const o = overlayAt(sintel);
+  return (
+    <div style={{ position: "absolute", left, top, width: SW, height: SH, transformOrigin: "0 0", transform: `scale(${scale})` }}>
+      {o.line && <SintelLine en={o.line.en} />}
+      {!o.placeholder && <Plate x={PLATE_HOME.x} y={PLATE_HOME.y} o={o} />}
+    </div>
+  );
+};
+export const SCREEN = { SW, SH, PICTURE, CLIP_START, CLIP_LENGTH: 24.5 };
 
 const Demo: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const c = tl.cues;
@@ -273,11 +322,14 @@ const Demo: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const open = glide(t, [c.demoIn, c.demoIn + 0.6], [0, 1]);
   const rest = monitorRect(REST);
   const clip = open < 1 ? mixRect(TAG, rest, open) : undefined;
-  // Footage: "A dangerous quest for a lone hunter." arrives just after the screen opens.
-  const footage = 15.5 + (t - c.demoIn);
-  // Plate: grabbed, dragged into the top letterbox bar, pinned; double-click glides it home (180 ms ease-out).
+  // Footage: "A dangerous quest for a lone hunter." is on the plate while it is dragged,
+  // and "I've been alone…" arrives just before the double-click sends it home.
+  const START = 15.9;
+  const footage = START + (t - c.demoIn);
+  // Plate: grabbed, dragged into the top letterbox bar, pinned; double-click glides it home.
+  // (The app's glide is 180 ms; the film eases it over half a second so the eye can follow it.)
   const drag = glide(t, [grab + 0.35, grab + 1.35], [0, 1]);
-  const back = interpolate(t, [home, home + 0.18], [0, 1], { ...clamp });
+  const back = interpolate(t, [home, home + 0.5], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   const pinY = lerp(PLATE_HOME.y, PLATE_PIN.y, drag);
   const plate = { x: PLATE_HOME.x, y: lerp(pinY, PLATE_HOME.y, back) };
   // Cursor: in from the lower right, onto the plate, down with it, then up to the pinned plate for a double-click.
@@ -290,11 +342,11 @@ const Demo: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   // Dim when the developer "stops for the day", gone when the sprint resumes.
   const sleep = fade(t, c.rest + 0.2, c.rest + 1.0);
   const cam: Camera = { ...REST, z: REST.z * (1 - 0.03 * sleep) };
-  const cursorOn = fade(t, grab - 0.6, grab - 0.4) * (1 - fade(t, home + 0.5, home + 0.8));
+  const cursorOn = fade(t, grab - 0.6, grab - 0.4) * (1 - fade(t, home + 0.7, home + 1.0));
   return (
     <div style={{ position: "absolute", inset: 0, opacity: 1 - fade(t, c.sprint2 - 0.3, c.sprint2 - 0.05) }}>
       <Desktop
-        t={t} cam={cam} footage={footage} since={15.5} plate={plate} frameLit={bump(t, still, 0.7) + 0.6 * bump(t, still + 0.4, 0.6)}
+        t={t} cam={cam} footage={footage} since={START} plate={plate} frameLit={bump(t, still, 0.7) + 0.6 * bump(t, still + 0.4, 0.6)}
         showOverlay={fade(t, c.demoIn + 0.35, c.demoIn + 0.6)} clip={clip} dim={0.6 * sleep}
       >
         {cursorOn > 0 && (
@@ -307,23 +359,32 @@ const Demo: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   );
 };
 
+const PICK = { w: 318, h: 362 };
 const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const c = tl.cues;
   const s = islandSchedule(tl);
-  const { face, since, prev } = faceAt(s, t);
-  const tgt = t >= s.close ? "繁體中文" : "简体中文";
-  const size = faceSize(face, tgt);
-  const before = faceSize(prev, prev === "controls" ? "繁體中文" : "简体中文");
-  const u = face === "farewell" ? islandSpring(t - since) : islandSpring(t - since);
+  const { face, since, prev, prevSince } = faceAt(s, t);
+  const tgtAt = (time: number) => (time >= s.close ? "繁體中文" : "简体中文");
+  const tgt = tgtAt(t);
+  const size = face === "picker" ? PICK : faceSize(face, tgt);
+  const before = prev === "picker" ? PICK : faceSize(prev, tgtAt(prevSince));
+  const u = islandSpring(t - since);
   const now: { w: number; h: number } = { w: lerp(before.w, size.w, u), h: lerp(before.h, size.h, u) };
   const collapse = interpolate(t, [s.collapse, s.collapse + 0.26], [0, 1], { ...clamp });
   const rect = islandRect(now);
   const anchor = { x: REGION.x + REGION.w - 22, y: REGION.y - 10 };
-  // Camera: a close-up on the island; wider while the picker is open; pulled back to the whole overlay at the end.
-  const pickerOpen = glide(t, [s.picker - 0.05, s.picker + 0.35], [0, 1]) * (1 - glide(t, [s.close - 0.05, s.close + 0.35], [0, 1]));
-  const pull = glide(t, [s.pullBack, s.pullBack + 0.7], [0, 1]);
-  const z = lerp(2.0, 1.25, pull);
-  const cam: Camera = { cx: 640, cy: lerp(lerp(anchor.y, 420, pickerOpen), 470, pull), z, ox: 540, oy: lerp(720, 760, pull) };
+  // Camera: close on the island while it loads; when the first line arrives, out to frame the
+  // island and the whole plate; up into the picker while it is open; back to island + plate for
+  // the Traditional line, and it stays there through the exit.
+  const pickerOpen = glide(t, [s.picker - 0.05, s.picker + 0.4], [0, 1]) * (1 - glide(t, [s.close - 0.05, s.close + 0.45], [0, 1]));
+  const both = glide(t, [s.controls - 0.1, s.controls + 0.55], [0, 1]);
+  const ctrl = islandRect(faceSize("controls", "简体中文"));
+  const close = { cx: ctrl.x + ctrl.w / 2, cy: anchor.y - 21, z: 2.0 };
+  const pick = { cx: anchor.x - PICK.w / 2, cy: anchor.y - PICK.h / 2 + 20, z: 1.75 };
+  const pair = { cx: REGION.x + REGION.w / 2 + 60, cy: (anchor.y - 42 + PLATE_HOME.y + PLATE_H) / 2, z: 1.4 };
+  const mixCam = (a: typeof close, b: typeof close, k: number) => ({ cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k), z: lerp(a.z, b.z, k) });
+  const view = mixCam(mixCam(close, pair, both), pick, pickerOpen);
+  const cam: Camera = { ...view, ox: 540, oy: 760 };
   // The v0.14.0 tag becomes the island.
   const morph = glide(t, [c.islandName, c.islandName + 0.45], [0, 1]);
   const target = (() => {
@@ -332,37 +393,64 @@ const Island: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   })();
   const shell = morph < 1 ? mixRect(TAG, target, morph) : target;
   const content = fade(t, c.islandName + 0.3, c.islandName + 0.5);
-  const ISLAND_CLIP = 9.6; // Sintel 142.6 s: her close-up, then "A dragon."
-  const footage = ISLAND_CLIP + (t - c.islandName);
-  const blur = lerp(10, 2, pull);
+  // Footage holds its first frame until the first line is due when translation is running.
+  const FOOT0 = s.controls - 2.7; // Sintel 135.0 "I'm searching for someone." + 0.7 s latency
+  const footage = Math.max(0, t - FOOT0);
+  const blur = lerp(9, 2.5, both);
   const bg = fade(t, c.islandName + 0.1, c.islandName + 0.6);
   const flash = bump(t, s.close + 0.1, 0.9);
-  const hoverExit = fade(t, s.hoverExit, s.hoverExit + 0.15) * (1 - fade(t, s.farewell - 0.05, s.farewell));
+  const hoverExit = fade(t, s.exitHover, s.exitHover + 0.15) * (1 - fade(t, s.farewell - 0.05, s.farewell));
   const exiting = fade(t, s.farewell + 0.1, s.farewell + 0.5);
-  const gone = 1 - fade(t, s.collapse, s.collapse + 0.35);
-  // Pick cursor: a click on 繁體中文 inside the picker.
+  const gone = 1 - fade(t, s.collapse + 0.1, s.collapse + 0.45);
+  // Cursor, in overlay CSS px: onto the language pair, into the picker (past 日语 to 繁體中文), then to exit.
+  const ctrl2 = islandRect(faceSize("controls", "繁體中文"));
+  const pk = islandRect(PICK);
+  const pts = {
+    enter: { x: anchor.x + 40, y: anchor.y + 70 },
+    pair: { x: ctrl.x + 7 + pairW("简体中文") / 2, y: ctrl.y + ctrl.h / 2 },
+    ja: { x: pk.x + 244, y: pk.y + 142 },
+    hant: { x: pk.x + 244, y: pk.y + 112 },
+    exit: { x: ctrl2.x + ctrl2.w - 7 - BTN / 2, y: ctrl2.y + ctrl2.h / 2 },
+  };
+  const keys = [s.controls + 0.1, s.pairClick - 0.05, s.hoverJa, s.pickClick - 0.05, s.close + 0.5, s.exitClick - 0.05];
+  const path = [pts.enter, pts.pair, pts.ja, pts.hant, pts.hant, pts.exit];
+  const cur = { x: glide(t, keys, path.map((p) => p.x)), y: glide(t, keys, path.map((p) => p.y)) };
+  const curOn = fade(t, s.controls, s.controls + 0.2) * (1 - fade(t, s.farewell + 0.2, s.farewell + 0.45));
+  const press = Math.min(1, bump(t, s.pairClick, 0.16) + bump(t, s.pickClick, 0.16) + bump(t, s.exitClick, 0.16));
+  const curCanvas = toCanvas(cam, cur.x, cur.y);
   return (
     <div style={{ position: "absolute", inset: 0, opacity: gone }}>
       <div style={{ position: "absolute", inset: 0, opacity: bg }}>
-        <Desktop t={t} cam={cam} footage={footage} since={ISLAND_CLIP + (s.close - c.islandName)} plate={PLATE_HOME} hantFrom={ISLAND_CLIP + (s.close - c.islandName)} showOverlay={1} blur={blur} dim={0.35} exiting={exiting} />
+        <Desktop
+          t={t} cam={cam} footage={footage} since={0} plate={PLATE_HOME} hantFrom={s.close - FOOT0} showOverlay={1}
+          blur={blur} dim={0.35} exiting={exiting} plateOn={fade(t, s.controls - 0.1, s.controls)}
+        />
       </div>
       {collapse < 1 && (
         <div
           style={{
             ...box(shell), background: C.ink, overflow: "hidden",
             boxShadow: `0 0 0 ${1 * cam.z}px rgba(255,255,255,0.11), 0 ${10 * cam.z}px ${28 * cam.z}px ${-8 * cam.z}px rgba(0,0,0,0.7)`,
-            transform: `scale(${1 - collapse})`, transformOrigin: "50% 50%",
+            transform: `scale(${1 - collapse})`, transformOrigin: "100% 100%",
           }}
         >
           {/* Like the app, the old face stays while the shape morphs and fades as the new one arrives. */}
           {t - since < 0.25 && prev !== face && (
             <div style={{ position: "absolute", right: 0, bottom: 0, width: before.w, height: before.h, transformOrigin: "100% 100%", transform: `scale(${cam.z})`, opacity: content * (1 - fade(t, since, since + 0.2)) }}>
-              <FaceView face={prev} tgt={prev === "controls" ? "繁體中文" : "简体中文"} t={t} pick={1} spin={(t * 360) / 1.1} />
+              <FaceView face={prev} tgt={tgtAt(prevSince)} t={t} pick={prev === "picker" ? 1 : 0} spin={(t * 360) / 1.1} />
             </div>
           )}
           <div style={{ position: "absolute", right: 0, bottom: 0, width: size.w, height: size.h, transformOrigin: "100% 100%", transform: `scale(${cam.z})`, opacity: content * fade(t, since + 0.05, since + 0.22) }}>
-            <FaceView face={face} tgt={tgt} t={t} flash={flash} hoverExit={hoverExit} pick={fade(t, s.pick, s.pick + 0.1)} spin={(t * 360) / 1.1} />
+            <FaceView
+              face={face} tgt={tgt} t={t} flash={flash + 0.6 * bump(t, s.pairClick, 0.3)} hoverExit={hoverExit}
+              pick={fade(t, s.pickClick, s.pickClick + 0.08)} hoverJa={fade(t, s.hoverJa - 0.1, s.hoverJa) * (1 - fade(t, s.hoverJa + 0.3, s.hoverJa + 0.4))} spin={(t * 360) / 1.1}
+            />
           </div>
+        </div>
+      )}
+      {curOn > 0 && (
+        <div style={{ position: "absolute", inset: 0, opacity: curOn }}>
+          <Cursor x={curCanvas.x} y={curCanvas.y} scale={0.62 * cam.z} pressed={press} />
         </div>
       )}
     </div>

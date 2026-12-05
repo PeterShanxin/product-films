@@ -85,6 +85,14 @@ prep, source at `main` 2026-12-05):
   values over real footage instead of a native recording. Island faces are
   composed one after another as a tour; a real session goes loading →
   language pair → waiting → controls.
+- **Plate behaviour follows the app:** the plate shows a line 0.7 s after it
+  appears and hides 0.25 s after it leaves (`overlay-subtitle-surface.js`:
+  no text, no container); a language change clears it and the next line
+  arrives in the new language (`overlay-island.js` `changedLanguages`). The
+  double-click reset is eased over 0.5 s on film; the app's glide is 180 ms.
+- **Backdrop:** a darkened loop of the same Sintel clip with the overlay on
+  it runs behind the story (not behind the two screen scenes) so the frame
+  always has motion.
 - **Before v0.13** the plate sat under the capture region and only the frame
   could be dragged (v0.12.2 `overlay-geometry.js`); the film shows the v0.13
   behaviour: drag the plate alone, the frame stays, double-click resets with

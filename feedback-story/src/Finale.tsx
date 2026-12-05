@@ -1,7 +1,7 @@
 import React from "react";
 import { words, type Timeline } from "./clock";
 import { BigType, CARD, IssueCard } from "./Feedback";
-import { StarButton } from "./Hook";
+import { StarButton, starButtonWidth } from "./Hook";
 import { Channels, Mark } from "./Marks";
 import { bump, C, CJK, fade, glide, mixRect, reveal, SANS, settle, box, type Rect } from "./theme";
 
@@ -81,7 +81,7 @@ const Callback: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
         opacity: 1 - toCard, filter: rolling ? "blur(0.6px)" : "none",
       }}
     >
-      <StarButton x={STAR_AT.x - 105} y={STAR_AT.y - 36} count={shown} lit={rolling ? 0 : 1} />
+      <StarButton x={STAR_AT.x} y={STAR_AT.y - 36} count={shown} lit={rolling ? 0 : 1} />
     </div>
   );
 };
@@ -106,7 +106,8 @@ const Thanks: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const toInput = glide(t, [c.next - 0.05, c.next + 0.45], [0, 1]);
   const toMark = glide(t, [c.brand - 0.05, c.brand + 0.35], [0, 1]);
   const enter = glide(t, [c.thanks - 0.05, c.thanks + 0.45], [0, 1]);
-  const star: Rect = { x: STAR_AT.x - 105, y: STAR_AT.y - 36, w: 210, h: 72, r: 14 };
+  const sw = starButtonWidth();
+  const star: Rect = { x: STAR_AT.x - sw / 2, y: STAR_AT.y - 36, w: sw, h: 72, r: 14 };
   let rect = mixRect(star, CARD, enter);
   if (toPlate > 0) rect = mixRect(CARD, PLATE, toPlate);
   if (toInput > 0) rect = mixRect(PLATE, INPUT, toInput);

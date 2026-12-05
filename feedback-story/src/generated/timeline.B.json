@@ -3,7 +3,7 @@
   "voice": "B",
   "placeholder": false,
   "bpm": 120,
-  "seconds": 93.5,
+  "seconds": 94.5,
   "sections": [
     {
       "id": "hook",
@@ -43,22 +43,22 @@
     {
       "id": "island",
       "start": 55.5,
-      "end": 65.5
+      "end": 66.5
     },
     {
       "id": "tally",
-      "start": 65.5,
-      "end": 81
+      "start": 66.5,
+      "end": 82
     },
     {
       "id": "thanks",
-      "start": 81,
-      "end": 89.5
+      "start": 82,
+      "end": 90.5
     },
     {
       "id": "end",
-      "start": 89.5,
-      "end": 93.5
+      "start": 90.5,
+      "end": 94.5
     }
   ],
   "lines": [
@@ -876,28 +876,28 @@
       "role": "A",
       "text": "做完回头一看：3 天，2 个版本，31 个 PR。",
       "file": "vo/B/r1.wav",
-      "start": 65.75,
-      "end": 69.93,
+      "start": 66.75,
+      "end": 70.93,
       "captions": [
         {
           "text": "做完回头一看",
-          "start": 65.75,
-          "end": 66.726
+          "start": 66.75,
+          "end": 67.726
         },
         {
           "text": "3 天",
-          "start": 67.03,
-          "end": 67.587
+          "start": 68.03,
+          "end": 68.587
         },
         {
           "text": "2 个版本",
-          "start": 67.758,
-          "end": 68.517
+          "start": 68.758,
+          "end": 69.517
         },
         {
           "text": "31 个 PR",
-          "start": 68.726,
-          "end": 69.93
+          "start": 69.726,
+          "end": 70.93
         }
       ]
     },
@@ -906,18 +906,18 @@
       "role": "A",
       "text": "这战绩，能不能挑战一下全网最忙的独立开发者？",
       "file": "vo/B/r1b.wav",
-      "start": 70.5,
-      "end": 74.69,
+      "start": 71.5,
+      "end": 75.69,
       "captions": [
         {
           "text": "这战绩",
-          "start": 70.5,
-          "end": 71.111
+          "start": 71.5,
+          "end": 72.111
         },
         {
           "text": "能不能挑战一下全网最忙的独立开发者？",
-          "start": 71.393,
-          "end": 74.69
+          "start": 72.393,
+          "end": 75.69
         }
       ]
     },
@@ -926,23 +926,23 @@
       "role": "B",
       "text": "然而，Star 数量：仍然是四。",
       "file": "vo/B/r2.wav",
-      "start": 75.484,
-      "end": 78.424,
+      "start": 76.484,
+      "end": 79.424,
       "captions": [
         {
           "text": "然而",
-          "start": 75.484,
-          "end": 75.977
+          "start": 76.484,
+          "end": 76.977
         },
         {
           "text": "Star 数量",
-          "start": 76.431,
-          "end": 77.253
+          "start": 77.431,
+          "end": 78.253
         },
         {
           "text": "仍然是四",
-          "start": 77.5,
-          "end": 78.424
+          "start": 78.5,
+          "end": 79.424
         }
       ],
       "env": [
@@ -1042,13 +1042,13 @@
       "role": "A",
       "text": "没关系。",
       "file": "vo/B/r3.wav",
-      "start": 79,
-      "end": 80.36,
+      "start": 80,
+      "end": 81.36,
       "captions": [
         {
           "text": "没关系",
-          "start": 79,
-          "end": 80.36
+          "start": 80,
+          "end": 81.36
         }
       ]
     },
@@ -1057,18 +1057,18 @@
       "role": "A",
       "text": "如果你就是那位提建议的用户，谢谢你。",
       "file": "vo/B/e1.wav",
-      "start": 81.5,
-      "end": 84.26,
+      "start": 82.5,
+      "end": 85.26,
       "captions": [
         {
           "text": "如果你就是那位提建议的用户",
-          "start": 81.5,
-          "end": 83.384
+          "start": 82.5,
+          "end": 84.384
         },
         {
           "text": "谢谢你",
-          "start": 83.718,
-          "end": 84.26
+          "start": 84.718,
+          "end": 85.26
         }
       ]
     },
@@ -1077,18 +1077,18 @@
       "role": "A",
       "text": "你的一句话，真的让妙影变好了。",
       "file": "vo/B/e2.wav",
-      "start": 84.75,
-      "end": 87.03,
+      "start": 85.75,
+      "end": 88.03,
       "captions": [
         {
           "text": "你的一句话",
-          "start": 84.75,
-          "end": 85.433
+          "start": 85.75,
+          "end": 86.433
         },
         {
           "text": "真的让妙影变好了",
-          "start": 85.768,
-          "end": 87.03
+          "start": 86.768,
+          "end": 88.03
         }
       ]
     },
@@ -1097,18 +1097,18 @@
       "role": "A",
       "text": "下一个功能，你来提。",
       "file": "vo/B/e3.wav",
-      "start": 87.5,
-      "end": 88.92,
+      "start": 88.5,
+      "end": 89.92,
       "captions": [
         {
           "text": "下一个功能",
-          "start": 87.5,
-          "end": 88.165
+          "start": 88.5,
+          "end": 89.165
         },
         {
           "text": "你来提",
-          "start": 88.387,
-          "end": 88.92
+          "start": 89.387,
+          "end": 89.92
         }
       ]
     }
@@ -1137,17 +1137,17 @@
     "sprint2": 51.669,
     "islandName": 55.75,
     "islandTour": 59,
-    "farewell": 64,
-    "tally": 65.75,
-    "brag": 70.5,
-    "stillFour": 77.5,
-    "fine": 79,
-    "thanks": 81.5,
-    "better": 84.75,
-    "next": 87.5,
-    "brand": 89.5,
-    "channels": 90.5,
-    "end": 93.5
+    "farewell": 65,
+    "tally": 66.75,
+    "brag": 71.5,
+    "stillFour": 78.5,
+    "fine": 80,
+    "thanks": 82.5,
+    "better": 85.75,
+    "next": 88.5,
+    "brand": 90.5,
+    "channels": 91.5,
+    "end": 94.5
   },
   "prTicks": [
     32.5,
