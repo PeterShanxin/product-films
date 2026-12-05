@@ -7,6 +7,8 @@ export type Caption = { text: string; start: number; end: number };
 export type Line = {
   id: string; role: "A" | "B" | "screen"; text: string; file?: string;
   start: number; end: number; captions: Caption[];
+  /** B (the cat): loudness 0–1 at 30 per second, for the mouth. */
+  env?: number[];
 };
 export type Timeline = {
   version: Version; bpm: number; seconds: number;

@@ -89,6 +89,36 @@ const manifest = version === "A" ? null : JSON.parse(fs.readFileSync(voFolder(vo
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, "vo", "script.json"), "utf8"));
 const scriptLine = Object.fromEntries(script.lines.map((l) => [l.id, l]));
 
+// Loudness envelope of a narration WAV (16-bit PCM) at 30 per second, 0–1:
+// the cat's mouth opens with its own voice.
+const ENV_RATE = 30;
+function envelope(file) {
+  const buf = fs.readFileSync(file);
+  let o = 12;
+  let rate = 48000;
+  let channels = 1;
+  while (o < buf.length) {
+    const id = buf.toString("ascii", o, o + 4);
+    const size = buf.readUInt32LE(o + 4);
+    if (id === "fmt ") { channels = buf.readUInt16LE(o + 10); rate = buf.readUInt32LE(o + 12); }
+    if (id === "data") {
+      const n = Math.floor(size / 2 / channels);
+      const hop = Math.round(rate / ENV_RATE);
+      const out = [];
+      for (let i = 0; i < n; i += hop) {
+        let sum = 0;
+        const end = Math.min(n, i + hop);
+        for (let k = i; k < end; k++) { const v = buf.readInt16LE(o + 8 + k * 2 * channels) / 32768; sum += v * v; }
+        out.push(Math.sqrt(sum / Math.max(1, end - i)));
+      }
+      const peak = Math.max(...out) || 1;
+      return out.map((v) => Number(Math.min(1, v / peak).toFixed(2)));
+    }
+    o += 8 + size + (size % 2);
+  }
+  return [];
+}
+
 let t = 0;
 const sections = [];
 const lines = [];
@@ -131,6 +161,7 @@ for (const section of SECTIONS) {
       id: item.vo, role: entry.role, text: scriptLine[item.vo].caption ?? entry.text,
       file: `vo/${voVersion}/${entry.file}`, start: round(at), end: round(at + entry.seconds),
       captions: entry.captions.map((c) => ({ ...c, start: round(at + c.start), end: round(at + c.end) })),
+      ...(entry.role === "B" ? { env: envelope(path.join(ROOT, "public", "vo", voVersion, entry.file)) } : {}),
     });
     // A short breath between lines.
     t = at + entry.seconds + 0.08;

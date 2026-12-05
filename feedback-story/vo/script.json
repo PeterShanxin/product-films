@@ -15,6 +15,9 @@
   "maxPause": {
     "A": 0.22
   },
+  "pitch": {
+    "B": 8
+  },
   "lines": [
     {
       "id": "h1",

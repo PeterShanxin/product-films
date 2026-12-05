@@ -30,9 +30,9 @@ if (!voice.length) {
     ...placed,
     `${voice.map((_, i) => `[v${i}]`).join("")}amix=inputs=${voice.length}:normalize=0:duration=longest,apad[vo]`,
     "[vo]asplit=2[voMix][voKey]",
-    // Music sits ~3 dB lower overall and ducks ~9 dB more under speech, recovering in 0.35 s.
-    `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-3dB[music]`,
-    "[music][voKey]sidechaincompress=threshold=0.015:ratio=8:attack=25:release=350:makeup=1[ducked]",
+    // Short-video balance: the music stays present (−2 dB) and ducks ~6 dB under speech, back in 0.3 s.
+    `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-2dB[music]`,
+    "[music][voKey]sidechaincompress=threshold=0.02:ratio=4:attack=20:release=300:makeup=1[ducked]",
     `[ducked][voMix]amix=inputs=2:normalize=0:duration=first,atrim=0:${tl.seconds + 1}[out]`,
   ].join(";");
 }

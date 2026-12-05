@@ -1,6 +1,6 @@
 import React from "react";
 import type { Timeline } from "./clock";
-import { Mark } from "./Marks";
+import { Cat } from "./Cat";
 import { C, CJK, fade, measure, reveal } from "./theme";
 
 // Words that carry the joke or the news get the sticker yellow.
@@ -52,18 +52,19 @@ export const Captions: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
       <div
         style={{
           position: "absolute", left: 60, right: 60, top: 1290, display: "flex", justifyContent: "center",
-          alignItems: "center", gap: 18, opacity: enter, transform: `scale(${0.96 + 0.04 * enter})`,
+          alignItems: "center", gap: 18,
         }}
       >
         {cat && (
-          <div style={{ width: 92, height: 92, flex: "none", margin: "-12px -8px -12px -14px", filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}>
-            <Mark size={92} />
+          <div style={{ width: 148, height: 148, flex: "none", margin: "-34px 0 -26px -20px" }}>
+            <Cat t={t} line={l} size={148} />
           </div>
         )}
         <div
           style={{
             fontFamily: CJK, fontWeight: 800, fontSize: 62, lineHeight: 1.25, textAlign: "center",
             color: cat ? "#e4dcff" : C.text1, textShadow: outline,
+            opacity: enter, transform: `scale(${0.96 + 0.04 * enter})`,
           }}
         >
           <Highlighted text={chunk.text} />

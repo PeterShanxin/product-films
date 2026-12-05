@@ -9,7 +9,7 @@ narration does to the same story.
 | Cut | Composition | Length | Sound |
 | --- | --- | --- | --- |
 | A | `StoryA` | 62.5 s | Score only; large on-screen lines carry the story |
-| B | `StoryB` | 74.75 s | Designed AI narrator + the deadpan "cat" second voice |
+| B (main) | `StoryB` | 74.75 s | Designed AI narrator + the deadpan cat (pitched up, drawn on screen); short-video pop score |
 | C | `StoryC` | 82 s | The owner's cloned voice + the same second voice |
 
 Story, script and storyboard: [STORY.md](STORY.md). Every number and date:
@@ -56,7 +56,7 @@ subtitle stream and `sintel_chs.srt` from download.blender.org. Fonts: as in
 | File | Role |
 | --- | --- |
 | `scripts/timeline.mjs` | Sections, on-screen lines (A), narration placement (B, C) on the 120 BPM grid; cues; PR montage ticks; SRT |
-| `scripts/score.mjs` | One through-composed score per cut from the cue table (vibes, cello, violin, hand drums, chimes); dead stops on both "4"s |
+| `scripts/score.mjs` | One through-composed short-video pop score per cut from the cue table (kick, clap, hats, an ffmpeg-built 808, piano, a violin hook, chimes); dead stops on both "4"s, drops on 「开始！」, the v0.14 slam and the island |
 | `scripts/mix.mjs` | Narration placement, ducking, −14 LUFS master |
 | `src/Hook.tsx` | Downloads, Store bars, the GitHub header, the push into "4", the four stars |
 | `src/Feedback.tsx` | Notification → issue #371 card, challenge type |
@@ -64,6 +64,7 @@ subtitle stream and `sintel_chs.srt` from download.blender.org. Fonts: as in
 | `src/Screen.tsx` | The 1280 × 720 CSS-px screen: Sintel, capture frame, plate, cursor, Translation Island and picker, camera |
 | `src/Finale.tsx` | Tally, Star callback, thanks, brand |
 | `src/Captions.tsx` | Narrated captions (chunked) and A's on-screen lines |
+| `src/Cat.tsx` | The second voice drawn as a deadpan cat: mouth driven by its voice envelope (from `timeline.mjs`), three talking strokes, a blink |
 | `src/Cover.tsx` | Four 3:4 covers |
 
 ## Product accuracy
@@ -100,8 +101,11 @@ prep, source at `main` 2026-12-05):
 
 - *Sintel* © Blender Foundation, durian.blender.org, CC BY 3.0 (footage, its
   English and Chinese subtitle files).
-- Music: written for this film with `acoustic-score` from CC0 samples
-  (VCSL vibraphone, chimes, cajon, conga, frame drum, clap; VSCO 2 CE strings).
+- Music: written for this film with `acoustic-score`: recorded CC0 instrument
+  samples arranged in code (VCSL piano, drums, cymbals and chimes; VSCO 2 CE
+  violin, cello and kick) plus an 808 bass synthesized with ffmpeg
+  (`audio/sounds/sub808.wav`, built by `score.mjs`). Cuts A and C on disk still
+  carry the earlier hand-drum score until they are rebuilt.
 - Narration: generated locally with Fish Audio Drama 3 (Drama 3 Studio).
   Built with Fish Audio. Cut C uses the owner's own voice, with consent.
 - Fonts: Inter, Noto Sans SC, JetBrains Mono (SIL OFL 1.1).

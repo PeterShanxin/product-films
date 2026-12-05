@@ -79,18 +79,26 @@ so the voice rows below need the owner's ear before a cut is chosen.
 | Pace | Fastest | Good | ~8 % slower narrator than B, after the same speed-up |
 | Cost to change a line | Edit text, rebuild timeline | One command (~1 min per line) | One command; three takes ranked by likeness; check by ear |
 
-### Recommendation
+### Decision (owner, 2026-12-05)
 
-1. **Post C first — if the owner listens and it sounds like them.** It is
-   the only cut that is unmistakably *this* developer's diary, which is the
-   point of the story, and the cat's deadpan lines land against a real voice.
-   Listen especially to 「好！挑战全网最忙的独立开发者，开始！」 and 「零点一三，发布！」:
-   the excited lines drift furthest from the real voice. If those two sound
-   wrong, re-record a short excited clip (e.g. 02 at higher energy) and
-   re-render only those lines, or speak them yourself and drop the files in.
-2. **Otherwise post B.** It keeps the two-voice comedy and the pace.
-3. **Keep A** as the silent-friendly cut (or for a second post): it carries
-   the story without sound but asks more reading of the viewer.
+**B is the main cut.** The owner prefers the AI narrator to their own cloned
+voice and expects it to reach a wider audience. B v2 changes, from their
+review:
+
+- The cat voice is pitched up 8 semitones (about 220 → 350 Hz, formants with
+  it), so it sounds small, well above the narrator, instead of a low adult
+  woman's voice.
+- The cat is drawn beside its captions: a deadpan lavender cat whose mouth
+  follows its own voice, with three talking strokes and a blink after each line.
+- New music: short-video pop (four-on-the-floor kick, clap, sixteenth hats, an
+  808, piano stabs, one violin hook doubled by piano), with drops on
+  「开始！」, the v0.14 slam and the Translation Island, and the dead stops on
+  both "4"s kept. The narration ducks it by about 6 dB instead of 12.
+- The narrator keeps 「我」: it is one developer's diary, and 「我们」 would
+  blur the "indie developer" premise.
+
+C stays as a variant; A remains the silent-friendly cut. Both still carry the
+earlier score.
 
 Measure afterwards: 3-second hold rate, completion rate, likes per 1 000
 views and comments mentioning a feature request. Post C and B (or A and C)
