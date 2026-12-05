@@ -65,7 +65,7 @@ subtitle stream and `sintel_chs.srt` from download.blender.org. Fonts: as in
 | `src/Finale.tsx` | Tally, Star callback, thanks, brand |
 | `src/Captions.tsx` | Narrated captions (chunked) and A's on-screen lines |
 | `src/Cat.tsx` | The second voice drawn as a deadpan cat: mouth driven by its voice envelope (from `timeline.mjs`), three talking strokes, a blink |
-| `src/Cover.tsx` | Four 3:4 covers |
+| `src/Cover.tsx` | Five 3:4 covers and two 16:9 Bilibili covers (`npm run covers:feedback-story`) |
 
 ## Product accuracy
 

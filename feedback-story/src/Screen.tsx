@@ -291,8 +291,8 @@ const Plate: React.FC<{ x: number; y: number; o: ReturnType<typeof overlayAt>; o
   <div
     style={{
       position: "absolute", left: x, top: y, width: REGION.w, height: PLATE_H, boxSizing: "border-box",
-      padding: "8px 20px 10px", background: C.plate, borderRadius: 10, border: "1px solid rgba(255,255,255,0.09)",
-      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07)", textAlign: "center", overflow: "hidden", opacity: o.plate * opacity,
+      // Just the translucent plate: on screen the app shows no outline around it.
+      padding: "8px 20px 10px", background: C.plate, borderRadius: 10, textAlign: "center", overflow: "hidden", opacity: o.plate * opacity,
     }}
   >
     {o.placeholder ? (

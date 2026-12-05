@@ -1,63 +1,126 @@
 # Titles, covers, platform copy and the three cuts
 
-Nothing here is posted. Re-check the items in DATA_AND_EVIDENCE.md
-("Rechecks before posting") first: v0.14.0 is published (2026-12-05); the
-star count must still be 4.
+Nothing here is posted. Numbers are the 2026-12-04 snapshot (Star 4, 881
+GitHub installer downloads). **Owner's decision, 2026-12-05:** a fifth star
+arrived on 2026-12-05 02:25 (UTC+8); the film keeps 「仍然是四」 and every
+description dates the count. Re-check the other items in
+DATA_AND_EVIDENCE.md ("Rechecks before posting") first.
+
+How these were chosen (Bilibili and Xiaohongshu searches, 2026-12-05):
+indie-developer posts that do well are first person with one small, honest
+number ("上架两个月后用户数到底有多少？", "开源 6 天，1k Star｜感谢每一位");
+Xiaohongshu titles stay under 20 characters with a 「｜」 or an emoji, and
+covers carry two or three lines of huge text with one number boxed in yellow;
+Bilibili covers are 16:9 with 2–4 huge words in yellow or white on black
+stroke; people looking for the product search 「实时字幕」「字幕翻译」「生肉」
+「外语视频没字幕」. YouTube Shorts in this niche read the same way
+("I Posted My Game for 30 Days… Still 10 Downloads 🥲").
+
+## Covers (out/covers/)
+
+| Cover | Size | Idea | Best for |
+| --- | --- | --- | --- |
+| `Cover1Contrast` | 3:4 | 881 次 against Star 4 → 「但真的有人在用！」 | Xiaohongshu: the number gap |
+| `Cover2SelfStar` | 3:4 | Four stars, one circled → 「是我自己点的」 | Xiaohongshu: a meme |
+| `Cover3Challenge` | 3:4 | 「挑战全网最忙的独立开发者」 over the real PR feed | Xiaohongshu / Bilibili vertical |
+| `Cover4Island` | 3:4 | 「外语字幕 / 自动变中文」, the island and a plate over Sintel's face | Search traffic for the product |
+| `Cover5Cat` | 3:4 | 「3 天 · 2 个版本 · 31 个 PR」 → 「Star 数量：仍然是 4」 with the deadpan cat | Xiaohongshu: the cat is the character |
+| `Cover6BiliSelfStar` | 16:9 | 「我的软件只有 4 颗 Star」, the circled star, 「其中一颗是我自己点的」 | Bilibili feed |
+| `Cover7BiliTally` | 16:9 | 3 天 / 2 个版本 / 31 个 PR against 「Starred 4」 and the cat: 「仍然是四。」 | Bilibili feed |
 
 ## Titles
 
-| # | Title | Note |
+Xiaohongshu (≤ 20 characters):
+
+| # | Title | Cover |
 | --- | --- | --- |
-| 1 | 独立开发者收到用户反馈后能有多疯狂？ | A question the film answers in its first 20 s. |
-| 2 | 用户提了一个小需求，我连发了两个版本 | The accurate form of 「用户随口提了一个需求，开发者直接杀疯了」. The feedback was a considered one-sentence request sent through the form, so 「随口」 overstates it; 「杀疯了」 is fine as tone. |
-| 3 | 只有 4 颗 Star，却真的有人在用我的软件 | Backed by Store devices active every day 11.22–12.02 and the feedback itself. Prefer 「真的有人在用」 over 「每天都有人在用」: the daily counts could include the developer's own device. |
-| 4 | 谁懂啊，真的有人在用我做的软件！ | Pure emotion; needs a cover with the contrast. |
-| 5 | 挑战全网最忙的独立开发者 | Works best on the cover, not as the title. |
-| 6 | 一条用户反馈，让我三天发了两个版本 | Plain and searchable; good for Bilibili. |
+| X1 | 4 颗 Star，其中一颗是我自己点的 | 1 or 5 (not 2: the cover would repeat the title) |
+| X2 | 谁懂啊，真的有人在用我做的软件！ | 2 |
+| X3 | 3 天 2 个版本，Star 仍然是 4 🥲 | 2 |
+| X4 | 外语字幕自动变中文｜我做的小工具 | 4 (for search) |
 
-## Covers (out/covers/, 1080 × 1440)
+Bilibili:
 
-| Cover | Idea | Reads at feed size as |
+| # | Title | Cover |
 | --- | --- | --- |
-| `Cover1Contrast` | 881 次 against Star 4 → 「但真的有人在用！」 | the number gap |
-| `Cover2SelfStar` | Four stars, one circled in red marker → 「是我自己点的」 | a meme screenshot |
-| `Cover3Challenge` | 「挑战全网最忙的独立开发者」 over the real PR feed, 「3 天 2 个版本」, two release tags | a challenge poster |
-| `Cover4Island` | 「用户提了个建议 / 我连发两个版本」, the island and a translated plate over Sintel's face | the product and a face |
+| B1 | 用户在 App 里提了个建议，我 3 天发了 2 个版本，Star 仍然是 4｜独立开发日记 | 7 |
+| B2 | 我的开源软件只有 4 颗 Star，其中一颗是我自己点的 | 6 |
+| B3 | 独立开发者收到用户反馈后能有多疯狂？ | 7 or 3 |
+| B4 | 3 天 31 个 PR，挑战全网最忙的独立开发者 | 3 |
 
-### Recommended pairs
+YouTube Shorts (the cover is a frame; pick the 「4」 stop or the island):
 
-| Platform | Title | Cover | Why |
-| --- | --- | --- | --- |
-| Xiaohongshu (first post) | 1 · 独立开发者收到用户反馈后能有多疯狂？ | 2 · 是我自己点的 | Title asks; cover answers with a joke. Neither repeats the other. |
-| Xiaohongshu (alternate / A–B test) | 4 · 谁懂啊，真的有人在用我做的软件！ | 3 · 挑战全网最忙的独立开发者 | The pairing from the brief: emotion + challenge. |
-| Bilibili | 6 · 一条用户反馈，让我三天发了两个版本｜独立开发日记 | 4 · 翻译岛 | Bilibili viewers click for the product and the process; the face reads well in the grid. |
-| YouTube Shorts | My app has 4 GitHub stars (one is mine). Then a real user sent feedback. | first frame (the 881 counter) | Shorts use a frame; the film opens on the counter. |
+| # | Title |
+| --- | --- |
+| Y1 | 31 PRs in 3 days. Still 4 GitHub stars 🥲 #indiedev #buildinpublic |
+| Y2 | A real user sent feedback, so I shipped 2 releases in 3 days #shorts |
+| Y3 | 3 天 31 个 PR，Star 仍然是 4 🥲 #独立开发 #shorts |
 
-## Description (Xiaohongshu / Douyin, `description.zh-CN.txt`, UTF-8 with BOM)
+Recommended first posts: Xiaohongshu **X1 + Cover5Cat**, Bilibili
+**B1 + Cover7BiliTally** (Cover5Cat for the vertical slot), YouTube **Y1**.
+Mark the AI-voice declaration each platform offers (Bilibili 「作者声明 ·
+使用 AI 合成技术」, Xiaohongshu 「内容含 AI 合成」, YouTube "Altered or
+synthetic content" is optional for an obviously cartoon voice).
+
+## Descriptions
+
+Files in `out/release/` (UTF-8 with BOM, CRLF):
+`description.zh-CN.txt` (Xiaohongshu / Douyin), `description.bilibili.txt`,
+`description.youtube.txt`.
+
+### Xiaohongshu / Douyin
 
 ```
-标题：独立开发者收到用户反馈后能有多疯狂？
+我做的字幕翻译软件「妙影」，GitHub 只有 4 颗 Star（其中一颗是我自己点的🥲），但真的有人在用！
 
+App 内反馈两周前才上线，就收到一条建议：想把翻译字幕拖到屏幕任意位置。刚好这几天有空，直接开干——
+✅ 当天就修好了
+✅ 3 天发了 2 个版本、合了 31 个 PR
+✅ 顺手做了「翻译岛」：加载、换语言、退出，全在这颗小药丸里
+做完回头一看：这战绩，能不能挑战一下全网最忙的独立开发者？
+
+谢谢这位朋友🙏 下一个功能，评论区告诉我👇
+
+妙影 Meowcal Sub｜在 Windows 11 上本地识别并翻译屏幕字幕，免费开源
+GitHub / Microsoft Store 搜「Meowcal Sub」
+
+*片中 Star 数为 2026.12.4 的数据
+画面中的电影：《Sintel》© Blender Foundation｜CC BY 3.0
+
+#独立开发 #独立开发者 #程序员日常 #开源软件 #Windows软件 #字幕翻译 #看剧神器 #效率工具
+```
+
+### Bilibili
+
+```
 我做的字幕翻译软件「妙影」，GitHub 只有 4 颗 Star（其中一颗是我自己点的），但真的有人在用。
-前几天，有人在 App 里给我提了个建议：想自由拖动翻译字幕。反馈功能两周前才上线，真的有人在用，太开心了。刚好这几天有空，当天做完，三天发了两个版本，还顺手做了「翻译岛」。做完回头一看，这战绩能挑战全网最忙的独立开发者了吧？
-谢谢这位朋友。下一个功能，你来提 👇
 
-妙影 Meowcal Sub：在 Windows 11 上本地识别并翻译字幕，免费开源。GitHub、Microsoft Store 搜「Meowcal Sub」。
+两周前我刚上线了 App 内反馈。12 月 2 日凌晨，一位用户发来一条建议：想把翻译字幕拖到屏幕任意位置，又不改动识别区域。刚好这几天有空，当天就修好了；接下来 3 天发了 v0.13.0 和 v0.14.0 两个版本，合了 31 个 PR，还顺手做了「翻译岛」——加载、换语言、退出，全在一颗小药丸里。
+做完回头一看，这战绩能不能挑战一下全网最忙的独立开发者？
 
-#独立开发 #独立开发者 #程序员日常 #BuildInPublic #开源软件 #Windows软件 #字幕翻译
+谢谢这位朋友。下一个功能，评论区告诉我 👇
 
+妙影 Meowcal Sub：在 Windows 11 上本地识别并翻译屏幕上的字幕，免费开源，不用联网翻译。
+GitHub：github.com/PeterShanxin/Meowcal-Sub
+Microsoft Store：搜「Meowcal Sub」
+
+关于这个视频：画面、动画和配乐都是写代码做出来的；两个配音是在本机合成的 AI 声音，小猫加了变声。
+片中 Star、下载数为 2026 年 12 月 4 日的数据；日语译文为片中示意。
 画面中的电影：《Sintel》© Blender Foundation｜durian.blender.org，CC BY 3.0。
 ```
 
-Bilibili adds one line on how it was made: 「配音、画面和配乐都是用代码做的；B 版和 C 版的旁白在本机生成（Fish Audio Drama 3），C 版用的是我自己的声音克隆。」
-
-YouTube (English):
+### YouTube
 
 ```
-My subtitle-translation app has 4 GitHub stars (one is mine). Then a real user sent feedback from inside the app — so I shipped two releases in three days.
-Meowcal Sub · free and open source for Windows: github.com/PeterShanxin/Meowcal-Sub
-Sintel © Blender Foundation | durian.blender.org (CC BY 3.0). Narration made locally with Fish Audio Drama 3.
-#indiedev #buildinpublic #opensource
+My subtitle-translation app has 4 GitHub stars (one of them is mine). Two weeks after I added in-app feedback, a real user sent a suggestion: let me drag the translated subtitles anywhere. I happened to have a few free days, so: fixed the same day, then 2 releases and 31 PRs in 3 days, plus a new Translation Island.
+
+Meowcal Sub (妙影) reads the subtitles on your Windows 11 screen and translates them on your PC. Free and open source.
+GitHub: https://github.com/PeterShanxin/Meowcal-Sub
+Microsoft Store: search "Meowcal Sub"
+
+Star count as of 2026-12-04. Narration is AI-generated, in Chinese with captions.
+Sintel © Blender Foundation | durian.blender.org (CC BY 3.0)
+#indiedev #buildinpublic #opensource #shorts
 ```
 
 ## The three cuts

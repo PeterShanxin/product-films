@@ -121,7 +121,7 @@ const Thanks: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
           style={{
             ...box(rect), overflow: "hidden", boxSizing: "border-box",
             background: toInput > 0.5 ? "#0e1118" : toPlate > 0.5 ? C.plate : C.gh,
-            border: `2px solid ${toInput > 0.5 ? C.lineControl : C.ghLine}`, transform: `translateY(${-90 * drift}px)`,
+            border: `2px solid ${toInput > 0.5 ? C.lineControl : toPlate > 0.5 ? "transparent" : C.ghLine}`, transform: `translateY(${-90 * drift}px)`,
             opacity: 1 - fade(t, c.brand + 0.3, c.brand + 0.5),
             boxShadow: `0 0 ${60 * reveal(t, c.thanks + 0.3, c.thanks + 1.2)}px rgba(255, 216, 74, 0.18)`,
           }}

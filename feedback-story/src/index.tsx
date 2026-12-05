@@ -15,8 +15,8 @@ const Root: React.FC = () => (
         <Composition id={`Story${v}Silent`} component={Film} defaultProps={{ version: v, silent: true }} width={W} height={H} fps={FPS} durationInFrames={Math.round(timelines[v].seconds * FPS)} />
       </React.Fragment>
     ))}
-    {Covers.map(({ id, component }) => (
-      <Still key={id} id={id} component={component} width={1080} height={1440} />
+    {Covers.map(({ id, component, width = 1080, height = 1440 }) => (
+      <Still key={id} id={id} component={component} width={width} height={height} />
     ))}
   </>
 );
