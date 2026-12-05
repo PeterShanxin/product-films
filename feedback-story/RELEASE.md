@@ -56,8 +56,11 @@ YouTube Shorts (the cover is a frame; pick the 「4」 stop or the island):
 | Y2 | A real user sent feedback, so I shipped 2 releases in 3 days #shorts |
 | Y3 | 3 天 31 个 PR，Star 仍然是 4 🥲 #独立开发 #shorts |
 
-Recommended first posts: Xiaohongshu **X1 + Cover5Cat**, Bilibili
-**B1 + Cover7BiliTally** (Cover5Cat for the vertical slot), YouTube **Y1**.
+**Owner's choice (2026-12-05):** Xiaohongshu cover **Cover3Challenge**, with
+the owner's own description (below). X1 pairs with it without repeating the
+cover's words. Bilibili and YouTube copy follow the owner's tone; still
+suggested: Bilibili **B1 + Cover7BiliTally** (Cover3Challenge for the
+vertical slot), YouTube **Y1**.
 Mark the AI-voice declaration each platform offers (Bilibili 「作者声明 ·
 使用 AI 合成技术」, Xiaohongshu 「内容含 AI 合成」, YouTube "Altered or
 synthetic content" is optional for an obviously cartoon voice).
@@ -71,21 +74,23 @@ Files in `out/release/` (UTF-8 with BOM, CRLF):
 ### Xiaohongshu / Douyin
 
 ```
-我做的字幕翻译软件「妙影」，GitHub 只有 4 颗 Star（其中一颗是我自己点的🥲），但真的有人在用！
+我做的字幕翻译软件「妙影」，GitHub 只有 4 颗 Star（其中一颗还是我自己点的🥲），但真的有人在用！
 
-App 内反馈两周前才上线，就收到一条建议：想把翻译字幕拖到屏幕任意位置。刚好这几天有空，直接开干——
-✅ 当天就修好了
+App 内反馈两周前才上线，就收到一条建议：想把翻译字幕拖到屏幕任意位置。刚好这几天有空，直接开干！！
+
+✅ 最后当天就功能做好了
 ✅ 3 天发了 2 个版本、合了 31 个 PR
 ✅ 顺手做了「翻译岛」：加载、换语言、退出，全在这颗小药丸里
-做完回头一看：这战绩，能不能挑战一下全网最忙的独立开发者？
 
-谢谢这位朋友🙏 下一个功能，评论区告诉我👇
+做完回头一看：这战绩，感觉都可以挑战一下全网最忙的独立开发者啦
+
+也谢谢这位朋友提的建议~ 如果大家对妙影感兴趣的话也欢迎大家体验，所有反馈和建议我都会看的💪
+
+下一个功能或者任何想法，欢迎评论区分享讨论 :) 
 
 妙影 Meowcal Sub｜在 Windows 11 上本地识别并翻译屏幕字幕，免费开源
 GitHub / Microsoft Store 搜「Meowcal Sub」
 
-*片中 Star 数为 2026.12.4 的数据
-画面中的电影：《Sintel》© Blender Foundation｜CC BY 3.0
 
 #独立开发 #独立开发者 #程序员日常 #开源软件 #Windows软件 #字幕翻译 #看剧神器 #效率工具
 ```
@@ -93,26 +98,33 @@ GitHub / Microsoft Store 搜「Meowcal Sub」
 ### Bilibili
 
 ```
-我做的字幕翻译软件「妙影」，GitHub 只有 4 颗 Star（其中一颗是我自己点的），但真的有人在用。
+我做的字幕翻译软件「妙影」，GitHub 只有 4 颗 Star（其中一颗还是我自己点的），但真的有人在用！
 
-两周前我刚上线了 App 内反馈。12 月 2 日凌晨，一位用户发来一条建议：想把翻译字幕拖到屏幕任意位置，又不改动识别区域。刚好这几天有空，当天就修好了；接下来 3 天发了 v0.13.0 和 v0.14.0 两个版本，合了 31 个 PR，还顺手做了「翻译岛」——加载、换语言、退出，全在一颗小药丸里。
-做完回头一看，这战绩能不能挑战一下全网最忙的独立开发者？
+两周前我刚上线了 App 内反馈，12 月 2 日凌晨就收到一条建议：想把翻译字幕拖到屏幕任意位置，又不改动识别区域。刚好这几天有空，直接开干！当天就把功能做好了；接下来 3 天发了 v0.13.0 和 v0.14.0 两个版本、合了 31 个 PR，还顺手做了「翻译岛」：加载、换语言、退出，全在这颗小药丸里。
 
-谢谢这位朋友。下一个功能，评论区告诉我 👇
+做完回头一看：这战绩，感觉都可以挑战一下全网最忙的独立开发者啦
 
-妙影 Meowcal Sub：在 Windows 11 上本地识别并翻译屏幕上的字幕，免费开源，不用联网翻译。
+也谢谢这位朋友提的建议~ 如果大家对妙影感兴趣的话，欢迎下载体验，所有反馈和建议我都会看的💪
+下一个功能或者任何想法，欢迎评论区分享讨论 :)
+
+妙影 Meowcal Sub：在 Windows 11 上本地识别并翻译屏幕字幕，免费开源
 GitHub：github.com/PeterShanxin/Meowcal-Sub
 Microsoft Store：搜「Meowcal Sub」
 
-关于这个视频：画面、动画和配乐都是写代码做出来的；两个配音是在本机合成的 AI 声音，小猫加了变声。
-片中 Star、下载数为 2026 年 12 月 4 日的数据；日语译文为片中示意。
-画面中的电影：《Sintel》© Blender Foundation｜durian.blender.org，CC BY 3.0。
+关于这个视频：画面、动画和配乐都是写代码做出来的，两个配音是本机合成的 AI 声音（小猫加了变声）。片中 Star 数为 12 月 4 日的数据。
+画面中的电影：《Sintel》© Blender Foundation｜durian.blender.org，CC BY 3.0
 ```
 
 ### YouTube
 
 ```
-My subtitle-translation app has 4 GitHub stars (one of them is mine). Two weeks after I added in-app feedback, a real user sent a suggestion: let me drag the translated subtitles anywhere. I happened to have a few free days, so: fixed the same day, then 2 releases and 31 PRs in 3 days, plus a new Translation Island.
+My subtitle-translation app has 4 GitHub stars (one of them is mine 🥲), but real people are using it!
+
+Two weeks after I added in-app feedback, a user asked to drag the translated subtitles anywhere on screen. I happened to have a few free days, so I went for it: the feature was done the same day, then 2 releases and 31 PRs in 3 days, plus a new Translation Island (loading, switching languages and exit, all in one little pill).
+
+Looking back, that might be enough to challenge the busiest indie developer on the internet 😄
+
+Thanks to that user for the suggestion! If Meowcal Sub sounds useful, give it a try. I read every piece of feedback 💪 Ideas for the next feature are welcome in the comments :)
 
 Meowcal Sub (妙影) reads the subtitles on your Windows 11 screen and translates them on your PC. Free and open source.
 GitHub: https://github.com/PeterShanxin/Meowcal-Sub
