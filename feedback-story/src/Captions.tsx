@@ -4,7 +4,7 @@ import { Cat } from "./Cat";
 import { C, CJK, fade, measure, reveal } from "./theme";
 
 // Words that carry the joke or the news get the sticker yellow.
-const KEY = /(还是 ?4|四|4 颗|自己点的|最忙|开始|v0\.1[34]|翻译岛|小药丸|31 个 PR|并没有|谢谢你|你来提|发布|真的有人在用|真实的用户反馈|提了建议)/;
+const KEY = /(还是 ?4|四|4 颗|自己点的|最忙|开始|v0\.1[34]|翻译岛|小药丸|31 个 PR|并没有|谢谢你|你来提|发布|真的有人在用|真实的用户反馈|提了建议|开干|回头一看|两周前)/;
 
 const Highlighted: React.FC<{ text: string }> = ({ text }) => (
   <>
@@ -17,7 +17,9 @@ const Highlighted: React.FC<{ text: string }> = ({ text }) => (
 const outline = "0 0 2px #000, 0 3px 0 rgba(0,0,0,0.85), 0 0 18px rgba(0,0,0,0.55)";
 
 /** B and C: the spoken phrase, one chunk at a time. A: the line itself, larger. */
-const SHOWN_BY_PICTURE = new Set(["c2", "r1"]);
+const SHOWN_BY_PICTURE = new Set(["c2", "r1b"]);
+/** Chunks the picture already shows as big numbers (r1: 3 天，2 个版本，31 个 PR). */
+const NUMBERS_ON_SCREEN = (id: string, text: string) => id === "r1" && /\d/.test(text);
 
 export const Captions: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   if (tl.version === "A") {
@@ -45,6 +47,7 @@ export const Captions: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   for (const l of tl.lines) {
     if (SHOWN_BY_PICTURE.has(l.id)) continue;
     const chunk = l.captions.find((c, i) => t >= c.start - 0.04 && t < (l.captions[i + 1]?.start ?? l.end + 0.2) - 0.02);
+    if (chunk && NUMBERS_ON_SCREEN(l.id, chunk.text)) return null;
     if (!chunk) continue;
     const enter = reveal(t, chunk.start - 0.04, chunk.start + 0.14);
     const cat = l.role === "B";

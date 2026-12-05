@@ -23,7 +23,7 @@ const voice = tl.lines.filter((l) => l.file);
 const inputs = ["-i", score, ...voice.flatMap((l) => ["-i", path.join(ROOT, "public", l.file)])];
 let graph;
 if (!voice.length) {
-  graph = `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${tl.seconds + 1}[out]`;
+  graph = `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:${tl.seconds},afade=t=out:st=${(tl.seconds - 1.2).toFixed(2)}:d=1.2[out]`;
 } else {
   const placed = voice.map((l, i) => `[${i + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay=${Math.round(l.start * 1000)}:all=1,volume=1.0[v${i}]`);
   graph = [
@@ -33,7 +33,7 @@ if (!voice.length) {
     // Short-video balance: the music stays present (−2 dB) and ducks ~6 dB under speech, back in 0.3 s.
     `[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=-2dB[music]`,
     "[music][voKey]sidechaincompress=threshold=0.02:ratio=4:attack=20:release=300:makeup=1[ducked]",
-    `[ducked][voMix]amix=inputs=2:normalize=0:duration=first,atrim=0:${tl.seconds + 1}[out]`,
+    `[ducked][voMix]amix=inputs=2:normalize=0:duration=first,atrim=0:${tl.seconds},afade=t=out:st=${(tl.seconds - 1.2).toFixed(2)}:d=1.2[out]`,
   ].join(";");
 }
 execFileSync(FFMPEG, ["-v", "error", "-y", ...inputs, "-filter_complex", graph, "-map", "[out]", "-c:a", "pcm_s24le", premaster]);

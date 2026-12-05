@@ -41,10 +41,11 @@ const SECTIONS = [
     { vo: "f1", text: "直到前几天——", textSec: 1.25, cue: "notify" },
     { hold: 0.25, cue: "issueOpen", at: "start" },
     { vo: "f2", text: "有人在 App 里给我提了建议！", textSec: 2.5, cue: "issueRead" },
-    { vo: "c1", text: "想拖动翻译字幕，又不动识别区。", textSec: 2.5, cue: "happy" },
+    { vo: "c1", text: "反馈功能，两周前才上线。", textSec: 2.0 },
+    { vo: "c1b", text: "真的有人在用，我可太开心了！", textSec: 2.25, cue: "happy" },
   ] },
   { id: "challenge", lead: 0.125, tail: 0.125, items: [
-    { vo: "c2", text: "挑战全网最忙的独立开发者", textSec: 2.25, cue: "challenge", anchor: "go" },
+    { vo: "c2", text: "刚好这几天有空——开干！", textSec: 2.0, cue: "challenge", anchor: "go" },
   ] },
   { id: "sprint13", lead: 0.0, tail: 0.25, items: [
     { vo: "m1", text: "凌晨一点收到，当晚就合并。", textSec: 2.5, cue: "sprint" },
@@ -66,8 +67,9 @@ const SECTIONS = [
     { hold: 1.5, cue: "farewell", at: "start" },
   ] },
   { id: "tally", lead: 0.125, tail: 0, items: [
-    { vo: "r1", text: "3 天，2 个版本，31 个 PR。", textSec: 2.5, cue: "tally" },
-    { vo: "r2", text: "挑战结束。Star：还是 4。", textSec: 2.0, anchor: "stillFour" },
+    { vo: "r1", text: "回头一看：3 天，2 个版本，31 个 PR。", textSec: 2.75, cue: "tally" },
+    { vo: "r1b", text: "能挑战全网最忙的独立开发者了吧？", textSec: 2.5, cue: "brag" },
+    { vo: "r2", text: "然而，Star：还是 4。", textSec: 2.0, anchor: "stillFour" },
     { vo: "r3", text: "没关系。", textSec: 1.0, cue: "fine" },
   ] },
   { id: "thanks", lead: 0.375, tail: 0.125, items: [
@@ -77,7 +79,7 @@ const SECTIONS = [
   ] },
   { id: "end", lead: 0.0, tail: 0.0, items: [
     { hold: 1.0, cue: "brand", at: "start" },
-    { hold: 2.5, cue: "channels", at: "start" },
+    { hold: 3.0, cue: "channels", at: "start" },
   ] },
 ];
 
@@ -163,8 +165,10 @@ for (const section of SECTIONS) {
       captions: entry.captions.map((c) => ({ ...c, start: round(at + c.start), end: round(at + c.end) })),
       ...(entry.role === "B" ? { env: envelope(path.join(ROOT, "public", "vo", voVersion, entry.file)) } : {}),
     });
-    // A short breath between lines.
-    t = at + entry.seconds + 0.08;
+    // A breath between lines, longer after a trailing-off or a question, so
+    // one thought does not run into the next.
+    const said = (scriptLine[item.vo].caption ?? entry.text).trim();
+    t = at + entry.seconds + (/[…？?]$/.test(said) ? 0.55 : 0.4);
   }
   t = snap(t + section.tail);
   sections.push({ id: section.id, start: round(start), end: round(t) });

@@ -1,6 +1,6 @@
 import React from "react";
 import { words, type Timeline } from "./clock";
-import { CARD, IssueCard } from "./Feedback";
+import { BigType, CARD, IssueCard } from "./Feedback";
 import { StarButton } from "./Hook";
 import { Channels, Mark } from "./Marks";
 import { bump, C, CJK, fade, glide, mixRect, reveal, SANS, settle, box, type Rect } from "./theme";
@@ -13,10 +13,11 @@ const CHIPS = [
 
 const Tally: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const c = tl.cues;
-  const r1 = words(tl, "r1");
+  // 「做完回头一看：」 comes first; each number lands on its own spoken chunk.
+  const r1 = words(tl, "r1").slice(-3);
   const at = (i: number) => (tl.version === "A" ? c.tally + i * 0.6 : r1[i]?.start ?? c.tally + i * 0.8);
-  const r2 = tl.lines.find((l) => l.id === "r2");
-  const gather = glide(t, [(r2?.start ?? c.stillFour - 1.5) - 0.05, (r2?.start ?? c.stillFour - 1.5) + 0.35], [0, 1]);
+  // The numbers step back when the look-back question starts.
+  const gather = glide(t, [c.brag - 0.05, c.brag + 0.35], [0, 1]);
   if (gather >= 1) return null;
   return (
     <div style={{ position: "absolute", inset: 0, opacity: 1 - gather, transform: `scale(${1 - 0.4 * gather})`, transformOrigin: "540px 760px" }}>
@@ -36,6 +37,25 @@ const Tally: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
         );
       })}
     </div>
+  );
+};
+
+// Looking back at the numbers: 「这战绩，能不能挑战一下全网最忙的独立开发者？」
+const Brag: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
+  const c = tl.cues;
+  const line = tl.lines.find((l) => l.id === "r1b");
+  const r2 = tl.lines.find((l) => l.id === "r2");
+  const first = (line?.captions[0]?.start ?? c.brag) + 0.05;
+  const span = Math.max(0.9, ((line?.end ?? c.brag + 2.4) - first) * 0.75);
+  return (
+    <BigType
+      t={t} first={first} span={span} exit={(r2?.start ?? c.stillFour - 1.5) - 0.05} top={600}
+      lines={[
+        { text: "挑战", color: C.text1, size: 170 },
+        { text: "全网最忙的", color: C.yellow, size: 150 },
+        { text: "独立开发者？", color: C.text1, size: 150 },
+      ]}
+    />
   );
 };
 
@@ -176,6 +196,7 @@ export const Finale: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   return (
     <>
       <Tally t={t} tl={tl} />
+      <Brag t={t} tl={tl} />
       <Callback t={t} tl={tl} />
       <Thanks t={t} tl={tl} />
     </>

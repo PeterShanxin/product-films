@@ -71,7 +71,7 @@ export const Feedback: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   const expand = glide(t, [c.issueOpen, c.issueOpen + 0.55], [0, 1]);
   const rect = expand > 0 ? mixRect(PILL, CARD, expand) : mixRect(DOT, PILL, open);
   const f2 = words(tl, "f2");
-  const c1 = words(tl, "c1");
+  const c1 = words(tl, "c1b"); // 「真的有人在用」 gets the sticker
   const marks: [number, number] = voice
     ? [f2[0]?.start ?? c.issueRead, f2[1]?.start ?? c.issueRead + 1]
     : [c.happy + 0.1, c.happy + 1.2];
@@ -102,29 +102,25 @@ export const Feedback: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
   );
 };
 
-const LINES = [
-  { text: "挑战", color: C.text1, size: 170 },
-  { text: "全网最忙的", color: C.yellow, size: 150 },
-  { text: "独立开发者", color: C.text1, size: 150 },
-];
+type BigLine = { text: string; color: string; size: number };
 
-const Challenge: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
-  const c = tl.cues;
-  const spoken = words(tl, "c2");
-  const first = tl.version === "A" ? c.challenge + 0.15 : spoken.find((w) => w.text.startsWith("挑战"))?.start ?? c.challenge;
-  const span = Math.max(0.6, c.go - first - 0.35);
-  const through = glide(t, [c.go + 0.35, c.go + 0.7], [0, 1]);
-  if (t < first - 0.1) return null;
+/** Big type that slams in line by line from `first` over `span` seconds, optionally a stamp on `stampAt`,
+ *  then flies through the camera from `exit`. */
+export const BigType: React.FC<{
+  t: number; lines: BigLine[]; first: number; span: number; exit: number;
+  stamp?: { text: string; at: number }; top?: number;
+}> = ({ t, lines, first, span, exit, stamp, top = 560 }) => {
+  const through = glide(t, [exit, exit + 0.35], [0, 1]);
+  if (t < first - 0.1 || through >= 1) return null;
   return (
     <div style={{ position: "absolute", inset: 0, transform: `scale(${1 + 2.2 * through})`, opacity: 1 - through, filter: `blur(${through * 20}px)` }}>
-      {LINES.map((l, i) => {
-        const at = first + (i * span) / 3;
-        const p = settle(t, at, 0, 1, 0.4);
+      {lines.map((l, i) => {
+        const p = settle(t, first + (i * span) / lines.length, 0, 1, 0.4);
         return (
           <div
             key={l.text}
             style={{
-              position: "absolute", top: 520 + i * 190, width: 1080, textAlign: "center", fontFamily: CJK, fontWeight: 900, fontSize: l.size,
+              position: "absolute", top: top + i * 190, width: 1080, textAlign: "center", fontFamily: CJK, fontWeight: 900, fontSize: l.size,
               lineHeight: 1.1, color: l.color, letterSpacing: 4, opacity: Math.min(1, p * 1.5), transform: `scale(${1.6 - 0.6 * p})`,
               textShadow: "0 8px 0 rgba(0,0,0,0.55)",
             }}
@@ -133,15 +129,31 @@ const Challenge: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
           </div>
         );
       })}
-      <div
-        style={{
-          position: "absolute", left: 540, top: 1110, transform: `translate(-50%, 0) rotate(-6deg) scale(${settle(t, c.go, 0, 1, 0.35)})`,
-          padding: "12px 46px", background: C.yellow, color: "#111", borderRadius: 18, border: "6px solid #05060a", boxShadow: "8px 8px 0 #05060a",
-          fontFamily: CJK, fontWeight: 900, fontSize: 96, whiteSpace: "nowrap",
-        }}
-      >
-        开始！
-      </div>
+      {stamp && (
+        <div
+          style={{
+            position: "absolute", left: 540, top: top + lines.length * 190 + 30, transform: `translate(-50%, 0) rotate(-6deg) scale(${settle(t, stamp.at, 0, 1, 0.35)})`,
+            padding: "12px 46px", background: C.yellow, color: "#111", borderRadius: 18, border: "6px solid #05060a", boxShadow: "8px 8px 0 #05060a",
+            fontFamily: CJK, fontWeight: 900, fontSize: 96, whiteSpace: "nowrap",
+          }}
+        >
+          {stamp.text}
+        </div>
+      )}
     </div>
+  );
+};
+
+// 「刚好这几天有空，那就……开干！」: free days, not a challenge (that comes after, looking back).
+const Challenge: React.FC<{ t: number; tl: Timeline }> = ({ t, tl }) => {
+  const c = tl.cues;
+  const spoken = words(tl, "c2");
+  const first = tl.version === "A" ? c.challenge + 0.15 : spoken[0]?.start ?? c.challenge;
+  return (
+    <BigType
+      t={t} first={first} span={Math.max(0.6, c.go - first - 0.6)} exit={c.go + 0.35} top={620}
+      lines={[{ text: "刚好", color: C.text1, size: 170 }, { text: "这几天有空", color: C.yellow, size: 150 }]}
+      stamp={{ text: "开干！", at: c.go }}
+    />
   );
 };

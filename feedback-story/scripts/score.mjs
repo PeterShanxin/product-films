@@ -207,6 +207,7 @@ const farewell = B(c.farewell);
 harmony(rel14, island, ["F"], 4, { vel: 0.38, style: "stab" });
 drumsFor(rel14 + 1, island, "bounce", 0.9);
 land(island, 0.9);
+hit("clap", island, 0.7); // a sharp front to the climax
 harmony(island, farewell, ["F", "Dm", "Bb", "C"], 4, { vel: 0.42, style: "stab" });
 drumsFor(island, farewell, "drop", 1.05);
 hook(island, [HOOK[0], HOOK[1], HOOK[2], HOME], farewell, { vel: 0.6, double: 0.3 });
@@ -222,8 +223,16 @@ const tally = B(c.tally);
 const still = B(c.stillFour);
 const fine = B(c.fine);
 const thanks = B(c.thanks);
-harmony(tally, still, ["F", "C", "Dm", "Bb"], 2, { vel: 0.34, style: "stab", bass: "long" });
-drumsFor(tally, still, "verse", 0.85);
+// The look-back question winds the music up (snare climbing, a swell)… and the
+// cat's 「然而」 cuts it off; only the 叮 on 「四」 answers.
+const brag = B(c.brag);
+const however = B(tl.lines.find((l) => l.id === "r2")?.start ?? c.stillFour - 1.5);
+harmony(tally, brag, ["F", "C", "Dm", "Bb"], 2, { vel: 0.34, style: "stab", bass: "long" });
+drumsFor(tally, brag + 0.5, "verse", 0.85);
+piano.push([r3(brag), CH.Csus.p, however - brag - 0.1, 0.34]);
+for (let b = Math.ceil(brag); b < however - 0.25 - 0.01; b += 0.5) sub.push([r3(b), 36, 0.4, 0.45 + 0.3 * ((b - brag) / (however - brag))]);
+for (let b = Math.ceil(brag * 2) / 2; b < however - 0.25 - 0.01; b += b < however - 2 ? 0.5 : 0.25)
+  hit("snare", b, 0.2 + 0.45 * ((b - brag) / (however - brag)) ** 2);
 chime(still, 84, 0.9);
 hit("boom", still, 0.35); // a felt "dun" under the 叮
 piano.push([r3(fine), CH.F.p, thanks - fine + 0.5, 0.3]);
@@ -236,14 +245,22 @@ drumsFor(thanks, brand, "half", 0.9);
 const slow = [[0, 72, 1], [1, 77, 1], [2, 81, 2], [4, 81, 1], [5, 84, 1], [6, 81, 1], [7, 79, 1], [8, 77, 4], [12, 79, 2]];
 for (const [o, m, len] of slow) if (thanks + o < brand - 0.25) violin.push([r3(thanks + o), "violin", m, Math.min(len, brand - 0.25 - thanks - o), 0.38]);
 cello.push([r3(thanks), "cello", 46, brand - thanks, 0.3]);
+// Brand: the hook's last bar comes home, one final hit a bar later, and the
+// F chord rings out under the channels until the picture ends (the mix fades the last second).
 land(brand, 0.7);
-hook(brand, [HOOK[0]], end, { vel: 0.5, double: 0.22 });
-piano.push([r3(brand), CH.F.p, end - brand + 2, 0.4]);
-sub.push([r3(brand), 29, 3, 0.7]);
-drumsFor(brand, Math.min(end, brand + 4.5), "bounce", 0.7);
+harmony(brand, brand + 4, ["C"], 4, { vel: 0.36, style: "stab" });
+hook(brand, [HOME], brand + 4, { vel: 0.5, double: 0.22 });
+drumsFor(brand, brand + 4, "bounce", 0.7);
+const fin = brand + 4;
+land(fin, 0.6);
+piano.push([r3(fin), CH.F.p, Math.max(3, end - fin + 1.5), 0.42]);
+sub.push([r3(fin), 29, 3, 0.65]);
+violin.push([r3(fin), "violin", 77, Math.max(2, end - fin), 0.42]);
+cello.push([r3(fin), "cello", 41, Math.max(2, end - fin), 0.3]);
 [84, 88, 91].forEach((m, i) => chime(B(c.channels + 0.15 + i * 0.125), m, 0.28));
 
 const cueNames = ["starFour", "shrug", "notify", "go", "release13", "rest", "sprint2", "release14", "islandName", "farewell", "stillFour", "brand"];
+if (fin > end - 1.5) throw new Error(`the final hit (${fin / 2} s) needs room before the end (${end / 2} s); lengthen the end hold`);
 const score = {
   bpm: 120,
   seconds: tl.seconds + 1.5,

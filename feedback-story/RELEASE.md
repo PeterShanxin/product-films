@@ -1,8 +1,8 @@
 # Titles, covers, platform copy and the three cuts
 
 Nothing here is posted. Re-check the items in DATA_AND_EVIDENCE.md
-("Rechecks before posting") first: v0.14.0 must be published, and the star
-count must still be 4.
+("Rechecks before posting") first: v0.14.0 is published (2026-12-05); the
+star count must still be 4.
 
 ## Titles
 
@@ -39,7 +39,7 @@ count must still be 4.
 标题：独立开发者收到用户反馈后能有多疯狂？
 
 我做的字幕翻译软件「妙影」，GitHub 只有 4 颗 Star（其中一颗是我自己点的），但真的有人在用。
-前几天，有人在 App 里提了个小建议：想自由拖动翻译字幕。当天做完，三天发了两个版本，还顺手做了「翻译岛」。
+前几天，有人在 App 里给我提了个建议：想自由拖动翻译字幕。反馈功能两周前才上线，真的有人在用，太开心了。刚好这几天有空，当天做完，三天发了两个版本，还顺手做了「翻译岛」。做完回头一看，这战绩能挑战全网最忙的独立开发者了吧？
 谢谢这位朋友。下一个功能，你来提 👇
 
 妙影 Meowcal Sub：在 Windows 11 上本地识别并翻译字幕，免费开源。GitHub、Microsoft Store 搜「Meowcal Sub」。
