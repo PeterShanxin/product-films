@@ -48,8 +48,10 @@ const loud = (file) => {
   };
 };
 let gain = -14 - loud(premaster).i;
+// The 50 ms fade-in: the film opens on a hit at sample 0, which the AAC encoder
+// otherwise overshoots by about 5 dB in its first frame.
 for (let pass = 0; pass < 3; pass++) {
-  execFileSync(FFMPEG, ["-v", "error", "-y", "-i", premaster, "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.79:attack=3:release=60:level=false`, "-ar", "48000", "-c:a", "pcm_s16le", target]);
+  execFileSync(FFMPEG, ["-v", "error", "-y", "-i", premaster, "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.79:attack=3:release=60:level=false,afade=t=in:d=0.05:curve=qsin`, "-ar", "48000", "-c:a", "pcm_s16le", target]);
   const after = loud(target).i;
   if (Math.abs(after + 14) < 0.3) break;
   gain += -14 - after; // the limiter costs a little loudness; correct and redo
