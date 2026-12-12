@@ -4,6 +4,9 @@ import { ease, mix, sp, tween } from "../../launch-15s/src/film/motion";
 import { C, FONT_DISPLAY, ICON, iconPart, mixRect, type Rect } from "../../launch-15s-v2/src/film/base";
 import { L, WIDE, unproject } from "./camera";
 import { F, H, W } from "./clock";
+import { fontFor } from "../../launch-15s/src/film/theme";
+import { measure } from "../../launch-15s/src/film/text";
+import { COPY, LANG } from "./locale";
 import { ICON_RECT, SCENES } from "./particles";
 
 // When each scene's picture takes over the screen.
@@ -122,14 +125,18 @@ export const Laptop: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const STATEMENT = ["Everything ", "runs ", "on ", "your ", "PC."];
-const SLOT = ["cloud.", "account.", "cost."];
+const STATEMENT = COPY.statement;
+const SLOT = COPY.slots;
 
 // One plain claim, then one fixed word and a slot that rolls on three beats.
 export const Claims: React.FC<{ f: number }> = ({ f }) => {
   if (f < F.statement - 2 || f > F.logo) return null;
   const size = 76 * L.u;
-  const font = `600 ${size}px ${FONT_DISPLAY}`;
+  const font = `600 ${size}px ${fontFor(LANG, FONT_DISPLAY)}`;
+  // The fixed word and the widest slot word, centred as one line.
+  const fixedWidth = measure(COPY.fixed, font);
+  const gap = (LANG === "zh-CN" ? 0.04 : 0.26) * size;
+  const lineWidth = fixedWidth + gap + Math.max(...SLOT.map((word) => measure(word, font)));
   const top = 868 * L.u;
   const leave = tween(f, [F.reel[0] - 10, F.reel[0] - 1], [0, 1], ease.in);
   const end = tween(f, [F.logo - 36, F.logo - 20], [0, 1], ease.in);
@@ -149,8 +156,8 @@ export const Claims: React.FC<{ f: number }> = ({ f }) => {
         </div>
       ) : null}
       {index >= 0 ? (
-        <div style={{ position: "absolute", left: W / 2 - 250 * L.u, top, height: size * 1.3, width: 700 * L.u, font, letterSpacing: -1.5 * L.u, whiteSpace: "pre", opacity: 1 - end, overflow: "hidden" }}>
-          <span style={{ position: "absolute", left: 0, top: 0, lineHeight: `${size * 1.3}px`, color: C.text3, opacity: Math.min(1, (f - F.reel[0] + 1) / 4) }}>No</span>
+        <div style={{ position: "absolute", left: W / 2 - lineWidth / 2, top, height: size * 1.3, width: lineWidth + 40 * L.u, font, letterSpacing: -1.5 * L.u, whiteSpace: "pre", opacity: 1 - end, overflow: "hidden" }}>
+          <span style={{ position: "absolute", left: 0, top: 0, lineHeight: `${size * 1.3}px`, color: C.text3, opacity: Math.min(1, (f - F.reel[0] + 1) / 4) }}>{COPY.fixed}</span>
           {SLOT.map((word, i) => {
             if (i > index + 0 || i < index - 1) return null;
             const inAt = F.reel[i];
@@ -161,7 +168,7 @@ export const Claims: React.FC<{ f: number }> = ({ f }) => {
                 key={word}
                 style={{
                   position: "absolute",
-                  left: 118 * L.u,
+                  left: fixedWidth + gap,
                   top: 0,
                   lineHeight: `${size * 1.3}px`,
                   color: C.text1,

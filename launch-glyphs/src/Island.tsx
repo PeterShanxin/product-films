@@ -1,7 +1,9 @@
 import React from "react";
 import { ease, mix, sp, tween } from "../../launch-15s/src/film/motion";
 import { measure } from "../../launch-15s/src/film/text";
-import { C, FONT_TEXT, LANGUAGE_LABEL, type Layout } from "../../launch-15s-v2/src/film/base";
+import { fontFor } from "../../launch-15s/src/film/theme";
+import { C, FONT_TEXT, type Layout } from "../../launch-15s-v2/src/film/base";
+import { LANG, LANGUAGE_NAME } from "./locale";
 import { F } from "./clock";
 import { SCENES } from "./particles";
 
@@ -25,12 +27,12 @@ interface Pair {
 // The pair follows the scene: it changes on each cut of the relay.
 const PAIRS: readonly Pair[] = SCENES.map((scene, i) => ({
   start: i === 0 ? F.confirm + 3 : F.relay[i - 1],
-  source: LANGUAGE_LABEL[scene.source],
-  target: LANGUAGE_LABEL[scene.target],
+  source: LANGUAGE_NAME[scene.source],
+  target: LANGUAGE_NAME[scene.target],
 }));
 
 function font(L: Layout): string {
-  return `400 ${13 * L.k}px ${FONT_TEXT}`;
+  return `400 ${13 * L.k}px ${fontFor(LANG, FONT_TEXT)}`;
 }
 
 function widthOf(pair: Pair, L: Layout): number {

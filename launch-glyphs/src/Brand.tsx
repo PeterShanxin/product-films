@@ -5,12 +5,14 @@ import { MONTAGE } from "../../launch-15s/src/film/scenes";
 import { measure, units } from "../../launch-15s/src/film/text";
 import { C, FONT_DISPLAY, FONT_TEXT, ICE, ICON, iconPart, mixRect, type Layout, type Rect } from "../../launch-15s-v2/src/film/base";
 import { F } from "./clock";
+import { fontFor } from "../../launch-15s/src/film/theme";
+import { COPY, LANG } from "./locale";
 import { glyphRects } from "../../launch-15s-v2/src/film/Capture";
 
 const FINAL = MONTAGE[MONTAGE.length - 1];
 // The icon lands on the logo cue; the name, line and channels follow on theirs.
 const T = { brand: { morph: F.logo - 40, hit: F.logo, wordmark: F.name - 4, tagline: F.tagline, meta: F.channels[0] - 14 } };
-const TAGLINE = "Translate the subtitles already on your screen.";
+const TAGLINE = COPY.tagline;
 // Where it is live. One-colour marks: the Windows logo, GitHub's Invertocat
 // (Octicons mark-github) and Microsoft's own Fluent "Store Microsoft" icon.
 const CHANNELS = [
@@ -29,13 +31,13 @@ const CHANNELS = [
 const ICON_SIZE = 250;
 
 function wordmarkFont(L: Layout): string {
-  return `600 ${(L.portrait ? 118 : 132) * L.u}px ${FONT_DISPLAY}`;
+  return `600 ${(L.portrait ? 118 : 132) * L.u}px ${fontFor(LANG, FONT_DISPLAY)}`;
 }
 
 function lockup(L: Layout) {
   const size = ICON_SIZE * L.u;
   const gap = 46 * L.u;
-  const wordWidth = measure("Meowcal Sub", wordmarkFont(L)) - 3.4 * L.u * 10;
+  const wordWidth = measure(COPY.name, wordmarkFont(L)) - 3.4 * L.u * (Array.from(COPY.name).length - 1);
   const y = L.H / 2 - (L.portrait ? 230 : 112) * L.u;
   const x = L.portrait ? L.W / 2 - size / 2 : L.W / 2 - (size + gap + wordWidth) / 2;
   return { size, gap, wordWidth, y, x };
@@ -222,7 +224,7 @@ export const BrandText: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
           transform: `translateX(${(1 - wordReveal) * (L.portrait ? 0 : -60) * u}px) translateY(${L.portrait ? (1 - wordReveal) * 30 * u : 0}px)`,
         }}
       >
-        Meowcal Sub
+        {COPY.name}
       </div>
 
       <div
@@ -232,13 +234,13 @@ export const BrandText: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
           right: L.W * 0.06,
           top: taglineTop,
           textAlign: "center",
-          font: `500 ${tagSize}px ${FONT_TEXT}`,
+          font: `500 ${tagSize}px ${fontFor(LANG, FONT_TEXT)}`,
           lineHeight: 1.3,
           color: C.text2,
         }}
       >
-        {units(TAGLINE, "en-US").map((word, i) => {
-          const rise = sp(f, tagline + i * 1.6, { damping: 18, stiffness: 200 });
+        {units(TAGLINE, LANG).map((word, i) => {
+          const rise = sp(f, tagline + i * (LANG === "zh-CN" ? 0.9 : 1.6), { damping: 18, stiffness: 200 });
           return (
             <span
               key={i}
@@ -262,7 +264,7 @@ export const BrandText: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
           right: 0,
           top: taglineTop + tagSize * (L.portrait ? 3.3 : 2.15),
           textAlign: "center",
-          font: `600 ${27 * u}px ${FONT_TEXT}`,
+          font: `600 ${27 * u}px ${fontFor(LANG, FONT_TEXT)}`,
           letterSpacing: 5 * u,
           textTransform: "uppercase",
           color: C.text3,
@@ -270,7 +272,7 @@ export const BrandText: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
           transform: `translateY(${tween(f, [meta, meta + 18], [14, 0], ease.out) * u}px)`,
         }}
       >
-        Now on
+        {COPY.nowOn}
       </div>
       <div
         style={{

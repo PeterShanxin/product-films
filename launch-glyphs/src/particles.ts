@@ -5,11 +5,9 @@ import { FONT_DISPLAY, FONT_TEXT, fontFor } from "../../launch-15s/src/film/them
 import { ICON, iconPart, type Rect } from "../../launch-15s-v2/src/film/base";
 import { L, WIDE, unproject } from "./camera";
 import { F, H, W } from "./clock";
+import { COPY, HERO_SCENE, LANG, RELAY } from "./locale";
 
-// The film's subtitle lines are launch-15s's reviewed pairs. The relay skips
-// the light-plate scene and keeps eight cuts.
-export const RELAY: readonly Scene[] = [0, 1, 2, 3, 5, 6, 7, 9].map((i) => MONTAGE[i]);
-export const SCENES: readonly Scene[] = [HERO, ...RELAY];
+export const SCENES: readonly Scene[] = [HERO_SCENE, ...RELAY];
 
 export type TextStyle = "hook" | "source" | "plate";
 
@@ -48,7 +46,7 @@ export const HOOK: readonly TextSpec[] = [
   hookSpec(MONTAGE[1].lines[0].source, "fr-FR"),
   hookSpec(MONTAGE[4].lines[0].source, "de-DE"),
 ];
-export const QUESTION = hookSpec("Can’t read the subtitles?", "en-US", 150);
+export const QUESTION = hookSpec(COPY.question, LANG, 150);
 
 // ── Formations: where each particle sits when the swarm is at rest ─────────
 export interface Formation {
@@ -240,7 +238,7 @@ function build(): { groups: Group[]; texts: { spec: TextSpec; key: Key }[] } {
     { form: burst(91 + offset), arrive: F.logo + 70, depart: 99999, arrJit: 24, ease: "out", arc: 0.15, turb: 30, rest: 0, fade: true, keep: 0.1 },
   ];
 
-  const heroSource = sourceSpec(HERO);
+  const heroSource = sourceSpec(HERO_SCENE);
   const sources: Key[] = [
     ...shared(0),
     { form: textFormation(heroSource, 41), arrive: F.settle + 44, depart: F.relay[0] - 8, arrSweep: 16, arrJit: 10, depJit: 3, ease: "inOut", arc: 0.3, turb: 60, text: heroSource },
@@ -254,7 +252,7 @@ function build(): { groups: Group[]; texts: { spec: TextSpec; key: Key }[] } {
 
   // The second swarm is the translation: it lifts off the subtitle the app
   // has just read, pours into the plate and lands as the words.
-  const heroPlate = plateSpec(HERO);
+  const heroPlate = plateSpec(HERO_SCENE);
   const plates: Key[] = [
     ...shared(100),
     { form: textFormation(heroSource, 141), arrive: F.settle + 44, depart: F.confirm + 5, arrSweep: 16, arrJit: 10, depSweep: 17, depJit: 5, ease: "inOut", arc: 0.3, turb: 60 },

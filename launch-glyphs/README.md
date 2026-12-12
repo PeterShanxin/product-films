@@ -31,13 +31,30 @@ table (`src/clock.ts`).
 npm run audio:glyphs     # score → launch-glyphs/public/audio/soundtrack.wav
 npm run studio:glyphs    # preview
 npm run render:glyphs    # launch-glyphs/out/meowcal-sub-launch-glyphs.mp4
+npm run render:glyphs:zh # the cut for Chinese viewers, …-glyphs-zh.mp4
 node launch-glyphs/scripts/stills.mjs <dir> <frame>... --film=glyphs
 ```
 
-`audio:glyphs` needs the `acoustic-score` renderer (its `scripts/` folder; pass
-the path as an argument if it is not under `~/.claude/skills`). The render
-script muxes the score with ffmpeg so the AAC encoder delay does not shift the
-sound against the picture.
+The render scripts mux the score with ffmpeg so the AAC encoder delay does
+not shift the sound against the picture.
+
+## Two cuts
+
+The same film in two languages, chosen at build time by `REMOTION_LOCALE`
+(`src/locale.ts`; the `render:glyphs:zh` script sets it with Windows `set`, and
+`scripts/stills.mjs` reads it from the environment).
+
+| | English | Chinese (`zh`) |
+| --- | --- | --- |
+| Question | Can't read the subtitles? | 字幕看不懂？ |
+| Demo | Japanese into English | Japanese into Chinese |
+| Relay | four languages into English, then English into four | Korean, French, Spanish and English into Chinese, then Chinese into English once |
+| Interface | English app strings | the app's 简体中文 strings (`selector.draw`, `selector.start`, language names from `src/i18n`) |
+| Claims | Everything runs on your PC. No cloud. / account. / cost. | 全在你的电脑上运行。不上传。/ 登录。/ 花钱。 |
+| Name and line | Meowcal Sub · the English README's tagline | Meowcal Sub · 妙影 · the Chinese README's tagline, 现已登陆 |
+
+The Chinese translations in the plate were written for the film, like the
+English ones; they are not output captured from the app.
 
 ## How it is built
 
@@ -47,9 +64,9 @@ sound against the picture.
   frames render in any order.
 - `src/Stage.tsx`: the swarm is drawn as streaks from each point's position a
   shutter ago, which gives motion blur for free; a blurred copy adds the glow.
-- The selector, capture frame, hint, island and icon come from
+- The selector, capture frame, island and icon come from
   `launch-15s-v2/src/film` (measured against the app's CSS there); the subtitle
-  lines and backdrops come from `launch-15s`.
+  lines come from `launch-15s`.
 
 ## Product accuracy
 
@@ -71,17 +88,20 @@ Checked against Meowcal Sub v0.15.0 (the latest public release).
 
 ## Music
 
-Written to the cue table and rendered from recorded CC0 instruments with
-`acoustic-score` (`audio/score.json`): dry kick and cajon for the pulse,
-shaker, one vibraphone chord per bar over cello and viola, a legato violin
-line from the first translation to the logo, ocean drum under the flows,
-chimes and glass only on the logo and the three channels. Sample sources and
-licences are listed in the renderer's instrument bank.
+Synthesised from code (`audio/synth.py`, Python with numpy and scipy), in the
+sound world of `launch-15s`: synth kick and booms, saw pads, a pumping
+eighth-note bass, a sixteenth-note arpeggio, claps, hats and risers. Four
+slams open it, the groove drops when the first translation lands and runs
+through the relay and the pull-back, and the logo resolves to D major. No
+samples or licensed music. Cue times still come from `audio/score.json`;
+the note events in that file belong to an earlier acoustic take that review
+found less exciting, and are no longer rendered.
 
 ## Assets
 
-- Backdrops and grain: copied from `launch-15s/public/scenes` (see that film's
-  README for their source).
+- Backdrops (`public/scenes/photo/`): nine AI-generated stills made for this
+  film with Codex image generation, one place per subtitle line. Not stock
+  footage; none are shared with `launch-15s`. Grain: copied from `launch-15s`.
 - End-card marks, one colour: the Windows logo, GitHub's Invertocat (Octicons
   `mark-github`) and Microsoft's Fluent System Icons `Store Microsoft` (MIT).
   Names follow each owner's trademark guidance; no endorsement is implied.

@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { tween } from "../../launch-15s/src/film/motion";
 import { C } from "../../launch-15s-v2/src/film/base";
 import { Capture } from "../../launch-15s-v2/src/film/Capture";
-import { Hint } from "../../launch-15s-v2/src/film/Hint";
+import { Hint } from "./Hint";
 import { BrandText, Logo } from "./Brand";
 import { L, cameraAt, cameraCss } from "./camera";
 import { F, H, SELECTOR_SHIFT, W } from "./clock";
