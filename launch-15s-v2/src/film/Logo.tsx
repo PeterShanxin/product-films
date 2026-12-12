@@ -8,7 +8,21 @@ import { glyphRects } from "./Capture";
 
 const FINAL = MONTAGE[MONTAGE.length - 1];
 const TAGLINE = "Translate the subtitles already on your screen.";
-const META = "Windows 11  ·  Free and open source";
+// Where it is live. One-colour marks: the Windows logo, GitHub's Invertocat
+// (Octicons mark-github) and Microsoft's own Fluent "Store Microsoft" icon.
+const CHANNELS = [
+  { name: "Windows", box: 24, d: "M2 2h9.5v9.5H2zM12.5 2H22v9.5h-9.5zM2 12.5h9.5V22H2zM12.5 12.5H22V22h-9.5z" },
+  {
+    name: "GitHub",
+    box: 16,
+    d: "M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z",
+  },
+  {
+    name: "Microsoft Store",
+    box: 24,
+    d: "M8 3.75V6H2.75C2.33579 6 2 6.33579 2 6.75V18.25C2 19.7688 3.23122 21 4.75 21H19.25C20.7688 21 22 19.7688 22 18.25V6.75C22 6.33579 21.6642 6 21.25 6H16V3.75C16 2.7835 15.2165 2 14.25 2H9.75C8.7835 2 8 2.7835 8 3.75ZM9.75 3.5H14.25C14.3881 3.5 14.5 3.61193 14.5 3.75V6H9.5V3.75C9.5 3.61193 9.61193 3.5 9.75 3.5ZM8 13V9.5H11.5V13H8ZM8 17.5V14H11.5V17.5H8ZM16 13H12.5V9.5H16V13ZM12.5 17.5V14H16V17.5H12.5Z",
+  },
+];
 const ICON_SIZE = 250;
 
 function wordmarkFont(L: Layout): string {
@@ -19,7 +33,7 @@ function lockup(L: Layout) {
   const size = ICON_SIZE * L.u;
   const gap = 46 * L.u;
   const wordWidth = measure("Meowcal Sub", wordmarkFont(L)) - 3.4 * L.u * 10;
-  const y = L.H / 2 - (L.portrait ? 170 : 44) * L.u;
+  const y = L.H / 2 - (L.portrait ? 230 : 112) * L.u;
   const x = L.portrait ? L.W / 2 - size / 2 : L.W / 2 - (size + gap + wordWidth) / 2;
   return { size, gap, wordWidth, y, x };
 }
@@ -243,17 +257,58 @@ export const BrandText: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
           position: "absolute",
           left: 0,
           right: 0,
-          top: taglineTop + tagSize * (L.portrait ? 3.2 : 2.0),
+          top: taglineTop + tagSize * (L.portrait ? 3.3 : 2.15),
           textAlign: "center",
-          whiteSpace: "pre",
-          font: `600 ${32 * u}px ${FONT_TEXT}`,
-          letterSpacing: 0.5 * u,
+          font: `600 ${27 * u}px ${FONT_TEXT}`,
+          letterSpacing: 5 * u,
+          textTransform: "uppercase",
           color: C.text3,
           opacity: tween(f, [meta, meta + 14], [0, 1], ease.outSoft),
-          transform: `translateY(${tween(f, [meta, meta + 18], [16, 0], ease.out) * u}px)`,
+          transform: `translateY(${tween(f, [meta, meta + 18], [14, 0], ease.out) * u}px)`,
         }}
       >
-        {META}
+        Now on
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: taglineTop + tagSize * (L.portrait ? 3.3 : 2.15) + 62 * u,
+          display: "flex",
+          flexDirection: L.portrait ? "column" : "row",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: (L.portrait ? 26 : 34) * u,
+          font: `600 ${36 * u}px ${FONT_TEXT}`,
+          color: C.text2,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {CHANNELS.map(({ name, box, d }, i) => {
+          const at = meta + 5 + i * 7;
+          const p = sp(f, at, { damping: 17, stiffness: 210 });
+          const shown = Math.min(1, p * 1.6);
+          return (
+            <React.Fragment key={name}>
+              {i > 0 && !L.portrait && <span style={{ width: 2 * u, height: 34 * u, background: "rgba(255,255,255,0.14)", opacity: shown }} />}
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 14 * u,
+                  opacity: shown,
+                  transform: `translateY(${(1 - p) * 20 * u}px)`,
+                }}
+              >
+                <svg width={40 * u} height={40 * u} viewBox={`0 0 ${box} ${box}`} fill="currentColor">
+                  <path d={d} />
+                </svg>
+                {name}
+              </span>
+            </React.Fragment>
+          );
+        })}
       </div>
     </div>
   );

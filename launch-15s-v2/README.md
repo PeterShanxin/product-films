@@ -92,6 +92,14 @@ What the film shows versus Meowcal Sub v0.15.0 (source at tag `v0.15.0`):
 - **Brand:** `docs/assets/logo.svg` and "Meowcal Sub" in Segoe UI 600, as
   `wordmark.svg` sets it. No cat mark: the brand guide retired it.
 
+## End card
+
+The closing row names where the app is live: Windows, GitHub and the Microsoft
+Store (product `9NNK2X23VLWT`). The marks are one colour: the Windows logo,
+GitHub's Invertocat (Octicons `mark-github`) and Microsoft's Fluent System
+Icons `Store Microsoft` (MIT). Names follow each owner's trademark guidance;
+no endorsement is implied.
+
 ## Assets
 
 - Backdrops in `public/scenes/photo/` and the grain are the first film's
