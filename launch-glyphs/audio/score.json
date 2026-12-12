@@ -1,0 +1,105 @@
+{
+  "bpm": 120,
+  "seconds": 20,
+  "cues": {
+    "slam": [0, 0.5, 1, 1.5],
+    "question": 2,
+    "press": 4.3833,
+    "confirm": 5,
+    "land": 6,
+    "relay": [7, 8, 9, 9.5, 10, 10.25, 10.5, 10.75],
+    "pullback": 11,
+    "statement": 12,
+    "reel": [13, 14, 15],
+    "logo": 16,
+    "name": 16.25,
+    "tagline": 17,
+    "channels": [18, 18.25, 18.5]
+  },
+  "brief": {
+    "scale": "a small free Windows utility with one clever trick; confident and light, never epic",
+    "motion": "thousands of light points that burst out of subtitle glyphs, flow like sand and land as words; quick, grainy, glassy",
+    "words": ["glassy", "tight", "bright"],
+    "palette": {
+      "rhythm": { "use": ["kick", "cajon", "shaker", "boom", "roll", "rim"], "why": "a dry four-on-the-floor kick and a hand-drum backbeat carry the cuts; the big drum only marks chapters" },
+      "harmony": { "use": ["vibes", "cello", "viola"], "why": "one ringing vibraphone chord per bar over bowed roots: metal that shimmers like the particles, joined, no arpeggios" },
+      "melody": { "use": ["violin"], "why": "a single legato line that enters when the translation lands and resolves on the logo" },
+      "accent": { "use": ["oceandrum", "swell", "chimes", "glasses"], "why": "the ocean drum is the grain of the particle flows; chimes and glass mark only the logo and the three channels" }
+    },
+    "avoid": "piano stabs, plucked or mallet tunes in even steps, claps and crashes, anything cinematic"
+  },
+  "voices": {
+    "vibes": { "gain": 0.075, "attack": 0.002, "release": 0.8, "pan": 0.1, "send": 0.38 },
+    "violin": { "gain": 0.44, "attack": 0.08, "release": 0.2, "pan": -0.2, "send": 0.35 },
+    "viola": { "gain": 0.2, "attack": 0.08, "release": 0.2, "pan": -0.08, "send": 0.35 },
+    "kick": { "gain": 0.5, "release": 0.08 },
+    "boom": { "gain": 0.2, "release": 0.5, "send": 0.12 },
+    "shaker": { "gain": 1.9, "release": 0.05, "pan": 0.3, "send": 0.05 },
+    "chimes": { "gain": 0.1, "attack": 0.002, "release": 1, "pan": 0.2, "send": 0.42 },
+    "glasses": { "gain": 0.32, "attack": 0.15, "release": 1.2, "pan": -0.05, "send": 0.45 }
+  },
+  "grooves": [
+    { "from": 6, "to": 12, "shaker": 0.5, "level": 0.45 },
+    { "from": 12, "to": 22, "kick": [0, 1, 2, 3], "shaker": 0.5, "level": 0.9 },
+    { "from": 24, "to": 31, "shaker": 0.5, "level": 0.35 }
+  ],
+  "hits": {
+    "boom": [[0, 0.9], [4, 0.75], [12, 0.95], [22, 0.7], [24, 0.8], [32, 1.0], [36, 0.5]],
+    "kick": [
+      [0, 1.0], [1, 0.85], [2, 0.85], [3, 0.9], [4, 0.9],
+      [8, 0.7], [10, 0.85],
+      [20.5, 0.8], [21.5, 0.85],
+      [22, 0.9], [24, 0.9], [26, 1.0], [28, 0.9], [30, 0.9],
+      [32, 1.0], [34, 0.7], [36, 0.8]
+    ],
+    "rim": [[8.7667, 0.45], [10, 0.7], [26, 0.6], [28, 0.5], [30, 0.5], [32.5, 0.6], [36, 0.55], [36.5, 0.6], [37, 0.65]],
+    "roll": [[11, 1, 0.6], [31, 1, 0.75]],
+    "swell": [[12, "swell-2s", 0.6], [22, "swell-1-5s", 0.5], [32, "swell-2s", 0.8]]
+  },
+  "parts": [
+    { "group": "cajon", "notes": [
+      [1, 0.6], [2, 0.6], [3, 0.7], [3.5, 0.45],
+      [13, 0.7], [15, 0.7], [15.5, 0.4], [17, 0.7], [19, 0.75], [19.5, 0.4],
+      [20.5, 0.55], [21, 0.75], [21.5, 0.8], [21.75, 0.6],
+      [26, 0.7], [28, 0.7], [30, 0.75], [30.5, 0.4], [32.5, 0.5]
+    ] },
+    { "group": "vibes", "notes": [
+      [4, 59, 4, 0.5], [4, 62, 4, 0.45], [4, 66, 4, 0.45], [4, 71, 4, 0.4],
+      [8, 57, 4, 0.45], [8, 62, 4, 0.45], [8, 66, 4, 0.4],
+      [12, 57, 4, 0.6], [12, 61, 4, 0.55], [12, 64, 4, 0.55], [12, 69, 4, 0.5],
+      [16, 59, 4, 0.55], [16, 62, 4, 0.5], [16, 66, 4, 0.5],
+      [20, 55, 2, 0.55], [20, 59, 2, 0.5], [20, 62, 2, 0.5], [20, 67, 2, 0.45],
+      [24, 57, 4, 0.55], [24, 62, 4, 0.5], [24, 66, 4, 0.5], [24, 74, 4, 0.4],
+      [28, 57, 4, 0.5], [28, 61, 4, 0.5], [28, 64, 4, 0.45],
+      [32, 62, 2, 0.65], [32, 66, 2, 0.6], [32, 69, 2, 0.6], [32, 74, 2, 0.55],
+      [34, 59, 2, 0.5], [34, 62, 2, 0.5], [34, 67, 2, 0.45],
+      [36, 57, 4, 0.55], [36, 62, 4, 0.55], [36, 66, 4, 0.5], [36, 74, 4, 0.45]
+    ] },
+    { "group": "oceandrum", "notes": [[6, 0.35, 4], [10, 0.5, 2], [22, 0.5, 6], [30, 0.5, 2]] },
+    { "group": "chimes", "notes": [
+      [32, 74, 3, 0.35], [32.125, 78, 3, 0.35], [32.25, 81, 3, 0.35], [32.5, 86, 3, 0.7],
+      [36, 74, 3, 0.6], [36.5, 78, 3, 0.7], [37, 81, 4, 0.8]
+    ] },
+    { "group": "glasses", "legato": true, "notes": [[32.5, 78, 3.5, 0.4], [36, 81, 4, 0.3]] }
+  ],
+  "strings": [
+    [0, "cello", 35, 4, 0.6], [0, "viola", 54, 4, 0.4],
+    [4, "cello", 43, 4, 0.5], [4, "viola", 59, 4, 0.4],
+    [8, "cello", 38, 4, 0.5], [8, "viola", 57, 4, 0.4],
+    [12, "cello", 45, 4, 0.6], [12, "viola", 64, 4, 0.45],
+    [16, "cello", 47, 4, 0.6], [16, "viola", 62, 4, 0.45],
+    [20, "cello", 43, 4, 0.6], [20, "viola", 62, 4, 0.45],
+    [24, "cello", 38, 4, 0.5], [24, "viola", 66, 4, 0.4],
+    [28, "cello", 45, 4, 0.55], [28, "viola", 64, 4, 0.45],
+    [32, "cello", 38, 2, 0.65], [32, "viola", 57, 2, 0.5],
+    [34, "cello", 43, 2, 0.55], [34, "viola", 59, 2, 0.45],
+    [36, "cello", 38, 4, 0.6], [36, "viola", 57, 4, 0.45],
+
+    [12, "violin", 76, 1, 0.6], [13, "violin", 73, 0.5, 0.55], [13.5, "violin", 76, 0.5, 0.55], [14, "violin", 81, 2, 0.65],
+    [16, "violin", 78, 1.5, 0.6], [17.5, "violin", 74, 0.5, 0.55], [18, "violin", 78, 1, 0.6], [19, "violin", 83, 1, 0.65],
+    [20, "violin", 81, 1, 0.65], [21, "violin", 79, 0.5, 0.6], [21.5, "violin", 78, 0.5, 0.6], [22, "violin", 74, 2, 0.55],
+    [24, "violin", 69, 4, 0.45],
+    [28, "violin", 76, 2, 0.55], [30, "violin", 73, 0.5, 0.55], [30.5, "violin", 76, 0.5, 0.6], [31, "violin", 81, 1, 0.65],
+    [32, "violin", 86, 2, 0.7], [34, "violin", 83, 2, 0.6], [36, "violin", 81, 4, 0.55]
+  ]
+}
