@@ -12,7 +12,6 @@ import { glyphRects } from "../../launch-15s-v2/src/film/Capture";
 const FINAL = MONTAGE[MONTAGE.length - 1];
 // The icon lands on the logo cue; the name, line and channels follow on theirs.
 const T = { brand: { morph: F.logo - 40, hit: F.logo, wordmark: F.name - 4, tagline: F.tagline, meta: F.channels[0] - 14 } };
-const TAGLINE = COPY.tagline;
 // Where it is live. One-colour marks: the Windows logo, GitHub's Invertocat
 // (Octicons mark-github) and Microsoft's own Fluent "Store Microsoft" icon.
 const CHANNELS = [
@@ -203,7 +202,7 @@ export const BrandText: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
   const wordX = L.portrait ? L.W / 2 - wordWidth / 2 : x + size + gap;
   const wordY = L.portrait ? y + size / 2 + 40 * u : y - 132 * u * 0.62;
   const taglineTop = L.portrait ? wordY + 190 * u : y + size / 2 + 62 * u;
-  const tagSize = (L.portrait ? 44 : 46) * u;
+  const tagSize = (L.portrait ? 50 : 58) * u;
 
   return (
     <div style={{ position: "absolute", inset: 0 }}>
@@ -239,22 +238,33 @@ export const BrandText: React.FC<{ f: number; L: Layout }> = ({ f, L }) => {
           color: C.text2,
         }}
       >
-        {units(TAGLINE, LANG).map((word, i) => {
-          const rise = sp(f, tagline + i * (LANG === "zh-CN" ? 0.9 : 1.6), { damping: 18, stiffness: 200 });
-          return (
-            <span
-              key={i}
-              style={{
-                display: "inline-block",
-                whiteSpace: "pre",
-                opacity: Math.min(1, rise * 1.5),
-                transform: `translateY(${(1 - rise) * 24 * u}px)`,
-              }}
-            >
-              {word}
-            </span>
-          );
-        })}
+        {/* Two halves, the film's own motif: what is on screen arrives quietly,
+            then its answer resolves out of lavender, half a bar later. */}
+        {COPY.tagline.map((part, p) =>
+          units(part, LANG).map((word, i) => {
+            const at = tagline + p * 30 + i * (LANG === "zh-CN" ? 3 : 4);
+            const rise = sp(f, at, { damping: p ? 14 : 18, stiffness: p ? 170 : 200 });
+            const settle = tween(f, [at, at + 26], [0, 1], ease.out);
+            return (
+              <span
+                key={`${p}-${i}`}
+                style={{
+                  display: "inline-block",
+                  whiteSpace: "pre",
+                  marginLeft: p && i === 0 && LANG !== "zh-CN" ? "0.3em" : 0,
+                  fontWeight: p ? 600 : 500,
+                  color: p ? mixColor(C.lavenderA, C.ivory, settle) : C.text2,
+                  opacity: Math.min(1, rise * 1.5),
+                  filter: p ? `blur(${(1 - settle) * 10 * u}px)` : undefined,
+                  textShadow: p ? `0 0 ${28 * u}px rgba(182,167,223,${0.55 * (1 - settle) + 0.12})` : undefined,
+                  transform: `translateY(${(1 - rise) * (p ? 34 : 24) * u}px) scale(${p ? 1 + (1 - rise) * 0.18 : 1})`,
+                }}
+              >
+                {word}
+              </span>
+            );
+          }),
+        )}
       </div>
 
       <div

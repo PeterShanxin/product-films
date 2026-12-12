@@ -50,8 +50,8 @@ The same film in two languages, chosen at build time by `REMOTION_LOCALE`
 | Demo | Japanese into English | Japanese into Chinese |
 | Relay | four languages into English, then English into four | Korean, French, Spanish and English into Chinese, then Chinese into English once |
 | Interface | English app strings | the app's 简体中文 strings (`selector.draw`, `selector.start`, language names from `src/i18n`) |
-| Claims | AI translation. / Guided setup. / 8 languages. / Free. | AI 翻译。/ 跟着向导就装好。/ 8 种语言。/ 完全免费。 |
-| Name and line | Meowcal Sub · the English README's tagline | Meowcal Sub · 妙影 · the Chinese README's tagline, 现已登陆 |
+| Claims | AI translation. / Easy setup. / 30+ languages. / Free. | AI 翻译。/ 轻松配置。/ 支持 30+ 种语言。/ 完全免费。 |
+| Name and line | Meowcal Sub · On your screen. In your language. | Meowcal Sub · 妙影 · 屏上，随心所译 · 现已登陆 |
 
 The Chinese translations in the plate were written for the film, like the
 English ones; they are not output captured from the app.
@@ -77,11 +77,16 @@ Checked against Meowcal Sub v0.15.0 (the latest public release).
   Translation Island's language pair with Subtitle style and Exit, and
   translation between the app's languages. Traditional Chinese is left out.
 - Claims, one per beat: "AI translation" (the README's own words: on-device
-  OCR and AI translation), "Guided setup" (the setup wizard installs and
-  tests the engine; the app does not call it one-click, so the film does not
-  either), "8 languages" (the eight entries of the app's language picker,
-  `src/ui/languages.ts`), "Free" (free and open source).
-- "8" is the only number in the film.
+  OCR and AI translation), "Easy setup" (the setup wizard installs and tests
+  the engine; the app does not call it one-click, so the film does not
+  either), "30+ languages" (see below), "Free" (free and open source).
+- "30+" is the only number in the film and it describes v0.16.0, not v0.15.0:
+  v0.16.0 translates into 36 languages (`docs/releases/v0.16.0.md`; the
+  registry `core/config/language-registry.v1.json` lists 38, and
+  `src/ui/languages.ts` withholds Kazakh and Mongolian). The film rounds down
+  to the tens. v0.15.0 offers 8, so this cut should go out with v0.16.0.
+- The closing line ("On your screen. In your language." / 屏上，随心所译) was
+  written for the film; it is not the README's tagline.
 - The word pairs spelled inside the PC (ありがとう, 사랑해, Bonjour, Willkommen
   and their translations) are illustrations, not app output.
 - Staged, not literal: the swarm is the film's picture of reading and
