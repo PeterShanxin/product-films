@@ -16,6 +16,7 @@
   },
   "include": [
     "launch-15s/src",
+    "launch-15s-v2/src",
     "cat-drama/src",
     "reading-test/src",
     "fable-vs-astra/src",
