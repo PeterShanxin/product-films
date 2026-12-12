@@ -5,7 +5,6 @@ import { C, FONT_DISPLAY, ICON, iconPart, mixRect, type Rect } from "../../launc
 import { L, WIDE, unproject } from "./camera";
 import { F, H, W } from "./clock";
 import { fontFor } from "../../launch-15s/src/film/theme";
-import { measure } from "../../launch-15s/src/film/text";
 import { COPY, LANG } from "./locale";
 import { ICON_RECT, SCENES } from "./particles";
 
@@ -125,64 +124,38 @@ export const Laptop: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const STATEMENT = COPY.statement;
-const SLOT = COPY.slots;
-
-// One plain claim, then one fixed word and a slot that rolls on three beats.
+// Four things a viewer wants to know, one per beat, rolling through one line.
 export const Claims: React.FC<{ f: number }> = ({ f }) => {
   if (f < F.statement - 2 || f > F.logo) return null;
-  const size = 76 * L.u;
+  const beats = [F.statement, ...F.reel];
+  const size = 80 * L.u;
   const font = `600 ${size}px ${fontFor(LANG, FONT_DISPLAY)}`;
-  // The fixed word and the widest slot word, centred as one line.
-  const fixedWidth = measure(COPY.fixed, font);
-  const gap = (LANG === "zh-CN" ? 0.04 : 0.26) * size;
-  const lineWidth = fixedWidth + gap + Math.max(...SLOT.map((word) => measure(word, font)));
-  const top = 868 * L.u;
-  const leave = tween(f, [F.reel[0] - 10, F.reel[0] - 1], [0, 1], ease.in);
-  const end = tween(f, [F.logo - 36, F.logo - 20], [0, 1], ease.in);
-  const index = F.reel.reduce((acc, at, i) => (f >= at ? i : acc), -1);
+  const end = tween(f, [F.logo - 14, F.logo - 5], [0, 1], ease.in);
+  const index = beats.reduce((acc, at, i) => (f >= at ? i : acc), -1);
   return (
-    <>
-      {leave < 1 ? (
-        <div style={{ position: "absolute", left: 0, width: W, top, textAlign: "center", font, letterSpacing: -1.5 * L.u, color: C.text1, whiteSpace: "pre", opacity: 1 - leave, transform: `translateY(${-leave * 40 * L.u}px)` }}>
-          {STATEMENT.map((word, i) => {
-            const rise = sp(f, F.statement + i * 2.2, { damping: 17, stiffness: 210 });
-            return (
-              <span key={i} style={{ display: "inline-block", opacity: Math.min(1, rise * 1.6), transform: `translateY(${(1 - rise) * 34 * L.u}px)` }}>
-                {word}
-              </span>
-            );
-          })}
-        </div>
-      ) : null}
-      {index >= 0 ? (
-        <div style={{ position: "absolute", left: W / 2 - lineWidth / 2, top, height: size * 1.3, width: lineWidth + 40 * L.u, font, letterSpacing: -1.5 * L.u, whiteSpace: "pre", opacity: 1 - end, overflow: "hidden" }}>
-          <span style={{ position: "absolute", left: 0, top: 0, lineHeight: `${size * 1.3}px`, color: C.text3, opacity: Math.min(1, (f - F.reel[0] + 1) / 4) }}>{COPY.fixed}</span>
-          {SLOT.map((word, i) => {
-            if (i > index + 0 || i < index - 1) return null;
-            const inAt = F.reel[i];
-            const roll = sp(f, inAt, { damping: 13, stiffness: 240 });
-            const out = i < index ? sp(f, F.reel[i + 1], { damping: 20, stiffness: 260 }) : 0;
-            return (
-              <span
-                key={word}
-                style={{
-                  position: "absolute",
-                  left: fixedWidth + gap,
-                  top: 0,
-                  lineHeight: `${size * 1.3}px`,
-                  color: C.text1,
-                  opacity: Math.min(1, roll * 2) * (1 - Math.min(1, out * 1.4)),
-                  transform: `translateY(${((1 - roll) * 1.1 - out * 1.1) * size}px)`,
-                  filter: roll < 0.9 || (out > 0.02 && out < 0.9) ? `blur(${Math.abs(1 - roll - out) * 3 * L.u}px)` : undefined,
-                }}
-              >
-                {word}
-              </span>
-            );
-          })}
-        </div>
-      ) : null}
-    </>
+    <div style={{ position: "absolute", left: 0, width: W, top: 866 * L.u, height: size * 1.3, font, letterSpacing: -1.5 * L.u, whiteSpace: "pre", textAlign: "center", color: C.text1, opacity: 1 - end, overflow: "hidden" }}>
+      {COPY.claims.map((claim, i) => {
+        if (i > index || i < index - 1) return null;
+        const roll = sp(f, beats[i], { damping: 13, stiffness: 240 });
+        const out = i < index ? sp(f, beats[i + 1], { damping: 20, stiffness: 260 }) : 0;
+        return (
+          <span
+            key={claim}
+            style={{
+              position: "absolute",
+              left: 0,
+              width: W,
+              top: 0,
+              lineHeight: `${size * 1.3}px`,
+              opacity: Math.min(1, roll * 2) * (1 - Math.min(1, out * 1.4)),
+              transform: `translateY(${((1 - roll) * 1.1 - out * 1.1) * size}px)`,
+              filter: roll < 0.9 || (out > 0.02 && out < 0.9) ? `blur(${Math.abs(1 - roll - out) * 3 * L.u}px)` : undefined,
+            }}
+          >
+            {claim}
+          </span>
+        );
+      })}
+    </div>
   );
 };

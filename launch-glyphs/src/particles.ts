@@ -5,7 +5,7 @@ import { FONT_DISPLAY, FONT_TEXT, fontFor } from "../../launch-15s/src/film/them
 import { ICON, iconPart, type Rect } from "../../launch-15s-v2/src/film/base";
 import { L, WIDE, unproject } from "./camera";
 import { F, H, W } from "./clock";
-import { COPY, HERO_SCENE, LANG, RELAY } from "./locale";
+import { COPY, HERO_SCENE, LANG, RELAY, WORDS } from "./locale";
 
 export const SCENES: readonly Scene[] = [HERO_SCENE, ...RELAY];
 
@@ -143,30 +143,13 @@ function iconFormation(seed: number): Formation {
   return made;
 }
 
-// Everything the app has read, held inside the screen: a slow spiral that
-// swells on the beat and stops at the edge of the frame.
-function galaxy(seed: number): Formation {
-  const random = prng(seed);
-  const radius = new Float32Array(N);
-  const angle = new Float32Array(N);
-  for (let i = 0; i < N; i++) {
-    radius[i] = Math.sqrt(random()) * 0.96 + 0.04;
-    angle[i] = Math.floor(random() * 3) * ((Math.PI * 2) / 3) + (random() - 0.5) * 1.5;
-  }
-  const live = (i: number, f: number, out: Float32Array) => {
-    let swell = 0;
-    for (const at of F.reel) {
-      const t = f - at;
-      if (t >= 0 && t < 40) swell += 0.42 * Math.exp(-t / 9) * Math.min(1, t / 2.5);
-    }
-    const r = radius[i] * (1 + swell);
-    const a = angle[i] + radius[i] * 3.4 - f * 0.011 * (1.5 - radius[i] * 0.7);
-    out[0] = Math.max(26, Math.min(W - 26, W / 2 + Math.cos(a) * r * 820));
-    out[1] = Math.max(26, Math.min(H - 26, H / 2 + Math.sin(a) * r * 450));
-  };
-  return { x: new Float32Array(N), y: new Float32Array(N), live };
+// A word the swarm spells inside the PC's screen (world pixels; the camera is
+// pulled back, so these are large).
+function wordSpec(text: string, lang: string, top: boolean): TextSpec {
+  const fontOf = (s: number) => `700 ${s}px ${fontFor(lang, FONT_DISPLAY)}`;
+  const size = fitSize(text, fontOf, top ? 330 : 220, 1560);
+  return { text, font: fontOf(size), size, cx: W / 2, cy: H * (top ? 0.37 : 0.71), style: "hook" };
 }
-
 // Where the sparks go after the icon lands: outwards, and out of sight.
 function burst(seed: number): Formation {
   const random = prng(seed);
@@ -232,8 +215,24 @@ function build(): { groups: Group[]; texts: { spec: TextSpec; key: Key }[] } {
     })),
     { form: textFormation(QUESTION, 31 + offset), arrive: F.question, depart: F.settle - 4, arrJit: 3, depSweep: 14, depJit: 6, ease: "in", arc: 0.2, turb: 26, text: QUESTION },
   ];
+  // Four small translations on four beats: the white swarm spells the foreign
+  // word, the lilac one answers a moment later in the viewer's language.
+  const beats = [F.statement, ...F.reel];
   const tail = (offset: number): Key[] => [
-    { form: galaxy(71 + offset), arrive: F.statement - 4, depart: F.logo - 34, arrJit: 34, depJit: 8, ease: "inOut", arc: 0.5, turb: 50, rest: 0.85 },
+    ...WORDS.map((word, i): Key => {
+      const top = offset === 0;
+      return {
+        form: textFormation(wordSpec(top ? word.source : word.target, top ? word.lang : LANG, top), 300 + i + offset),
+        arrive: beats[i] + (top ? 0 : 7),
+        depart: i + 1 < beats.length ? beats[i + 1] - (top ? 15 : 10) : F.logo - 34,
+        arrJit: i === 0 ? 26 : 5,
+        depJit: i + 1 < beats.length ? 4 : 8,
+        ease: "inOut",
+        arc: (i % 2 ? -0.3 : 0.3) * (top ? 1 : -1),
+        turb: i === 0 ? 50 : 24,
+        rest: 0.92,
+      };
+    }),
     { form: iconFormation(81 + offset), arrive: F.logo, depart: F.logo + 2, arrJit: 5, depJit: 5, ease: "in", arc: 0.35, turb: 18, rest: 1 },
     { form: burst(91 + offset), arrive: F.logo + 70, depart: 99999, arrJit: 24, ease: "out", arc: 0.15, turb: 30, rest: 0, fade: true, keep: 0.1 },
   ];

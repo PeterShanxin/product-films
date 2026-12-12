@@ -50,9 +50,7 @@ export const COPY = ZH
       // selector.draw and selector.start in src/i18n/overlay-messages.ts.
       draw: "拖动框选一行字幕",
       confirm: "确认并开始",
-      statement: ["全在", "你的电脑上", "运行。"],
-      fixed: "不",
-      slots: ["上传。", "登录。", "花钱。"],
+      claims: ["AI 翻译。", "跟着向导就装好。", "8 种语言。", "完全免费。"],
       name: "Meowcal Sub · 妙影",
       tagline: "把屏幕上已有的字幕，翻译成你想读的语言。",
       nowOn: "现已登陆",
@@ -61,10 +59,16 @@ export const COPY = ZH
       question: "Can\u2019t read the subtitles?",
       draw: "Drag across one line of subtitles",
       confirm: "Confirm and start",
-      statement: ["Everything ", "runs ", "on ", "your ", "PC."],
-      fixed: "No",
-      slots: ["cloud.", "account.", "cost."],
+      claims: ["AI translation.", "Guided setup.", "8 languages.", "Free."],
       name: "Meowcal Sub",
       tagline: "Translate the subtitles already on your screen.",
       nowOn: "Now on",
     };
+// Inside the PC, one small translation per beat: a word in another language
+// on top, the viewer's language under it.
+export const WORDS: readonly { lang: string; source: string; target: string }[] = [
+  { lang: "ja-JP", source: "ありがとう", target: ZH ? "谢谢" : "Thank you" },
+  { lang: "ko-KR", source: "사랑해", target: ZH ? "我爱你" : "I love you" },
+  { lang: "fr-FR", source: "Bonjour", target: ZH ? "你好" : "Hello" },
+  { lang: "de-DE", source: "Willkommen", target: ZH ? "欢迎" : "Welcome" },
+];

@@ -1,8 +1,8 @@
 """Score and sound design for launch-glyphs, synthesised from scratch.
 
-Same sound world as launch-15s (synth kick, saw pads, pumping eighth-note
-bass, risers), written for this film's 20 s clock. The primitives and the
-mixdown are launch-15s-v2/audio/synth.py's; the score section is new. Every
+An original piece for this film's 20 s clock: E minor, a broken beat, 3-3-2
+chord stabs and a lead line the logo answers in G major. The primitives and
+the mixdown come from launch-15s-v2/audio/synth.py; the score is new. Every
 cue comes from audio/score.json, the table the picture reads. Output:
 launch-glyphs/public/audio/soundtrack.wav (48 kHz, 24-bit stereo, 20 s).
 """
@@ -225,6 +225,9 @@ def riser(duration: float, lo: float = 200, hi: float = 7000) -> np.ndarray:
 
 
 # -------------------------------------------------------------------- score
+# E minor, a broken beat (kick on 1, the "and" of 2 and 3; snare on 2 and 4),
+# chords stabbed in a 3-3-2 rhythm, and one lead line that the logo answers
+# in G major. Nothing here is shared with launch-15s but the instruments.
 
 music = Bus()
 sfx = Bus()
@@ -233,16 +236,31 @@ kicks: list[float] = []
 slam, relay, reel, channels = CUE["slam"], CUE["relay"], CUE["reel"], CUE["channels"]
 question, press, confirm, land = CUE["question"], CUE["press"], CUE["confirm"], CUE["land"]
 pull, statement, logo, name_t, tagline = CUE["pullback"], CUE["statement"], CUE["logo"], CUE["name"], CUE["tagline"]
+SIX = BEAT / 4
 
 
 def stab(t: float, notes: list[str], gain: float, cutoff: float = 4200, length: float = 0.5) -> None:
-    l, r = pad([note(n) for n in notes], length, cutoff=cutoff, attack=0.004, release=length - 0.06)
+    l, r = pad([note(n) for n in notes], length, cutoff=cutoff, attack=0.004, release=length - 0.06, voices=7)
     music.add_stereo(t, l, r, gain)
 
 
-def pluck(t: float, freq: float, gain: float, pan: float = 0.0) -> None:
-    d = 0.2
-    music.add(t, filt(saw(freq, d, 24), "lowpass", 4200) * env(d, 0.003, d * 0.85, curve=2.5), gain, pan)
+def snare(level: float = 1.0) -> np.ndarray:
+    t = ts(0.3)
+    body = np.sin(2 * np.pi * np.cumsum(190 + 90 * np.exp(-t / 0.012)) / SR) * np.exp(-t / 0.055) * 0.8
+    wires = filt(noise(0.3), "bandpass", [1400, 9000]) * np.exp(-t / 0.085)
+    return np.tanh((body + wires) * 1.5) * level
+
+
+def lead(freq: float, length: float, bright: float = 3600) -> np.ndarray:
+    t = ts(length)
+    vib = 1 + 0.006 * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - 0.12) / 0.2, 0, 1)
+    sig = saw(freq * vib * 1.004, length, 30) + saw(freq * vib * 0.996, length, 30) + 0.5 * sine(freq * 2 * vib, length)
+    return filt(sig, "lowpass", bright) * env(length, 0.006, length * 0.55, hold=length * 0.35, curve=2) * 0.5
+
+
+def sub(freq: float, length: float) -> np.ndarray:
+    shape = env(length, 0.004, length * 0.7, hold=length * 0.2, curve=2)
+    return (sine(freq, length) + 0.35 * filt(saw(freq, length, 12), "lowpass", 420)) * shape
 
 
 def impact(t: float, level: float = 1.0, base: float = 40, tail: float = 1.6) -> None:
@@ -252,41 +270,47 @@ def impact(t: float, level: float = 1.0, base: float = 40, tail: float = 1.6) ->
     kicks.append(t)
 
 
-def roll(start: float, end: float, lo: float = 0.06, hi: float = 0.26) -> None:
-    t, step = start, BEAT / 2
-    while t < end - 0.09:
+def fill(start: float, end: float, lo: float = 0.08, hi: float = 0.3) -> None:
+    t = start
+    while t < end - 0.13:
         progress = (t - start) / (end - start)
-        sfx.add(t, clap(), lo + (hi - lo) * progress, pan=RNG.uniform(-0.2, 0.2))
-        step = BEAT / 2 if progress < 0.5 else BEAT / 4 if progress < 0.75 else BEAT / 8
-        t += step
+        sfx.add(t, snare(), lo + (hi - lo) * progress, pan=RNG.uniform(-0.2, 0.2))
+        t += SIX if progress < 0.6 else SIX / 2
 
 
-# Hook: four slams, one per unreadable subtitle, climbing a D minor ladder.
-SLAM_CHORDS = [["D3", "A3", "D4", "F4"], ["F3", "C4", "F4", "A4"], ["G3", "D4", "G4", "Bb4"], ["A3", "E4", "A4", "C#5"]]
+# Hook: four slams climbing E minor, each with a falling brass-like growl.
+SLAMS = [["E3", "B3", "E4", "G4"], ["G3", "D4", "G4", "B4"], ["A3", "E4", "A4", "C5"], ["B3", "F#4", "B4", "D#5"]]
 for i, t in enumerate(slam):
-    impact(t, 0.85 + 0.05 * i, base=38 + 3 * i, tail=0.9)
-    sfx.add(t, clap(), 0.26, pan=0.05)
-    stab(t, SLAM_CHORDS[i], 0.42 + 0.03 * i, cutoff=3000 + 600 * i)
-    for s in range(1, 4):
-        sfx.add(t + s * BEAT / 4, tick(3400 + 400 * s, 0.012), 0.07 + 0.03 * i, pan=0.35 if s % 2 else -0.35)
+    impact(t, 0.85 + 0.05 * i, base=40 + 3 * i, tail=0.9)
+    sfx.add(t, snare(), 0.3)
+    stab(t, SLAMS[i], 0.44 + 0.03 * i, cutoff=2800 + 700 * i, length=0.46)
+    growl = filt(saw(np.geomspace(note(SLAMS[i][0]) / 2 * 1.5, note(SLAMS[i][0]) / 2, int(0.42 * SR)), 0.42, 30), "lowpass", 900) * env(0.42, 0.004, 0.36, curve=2)
+    music.add(t, growl, 0.3)
+    for s in (2, 3):
+        sfx.add(t + s * SIX, hat(), 0.08 + 0.03 * i, pan=0.35 if s % 2 else -0.35)
 sfx.add(question - 0.5, riser(0.5, 400, 7000), 0.26)
 
-# The question: one big hit, then a held drone with the clock ticking under it.
-impact(question, 1.0, base=36, tail=2.4)
-stab(question, ["D3", "A3", "D4", "F4", "A4"], 0.5, cutoff=4500, length=1.2)
-l, r = pad([note("D2"), note("A2"), note("D3"), note("E4"), note("F4")], land - question + 0.3, cutoff=900, attack=0.3, release=0.25)
+# The question: one hit, then the lead's motif arrives quietly as bells over a drone.
+impact(question, 1.0, base=41, tail=2.4)
+stab(question, ["E3", "B3", "E4", "G4", "B4"], 0.5, cutoff=4500, length=1.2)
+l, r = pad([note("E2"), note("B2"), note("E3"), note("F#4"), note("G4")], land - question + 0.3, cutoff=950, attack=0.3, release=0.25)
 music.add_stereo(question, l, r, 0.3)
-for i in range(1, int((land - question) / (BEAT / 2))):
-    t = question + i * BEAT / 2
-    sfx.add(t, tick(4200 if i % 2 else 3400, 0.012), 0.07 + 0.12 * i / 16, pan=0.3 if i % 2 else -0.3)
+MOTIF = ["B4", "E5", "G5", "E5", "G5", "B5", "A5", "G5"]
+for i, n in enumerate(MOTIF):
+    t = question + 0.5 + i * BEAT * 0.75
+    if t < confirm - 0.3:
+        sfx.add(t, bell(note(n), 1.4, 1.4), 0.07, pan=-0.3 + 0.08 * i)
+for i in range(2, int((land - question) / SIX)):
+    t = question + i * SIX
+    if i % 2 == 0 and abs(t - press) > 0.15:
+        sfx.add(t, tick(4200 if i % 4 else 3400, 0.012), 0.05 + 0.1 * i / 32, pan=0.3 if i % 4 else -0.3)
 for t in (3.0, 4.0):
     sfx.add(t, kick(0.6), 0.36)
     kicks.append(t)
-# The glyphs fall onto the screen.
 w, p = whoosh(0.7, 200, 3200, -0.5, 0.5)
 sfx.add(2.75, w, 0.3, pan=p)
 
-# Press, drag, let go (the selector runs on launch-15s-v2's clock, shifted).
+# Press, drag, let go; Enter; the scan climbs the scale into the drop.
 release = press + 22 / 60
 sfx.add(press, mouse_click(), 1.0, pan=-0.35)
 sfx.add(press, kick(0.6), 0.4)
@@ -295,126 +319,122 @@ drag_len = 20 / 60
 glide = sine(np.linspace(520, 980, int(drag_len * SR)), drag_len) * env(drag_len, 0.05, 0.1, hold=drag_len - 0.15, curve=1)
 sfx.add(press, glide, 0.05, pan=np.linspace(-0.35, 0.35, len(glide)))
 sfx.add(release, mouse_click(up=True), 0.5, pan=0.35)
-sfx.add(release, layer(blip(2637, 0.12), blip(3951, 0.09) * 0.5), 0.18, pan=0.2)
-
-# Enter, then the scan: one note per glyph, into the riser.
 sfx.add(confirm, layer(mouse_click() * 0.9, sine(180, 0.05) * decay(0.05, 0.012) * 0.9), 0.6)
 sfx.add(confirm, kick(0.9), 0.5)
 kicks.append(confirm)
-PENTATONIC = ["D5", "F5", "G5", "A5", "C6", "D6", "F6", "G6", "A6", "C7", "D7"]
-scan_len = 0.8
-w, _ = whoosh(scan_len, 1500, 7000)
-sfx.add(confirm + 0.08, w, 0.1, pan=np.linspace(-0.6, 0.6, len(w)))
+SCALE = ["E5", "G5", "A5", "B5", "D6", "E6", "G6", "A6", "B6", "D7", "E7"]
 for i in range(11):
-    sfx.add(confirm + 0.08 + (i + 0.5) / 11 * scan_len, blip(note(PENTATONIC[i]), 0.06), 0.08, pan=-0.6 + 1.2 * (i + 0.5) / 11)
+    sfx.add(confirm + 0.08 + (i + 0.5) / 11 * 0.8, blip(note(SCALE[i]), 0.06), 0.08, pan=-0.6 + 1.2 * (i + 0.5) / 11)
 sfx.add(land - 0.5, riser(0.5, 400, 7000), 0.3)
-roll(land - 0.5, land, 0.05, 0.2)
+fill(land - 0.5, land, 0.05, 0.22)
 
-# Drop: the translation lands and the groove starts.
-impact(land, 1.0, base=42)
-stab(land, ["D3", "A3", "D4", "F4", "A4"], 0.55, length=1.2)
+# Drop.
+impact(land, 1.0, base=41)
 
-CHORDS = [
-    (land, relay[0], ["D3", "A3", "D4", "F4", "A4"], "D2"),
-    (relay[0], relay[1], ["Bb2", "F3", "D4", "F4", "Bb4"], "Bb1"),
-    (relay[1], relay[2], ["F3", "C4", "F4", "A4", "C5"], "F2"),
-    (relay[2], relay[4], ["C3", "G3", "C4", "E4", "G4"], "C2"),
-    (relay[4], pull, ["A2", "E3", "A3", "C#4", "E4"], "A1"),
-    (pull, statement, ["D3", "A3", "D4", "F4", "A4"], "D2"),
-    (statement, reel[0], ["Bb2", "F3", "D4", "F4", "Bb4"], "Bb1"),
-    (reel[0], reel[1], ["F3", "C4", "F4", "A4", "C5"], "F2"),
-    (reel[1], reel[2], ["G3", "D4", "G4", "Bb4", "D5"], "G1"),
-    (reel[2], logo, ["A2", "E3", "A3", "D4", "E4"], "A1"),
+# One chord a second: Em C G D, twice, with a turnaround before each big hit.
+BARS = [
+    (6.0, ["E3", "B3", "E4", "G4", "B4"], "E2", ["B4", "E5", "G5", "E5"]),
+    (7.0, ["C3", "G3", "C4", "E4", "G4"], "C2", ["G5", "E5", "C5", "E5"]),
+    (8.0, ["G3", "D4", "G4", "B4", "D5"], "G1", ["D5", "G5", "B5", "G5"]),
+    (9.0, ["D3", "A3", "D4", "F#4", "A4"], "D2", ["A5", "F#5", "D5", "F#5"]),
+    (10.0, ["E3", "B3", "E4", "G4", "B4"], "E2", ["B5", "G5", "E5", "G5"]),
+    (10.5, ["B2", "F#3", "B3", "D#4", "F#4"], "B1", ["A5", "B5", "D#6", "F#6"]),
+    (11.0, ["E3", "B3", "E4", "G4", "B4"], "E2", ["E6", "E6", "B5", "G5"]),
+    (12.0, ["C3", "G3", "C4", "E4", "G4"], "C2", ["E6", "E6", "C6", "G5"]),
+    (13.0, ["G3", "D4", "G4", "B4", "D5"], "G1", ["D6", "D6", "B5", "G5"]),
+    (14.0, ["D3", "A3", "D4", "F#4", "A4"], "D2", ["F#6", "F#6", "D6", "A5"]),
+    (15.0, ["B2", "F#3", "B3", "D#4", "F#4"], "B1", ["B5", "D#6", "F#6", "B6"]),
 ]
-for start, end, notes, root in CHORDS:
-    length = end - start + 0.35
-    l, r = pad([note(n) for n in notes], length, cutoff=2200 if start < pull else 2800, attack=0.08, release=0.35)
-    music.add_stereo(start, l, r, 0.26)
-    stop = end if end < logo else logo - 0.25
-    for i in range(int((stop - start) / (BEAT / 2) + 0.5)):
-        t = start + i * BEAT / 2
-        d = BEAT / 2 * 0.9
-        f0 = note(root) * (2 if i % 2 else 1)
-        shape = env(d, 0.004, d * 0.8, curve=2)
-        music.add(t, filt(saw(f0, d, 20), "lowpass", 520 if start < pull else 700) * shape + sine(f0, d) * shape * 0.6, 0.24)
-    # Sixteenth-note arpeggio from the first relay cut on, an octave up after the pull-back.
-    if start >= relay[0] and start < reel[2]:
-        tones = [note(n) * (2 if start >= pull else 1) for n in notes[1:]]
-        order = [0, 2, 1, 3, 2, 3, 1, 2]
-        for i in range(int((end - start) / (BEAT / 4) + 0.5)):
-            t = start + i * BEAT / 4
-            pluck(t, tones[order[i % 8]] * 2, 0.085 if start < pull else 0.11, pan=0.45 if i % 2 else -0.45)
+for index, (start, notes, root, tune) in enumerate(BARS):
+    end = BARS[index + 1][0] if index + 1 < len(BARS) else logo
+    after = start >= pull
+    last = start >= reel[2]
+    # 3-3-2 stabs with the sub under them.
+    for step in (0, 3, 6):
+        t = start + step * SIX
+        if t >= end - 0.01 or (last and step):
+            continue
+        length = (2 if step == 6 else 3) * SIX * 0.92
+        stab(t, notes, 0.3 if after else 0.26, cutoff=3600 if after else 2600, length=length)
+        music.add(t, sub(note(root), length), 0.34)
+    if last:
+        l, r = pad([note(n) for n in notes], end - start - 0.1, cutoff=1800, attack=0.2, release=0.2)
+        music.add_stereo(start, l, r, 0.24)
+    # The lead: eighth notes before the pull-back, a held note then two after it.
+    count = int(round((end - start) / (BEAT / 2)))
+    for i in range(count):
+        n = tune[i % 4]
+        if after and i % 4 == 1 and not last:
+            continue
+        hold = BEAT if (after and i % 4 == 0 and not last) else BEAT / 2
+        music.add(start + i * BEAT / 2, lead(note(n), hold * 0.95, 4200 if after else 3400), 0.15 if after else 0.12, pan=0.12)
 
-# Drums from the drop to the last reel beat.
+# Drums: broken beat from the drop, straighter and bigger after the pull-back.
 t = land
-while t < reel[2] + 0.01:
-    beat_index = round((t - land) / BEAT)
-    if abs(t - pull) > 0.01 and t < reel[2] - 0.01:
-        kicks.append(t)
-        sfx.add(t, kick(), 0.62)
-    if t >= relay[0] - 0.01 and t < reel[2] - 0.01:
-        if beat_index % 2 == 1:
-            sfx.add(t, clap(), 0.3, pan=0.05)
-        for s in range(4):
-            sfx.add(t + s * BEAT / 4, hat(open_=(s == 2)), 0.1 if s != 2 else 0.07, pan=0.35 if s % 2 else 0.2)
-    elif t < relay[0] - 0.01:
-        sfx.add(t + BEAT / 2, hat(), 0.09, pan=0.3)
-    t += BEAT
+while t < reel[2] - 0.01:
+    bar = t
+    after = bar >= pull
+    for offset in (0.0, 0.75, 1.0) if not after else (0.0, 0.75, 1.0, 1.75):
+        k = bar + offset
+        if k < reel[2] - 0.01 and abs(k - pull) > 0.01 and abs(k - land) > 0.01:
+            sfx.add(k, kick(), 0.62)
+            kicks.append(k)
+    for offset in (0.5, 1.5):
+        sfx.add(bar + offset, snare(), 0.42 if after else 0.36, pan=0.04)
+        sfx.add(bar + offset, clap(), 0.16)
+    if bar >= relay[0] - 1.01:
+        for s in range(16):
+            swing = 0.0
+            level = (0.1 if s % 4 == 2 else 0.065) * (1.2 if after else 1.0)
+            sfx.add(bar + s * SIX + swing, hat(open_=(s % 8 == 6)), level, pan=0.35 if s % 2 else 0.2)
+    t += 2.0
 
-# Relay: every cut dives through the old picture and lands on a rising note.
-LAND_NOTES = ["D5", "F5", "G5", "A5", "C6", "D6", "F6", "A6"]
+# Relay: each cut rushes past and lands on the next note of the scale.
 for i, cut in enumerate(relay):
     w, p = whoosh(0.2, 300, 7000, -0.5 if i % 2 else 0.5, 0.5 if i % 2 else -0.5)
-    sfx.add(cut - 0.09, w, 0.32, pan=p)
+    sfx.add(cut - 0.09, w, 0.18, pan=p)
     sfx.add(cut, filt(noise(0.25), "lowpass", 220) * decay(0.25, 0.05), 0.5)
-    if round(cut / BEAT, 3) % 1:
-        sfx.add(cut, kick(), 0.72)
-        sfx.add(cut, clap(), 0.36)
-        kicks.append(cut)
-    sfx.add(cut, bell(note(LAND_NOTES[i]), 0.6, 1.2), 0.07, pan=0.1)
+    on_snare = abs((cut - land) % 1.0 - 0.5) < 0.01
+    sfx.add(cut, kick(), 0.4 if on_snare else 0.72)
+    if not on_snare:
+        sfx.add(cut, snare(), 0.34)
+    sfx.add(cut, tick(5200, 0.008), 0.3)
+    kicks.append(cut)
+    sfx.add(cut, bell(note(SCALE[i + 2]), 0.6, 1.2), 0.07, pan=0.1)
 sfx.add(relay[4], riser(pull - relay[4] - 0.06, 250, 8000), 0.32)
-roll(relay[4], relay[7] - 0.05, 0.06, 0.16)
-roll(relay[7] + 0.06, pull, 0.14, 0.26)
+fill(relay[7] + 0.06, pull, 0.14, 0.3)
 
-# Pull-back: the screen becomes a PC and the top line opens up.
-impact(pull, 1.15, base=34, tail=2.6)
-stab(pull, ["D3", "A3", "D4", "F4", "A4", "D5"], 0.6, cutoff=5200, length=1.4)
-sfx.add(statement - 0.4, riser(0.4, 500, 7000), 0.16)
-impact(statement, 0.8, base=44, tail=1.2)
-for i in range(4):
-    sfx.add(statement + i * 0.05, blip(note(["D6", "F6", "A6", "D7"][i]), 0.1), 0.06, pan=-0.3 + 0.2 * i)
-for i, t in enumerate(reel):
-    impact(t, 0.85, base=46 + 2 * i, tail=1.0)
-    sfx.add(t, clap(), 0.34)
-    sfx.add(t, bell(note(["A5", "D6", "F6"][i]), 1.2, 1.6), 0.11, pan=-0.2 + 0.2 * i)
+# Pull-back, then one hit per feature.
+impact(pull, 1.15, base=41, tail=2.6)
+sfx.add(pull, snare(), 0.45)
+sfx.add(pull, tick(5200, 0.008), 0.35)
+for i, t in enumerate([statement, *reel]):
+    impact(t, 0.85, base=44 + 2 * i, tail=1.0)
+    sfx.add(t, bell(note(["E6", "G6", "A6", "B6"][i]), 1.2, 1.6), 0.11, pan=-0.3 + 0.2 * i)
     sfx.add(t, tick(2600 + i * 500, 0.015), 0.2)
+    w, p = whoosh(0.22, 600, 5000, -0.3, 0.3)
+    sfx.add(t - 0.12, w, 0.14, pan=p)
 
-# Implosion into the icon: the groove drops out, everything rushes inward.
+# Implosion into the icon.
 sfx.add(reel[2], riser(logo - reel[2] - 0.06, 250, 9000), 0.34)
-roll(reel[2] + 0.25, logo, 0.07, 0.3)
-swell_len = logo - reel[2] - 0.3
-glide = sine(np.geomspace(note("A3"), note("D5"), int(swell_len * SR)), swell_len)
-sfx.add(reel[2] + 0.3, glide * np.linspace(0, 1, len(glide)) ** 2, 0.1)
+fill(reel[2] + 0.5, logo, 0.07, 0.32)
 w, _ = whoosh(logo - reel[2] - 0.05, 300, 9000, reverse=True)
 sfx.add(reel[2], w, 0.25)
 
-# Logo: resolve to D major.
-impact(logo, 1.2, base=36, tail=2.2)
-l, r = pad([note("D3"), note("A3"), note("D4"), note("F#4"), note("A4"), note("E5")], DURATION - logo, cutoff=3400, attack=0.01, release=2.6)
+# Logo: G major, and the motif comes back as its answer.
+impact(logo, 1.2, base=49, tail=2.2)
+l, r = pad([note("G2"), note("D3"), note("G3"), note("B3"), note("D4"), note("A4")], DURATION - logo, cutoff=3400, attack=0.01, release=2.6)
 music.add_stereo(logo, l, r, 0.46)
-for i, n in enumerate(["D5", "A5", "F#6"]):
-    sfx.add(logo + i * 0.07, bell(note(n), 1.8), 0.1 - i * 0.02, pan=-0.25 + 0.2 * i)
-# The name, the line, the three places it is out.
-w, p = whoosh(0.3, 1500, 7000, -0.3, 0.4)
-sfx.add(name_t - 0.12, w, 0.1, pan=p)
-sfx.add(name_t, layer(bell(note("D6"), 1.8), tick(4200, 0.015) * 1.2), 0.16, pan=0.15)
-impact(name_t, 0.6, base=48, tail=0.8)
-impact(tagline, 0.6, base=44, tail=0.9)
-sfx.add(tagline, bell(note("A5"), 1.6, 1.2), 0.1, pan=-0.1)
-stab(tagline, ["D4", "F#4", "A4", "D5"], 0.22, cutoff=3000, length=1.0)
+impact(name_t, 0.85, base=49, tail=0.8)
+impact(tagline, 0.6, base=49, tail=0.9)
+ANSWER = [(logo, "D5"), (name_t, "G5"), (name_t + 0.25, "B5"), (tagline - 0.25, "A5"), (tagline, "D6")]
+for t, n in ANSWER:
+    sfx.add(t, bell(note(n), 1.8, 1.4), 0.12, pan=0.1)
+    music.add(t, lead(note(n), 0.24, 3000), 0.07)
+stab(tagline, ["G3", "B3", "D4", "A4"], 0.2, cutoff=3000, length=1.0)
 for i, t in enumerate(channels):
-    sfx.add(t, layer(tick(3000 + i * 500, 0.015), blip(note(["A5", "D6", "F#6"][i]), 0.1) * 0.8), 0.5, pan=-0.3 + 0.3 * i)
-    sfx.add(t, kick(0.7), 0.45)
+    sfx.add(t, layer(tick(3000 + i * 500, 0.015), blip(note(["B5", "D6", "G6"][i]), 0.1) * 0.8), 0.6, pan=-0.3 + 0.3 * i)
+    sfx.add(t, kick(0.8), 0.55)
     kicks.append(t)
 # ------------------------------------------------------------------ mixdown
 
