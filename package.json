@@ -46,7 +46,11 @@
     "timeline:feedback-story:C": "node feedback-story/scripts/timeline.mjs C",
     "audio:feedback-story:C": "node feedback-story/scripts/audio.mjs C",
     "render:feedback-story:C": "remotion render feedback-story/src/index.tsx StoryCSilent feedback-story/out/picture.C.mp4 --public-dir=feedback-story/public --muted --crf=16 && ffmpeg -v error -y -i feedback-story/out/picture.C.mp4 -i feedback-story/public/audio/mix.C.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest feedback-story/out/feedback-story-C.mp4",
-    "covers:feedback-story": "node feedback-story/scripts/covers.mjs"
+    "covers:feedback-story": "node feedback-story/scripts/covers.mjs",
+    "studio:feedback-sequel": "remotion studio feedback-sequel/src/index.tsx --public-dir=feedback-sequel/public --no-open",
+    "numbers:feedback-sequel": "node feedback-sequel/scripts/prs.mjs",
+    "audio:feedback-sequel": "node feedback-sequel/scripts/film.mjs A && node feedback-sequel/scripts/film.mjs B && node feedback-sequel/scripts/film.mjs AS && node feedback-sequel/scripts/film.mjs BS",
+    "covers:feedback-sequel": "remotion still feedback-sequel/src/index.tsx CoverLoud feedback-sequel/out/cover-loud.png --public-dir=feedback-sequel/public && remotion still feedback-sequel/src/index.tsx CoverCalm feedback-sequel/out/cover-calm.png --public-dir=feedback-sequel/public"
   },
   "dependencies": {
     "@remotion/cli": "4.0.529",

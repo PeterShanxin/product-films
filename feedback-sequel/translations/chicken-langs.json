@@ -1,0 +1,154 @@
+{
+ "zh-Hans": {
+  "zh": "中文",
+  "runs": [
+   "那可是我的炸鸡啊！！",
+   "那可是我的炸鸡啊！！",
+   "那可是我的炸鸡啊！！"
+  ]
+ },
+ "en": {
+  "zh": "英语",
+  "runs": [
+   "That was my fried chicken!!",
+   "That was my fried chicken!!",
+   "That was my fried chicken!!"
+  ]
+ },
+ "ja": {
+  "zh": "日语",
+  "runs": [
+   "それは、私のフライドチキンだったわ！！",
+   "それは、私のフライドチキンだったわ！！",
+   "それは、私のフライドチキンだったわ！！"
+  ]
+ },
+ "fr": {
+  "zh": "法语",
+  "runs": [
+   "C’était mon poulet frit, là !!!",
+   "C’était mon poulet frit, là !!!",
+   "C’était mon poulet frit, là !!!"
+  ]
+ },
+ "es": {
+  "zh": "西班牙语",
+  "runs": [
+   "Eso era mi pollo frito!!",
+   "Eso era mi pollo frito!!",
+   "Eso era mi pollo frito!!"
+  ]
+ },
+ "de": {
+  "zh": "德语",
+  "runs": [
+   "Das war doch mein Hähnchencurry!!",
+   "Das war doch mein Hähnchencurry!!",
+   "Das war doch mein Hähnchencurry!!"
+  ]
+ },
+ "ru": {
+  "zh": "俄语",
+  "runs": [
+   "Это был мой салатный курица!!",
+   "Это был мой салатный курица!!",
+   "Это был мой салатный курица!!"
+  ]
+ },
+ "ar": {
+  "zh": "阿拉伯语",
+  "runs": [
+   "كان ذلك طبعًا من لحم الدجاج الذي أعددته!!",
+   "كان ذلك طبعًا من لحم الدجاج الذي أعددته!!",
+   "كان ذلك طبعًا من لحم الدجاج الذي أعددته!!"
+  ]
+ },
+ "th": {
+  "zh": "泰语",
+  "runs": [
+   "นั่นคือไก่ที่ฉันนำมาปรุงเป็นสเต็กน่ะ!!",
+   "นั่นคือไก่ที่ฉันนำมาปรุงเป็นสเต็กน่ะ!!",
+   "นั่นคือไก่ที่ฉันนำมาปรุงเป็นสเต็กน่ะ!!"
+  ]
+ },
+ "hi": {
+  "zh": "印地语",
+  "runs": [
+   "वह तो मेरा ही फ्राइड चिकन था!!",
+   "वह तो मेरा ही फ्राइड चिकन था!!",
+   "वह तो मेरा ही फ्राइड चिकन था!!"
+  ]
+ },
+ "vi": {
+  "zh": "越南语",
+  "runs": [
+   "Đó chính là món gà sốt của tôi!!",
+   "Đó chính là món gà sốt của tôi!!",
+   "Đó chính là món gà sốt của tôi!!"
+  ]
+ },
+ "yue": {
+  "zh": "粤语",
+  "runs": [
+   "嗰個係我嘅炸雞啊！！",
+   "嗰個係我嘅炸雞啊！！",
+   "嗰個係我嘅炸雞啊！！"
+  ]
+ },
+ "zh-Hant": {
+  "zh": "繁体中文",
+  "runs": [
+   "那可是我的炸雞啊！！",
+   "那可是我的炸雞啊！！",
+   "那可是我的炸雞啊！！"
+  ]
+ },
+ "it": {
+  "zh": "意大利语",
+  "runs": [
+   "Era il mio pollo fritto!!",
+   "Era il mio pollo fritto!!",
+   "Era il mio pollo fritto!!"
+  ]
+ },
+ "pt": {
+  "zh": "葡萄牙语",
+  "runs": [
+   "Aquele era o meu frango frito!!",
+   "Aquele era o meu frango frito!!",
+   "Aquele era o meu frango frito!!"
+  ]
+ },
+ "tr": {
+  "zh": "土耳其语",
+  "runs": [
+   "O, benim kızarmış tavuğumdu!!",
+   "O, benim kızarmış tavuğumdu!!",
+   "O, benim kızarmış tavuğumdu!!"
+  ]
+ },
+ "id": {
+  "zh": "印尼语",
+  "runs": [
+   "Itu merupakan ayam gorengku!!",
+   "Itu merupakan ayam gorengku!!",
+   "Itu merupakan ayam gorengku!!"
+  ]
+ },
+ "he": {
+  "zh": "希伯来语",
+  "runs": [
+   "זה היה הפירה שלי!!",
+   "זה היה הפירה שלי!!",
+   "זה היה הפירה שלי!!"
+  ]
+ },
+ "bo": {
+  "zh": "藏语",
+  "runs": [
+   "དེ་ནི་ངའི་ཚ་བྱུག་པི་ཡིན།!!",
+   "དེ་ནི་ངའི་ཚ་བྱུག་པི་ཡིན།!!",
+   "དེ་ནི་ངའི་ཚ་བྱུག་པི་ཡིན།!!"
+  ]
+ }
+}
