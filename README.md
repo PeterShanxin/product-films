@@ -15,6 +15,7 @@ frame-based timeline per film.
 
 | Folder | Film | Cuts | Status |
 | --- | --- | --- | --- |
+| [`feedback-sequel/`](feedback-sequel/) | 挑战全网最忙开发者 · 续集: the eight days after `feedback-story/`. A K-drama parody about fried chicken shows Korean subtitles and 30+ languages; then 108 merged pull requests, 44 of them in one Saturday, the download fallback, hardware selection, stars and themes. Two cuts that differ only in their opening (the drama, or the numbers), each with a Shorts cut. | 69.5 s and 74.5 s, landscape and portrait; 55 s and 58.5 s Shorts; two landscape covers | In review |
 | [`feedback-story/`](feedback-story/) | 一条反馈，三天两个版本: a developer diary — 881 downloads, 4 GitHub stars (one the developer's own), a real user's feedback from the app, then two releases in three days and the Translation Island. Three cuts compare no narration, an AI narrator and the owner's cloned voice. | 62–82 s portrait ×3, four 3:4 covers | In review |
 | [`remote-commander-tray-launch/`](remote-commander-tray-launch/) | Using Desktop Commander Remote? Close its window and your PC goes offline. One take in which that PowerShell window folds into the tray's real status icon, which then starts at sign-in, restarts after a crash, asks only when sign-in is needed, and opens its real menu. English and Chinese cuts. | 35 s landscape 1080p60 (EN + ZH) and covers | Released: [rct-launch-v1.1.0](https://github.com/PeterShanxin/product-films/releases/tag/rct-launch-v1.1.0) |
 
@@ -36,7 +37,7 @@ frame-based timeline per film.
 
 ## Working in this repository
 
-`launch-15s/`, `cat-drama/`, `reading-test/`, `fable-vs-astra/`, `sub2-remix/` and `astra-first-look/` share one Remotion toolchain at
+`launch-15s/`, `cat-drama/`, `reading-test/`, `fable-vs-astra/`, `sub2-remix/`, `astra-first-look/`, `feedback-story/` and `feedback-sequel/` share one Remotion toolchain at
 the repository root (`package.json`, `remotion.config.ts`, `tsconfig.json`).
 `read-beyond-language/`, `brand-evolution/` and `remote-commander-tray-launch/` have their own `package.json` and install separately.
 Run everything from the repository root:

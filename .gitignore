@@ -29,3 +29,8 @@ feedback-story/public/fonts/
 feedback-story/public/vo/
 feedback-story/public/audio/
 feedback-story/public/cover/
+
+# feedback-sequel: fonts, the narration copies and the mixes are rebuilt locally
+feedback-sequel/public/fonts/
+feedback-sequel/public/vo/
+feedback-sequel/public/audio/
