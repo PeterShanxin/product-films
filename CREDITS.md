@@ -24,11 +24,12 @@ for the films.
 | Keyboard Soundpack 1 | `sub2-remix`, `fable-vs-astra`, `rct-launch` | unicaegames, [OpenGameArt](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes), CC0 |
 | Cat recordings | `cat-drama` | Wikimedia Commons, CC0 or public domain |
 
-Narration in `feedback-story`, `feedback-sequel` and `three-agents` was
-synthesized locally. Built with Fish Audio.
+Narration in `feedback-story`, `feedback-sequel` and `three-agents`, and the
+singing in `xmas-band`, was synthesized locally. Built with Fish Audio.
 
 ## Fonts and marks
 
-Inter, Noto Sans SC and JetBrains Mono are under the SIL Open Font License 1.1.
+Inter, Noto Sans SC, JetBrains Mono, Lobster Two, Bebas Neue and Comic Neue are
+under the SIL Open Font License 1.1.
 Microsoft's Fluent System Icons are MIT. GitHub, Windows, Microsoft Store and
 other names and marks belong to their owners; no endorsement is implied.

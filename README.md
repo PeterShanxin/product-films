@@ -11,6 +11,7 @@ on the [releases page](https://github.com/PeterShanxin/product-films/releases).
 
 | Date | Film | About | Download |
 | --- | --- | --- | --- |
+| 2026-12-24 | 祝大家平安夜、圣诞快乐！｜妙影倾情赞助 | Three AI agents form a Christmas band (Meowcal Sub) | [xmas-band-v1.0.0](https://github.com/PeterShanxin/product-films/releases/tag/xmas-band-v1.0.0) |
 | 2026-12-23 | Muse vs Dot vs Duet？我全都要！ | Three proactive agents, one developer | [three-agents-v1.0.0](https://github.com/PeterShanxin/product-films/releases/tag/three-agents-v1.0.0) |
 | 2026-12-14 | 震惊瘫坐！成功复刻 GPT 6.3 笔迹还原术 | Reading handwriting from a pen the camera never shows | [ink-replay-v1.0.0](https://github.com/PeterShanxin/product-films/releases/tag/ink-replay-v1.0.0) |
 | 2026-12-13 | 挑战全网最忙开发者 · 续集 | Eight days, 108 merged pull requests (Meowcal Sub) | [feedback-sequel-v1.0.0](https://github.com/PeterShanxin/product-films/releases/tag/feedback-sequel-v1.0.0) |
