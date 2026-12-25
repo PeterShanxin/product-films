@@ -21,14 +21,17 @@ for the films.
 | Sneaky Snitch, Investigations, Monkeys Spinning Monkeys | `ink-replay` | Kevin MacLeod, [incompetech.com](https://incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Edited, faded and mixed. |
 | VSCO 2 Community Edition samples | most scores | Versilian Studios; Sam Gossner and Simon Dalzell, cutting by Elan Hickler. [CC0](https://github.com/sgossner/VSCO-2-CE) |
 | VCSL samples | most scores | Versilian Studios, Sam Gossner and contributors. [CC0](https://github.com/sgossner/VCSL) |
+| *Jingle Bells* (1857), melody | `xmas-band` | James Lord Pierpont, public domain. Newly arranged; the other melody was written for the film. |
+| FluidR3 GM sound font | `xmas-band` | Frank Wen, MIT. Played with FluidSynth. |
 | Keyboard Soundpack 1 | `sub2-remix`, `fable-vs-astra`, `rct-launch` | unicaegames, [OpenGameArt](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes), CC0 |
 | Cat recordings | `cat-drama` | Wikimedia Commons, CC0 or public domain |
 
-Narration in `feedback-story`, `feedback-sequel` and `three-agents` was
-synthesized locally. Built with Fish Audio.
+Narration in `feedback-story`, `feedback-sequel` and `three-agents`, and the
+singing in `xmas-band`, was synthesized locally. Built with Fish Audio.
 
 ## Fonts and marks
 
-Inter, Noto Sans SC and JetBrains Mono are under the SIL Open Font License 1.1.
+Inter, Noto Sans SC, JetBrains Mono, Lobster Two, Bebas Neue and Comic Neue are
+under the SIL Open Font License 1.1.
 Microsoft's Fluent System Icons are MIT. GitHub, Windows, Microsoft Store and
 other names and marks belong to their owners; no endorsement is implied.
