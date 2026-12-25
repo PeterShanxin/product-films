@@ -21,6 +21,8 @@ for the films.
 | Sneaky Snitch, Investigations, Monkeys Spinning Monkeys | `ink-replay` | Kevin MacLeod, [incompetech.com](https://incompetech.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Edited, faded and mixed. |
 | VSCO 2 Community Edition samples | most scores | Versilian Studios; Sam Gossner and Simon Dalzell, cutting by Elan Hickler. [CC0](https://github.com/sgossner/VSCO-2-CE) |
 | VCSL samples | most scores | Versilian Studios, Sam Gossner and contributors. [CC0](https://github.com/sgossner/VCSL) |
+| *Jingle Bells* (1857), melody | `xmas-band` | James Lord Pierpont, public domain. Newly arranged; the other melody was written for the film. |
+| FluidR3 GM sound font | `xmas-band` | Frank Wen, MIT. Played with FluidSynth. |
 | Keyboard Soundpack 1 | `sub2-remix`, `fable-vs-astra`, `rct-launch` | unicaegames, [OpenGameArt](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes), CC0 |
 | Cat recordings | `cat-drama` | Wikimedia Commons, CC0 or public domain |
 
